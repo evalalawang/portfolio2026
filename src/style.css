@@ -31,8 +31,8 @@
 }
 
 @font-face {
-  font-family: "Reddit Mono";
-  src: url("/fonts/RedditMono-Regular.ttf") format("truetype");
+  font-family: "IBM Plex Mono";
+  src: url("/fonts/IBMPlexMono-Regular.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -51,8 +51,8 @@ body {
   inset: 0;
   margin: 0;
   overflow: hidden;
-  background: #fffdf4;
-  color: #343019;
+  background: #fdfef9;
+  color: #312e1c;
   cursor: none;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -89,7 +89,7 @@ img {
   position: absolute;
   inset: 0;
   overflow: hidden;
-  background: #fffdf4;
+  background: #fdfef9;
 }
 
 .wallpaper {
@@ -133,7 +133,7 @@ img {
   top: 148px;
   width: 600px;
   margin: 0;
-  color: #fffdf4;
+  color: #fdfef9;
   font-family: "PP Editorial New", "Iowan Old Style", Palatino, Georgia, serif;
   font-size: 52px;
   font-weight: 400;
@@ -150,7 +150,7 @@ img {
   align-items: center;
   gap: 10px;
   width: 87px;
-  color: #fffdf4;
+  color: #fdfef9;
   font-family: Satoshi, sans-serif;
   font-size: 13px;
   font-weight: 400;
@@ -171,7 +171,7 @@ img {
   inset: -4px;
   z-index: 0;
   border-radius: 4px;
-  background: rgba(52, 48, 25, 0.08);
+  background: rgba(49, 46, 28, 0.08);
   opacity: 0;
   pointer-events: none;
 }
@@ -212,9 +212,9 @@ img {
   height: auto;
   padding-top: 16px;
   overflow: hidden;
-  background: #fffdf4;
-  border: 1px solid rgba(52, 48, 25, 0.13);
-  border-radius: 6px;
+  background: #fdfef9;
+  border: 1px solid rgba(49, 46, 28, 0.13);
+  border-radius: 4px;
   touch-action: none;
   user-select: none;
 }
@@ -225,20 +225,6 @@ img {
   gap: 20px;
   width: 100%;
   padding: 0 20px;
-}
-
-.kicker {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin: 0;
-  color: #343019;
-  font-family: "Reddit Mono", monospace;
-  font-size: 12px;
-  font-weight: 400;
-  line-height: 16px;
-  letter-spacing: 0.01em;
-  text-transform: uppercase;
 }
 
 .tabs {
@@ -252,14 +238,15 @@ img {
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 28px;
+  height: 30px;
   padding: 6px 12px;
   background: transparent;
-  border: 1px solid rgba(52, 48, 25, 0.13);
+  border: 1px solid rgba(49, 46, 28, 0.13);
   border-radius: 4px;
-  color: #343019;
-  font-family: "Reddit Mono", monospace;
+  color: #312e1c;
+  font-family: "IBM Plex Mono", monospace;
   font-size: 12px;
+  font-weight: 400;
   line-height: 16px;
   letter-spacing: 0.01em;
   text-transform: uppercase;
@@ -268,7 +255,7 @@ img {
 
 .tab:hover,
 .tab--on {
-  background: #f6f4ea;
+  background: #f2f3ed;
 }
 
 .about__body {
@@ -276,8 +263,8 @@ img {
   flex: 1;
   width: 100%;
   padding: 24px 24px 24px 20px;
-  background: #f6f4ea;
-  border-top: 1px solid rgba(52, 48, 25, 0.07);
+  background: #f2f3ed;
+  border-top: 1px solid rgba(49, 46, 28, 0.07);
 }
 
 .about__body > div {
@@ -293,11 +280,6 @@ img {
   pointer-events: none;
 }
 
-.about__body > [data-panel="work"],
-.about__body > [data-panel="beyond"] {
-  gap: 20px;
-}
-
 .about__copy {
   display: flex;
   flex-direction: column;
@@ -305,24 +287,39 @@ img {
 }
 
 .about__body h2 {
-  color: #343019;
+  margin: 0;
+  color: #312e1c;
   font-family: "PP Editorial New", "Iowan Old Style", Palatino, Georgia, serif;
-  font-size: 28px;
+  font-size: 22px;
   font-weight: 400;
-  line-height: 32px;
-  letter-spacing: -0.56px;
+  line-height: 28px;
+  letter-spacing: -0.44px;
+}
+
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  color: #312e1c;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
 }
 
 .about__prose p,
 .beyond,
 .work__more {
-  color: #343019;
+  color: #312e1c;
   font-family: Satoshi, sans-serif;
   font-size: 14px;
   font-weight: 400;
   line-height: 19px;
   letter-spacing: 0;
-  opacity: 0.8;
+  opacity: 1;
 }
 
 .about__gap {
@@ -341,11 +338,11 @@ img {
   display: flex;
   align-items: center;
   gap: 4px;
-  color: #343019;
-  font-family: "Reddit Mono", monospace;
+  color: #312e1c;
+  font-family: "IBM Plex Mono", monospace;
   font-size: 11px;
   line-height: 15px;
-  text-transform: uppercase;
+  text-transform: none;
   opacity: 0.8;
 }
 
@@ -359,10 +356,10 @@ img {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 4px 11px;
-  background: #f7e9d4;
-  border: 1px solid rgba(173, 81, 1, 0.09);
-  border-radius: 14px;
+  padding: 3px 8px 4px;
+  background: rgba(253, 136, 43, 0.1);
+  border: 1px solid rgba(173, 81, 1, 0.3);
+  border-radius: 4px;
   color: #ad5101;
   font-family: Satoshi, sans-serif;
   font-size: 13px;
@@ -378,30 +375,30 @@ img {
 }
 
 .work__lead {
-  color: #343019;
+  color: #312e1c;
   font-family: Satoshi, sans-serif;
   font-size: 14px;
   line-height: 19px;
   letter-spacing: 0;
-  opacity: 0.8;
+  opacity: 1;
 }
 
 .work__row {
   display: flex;
   align-items: center;
   gap: 4px;
-  color: #343019;
+  color: #312e1c;
   font-family: Satoshi, sans-serif;
   font-size: 14px;
   line-height: 19px;
   letter-spacing: 0;
-  opacity: 0.8;
+  opacity: 1;
   white-space: nowrap;
 }
 
 .work__year {
   margin-right: 11px;
-  font-family: "Reddit Mono", monospace;
+  font-family: "IBM Plex Mono", monospace;
   letter-spacing: 0;
   text-transform: uppercase;
 }
@@ -427,7 +424,7 @@ img {
   right: 16px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 6px;
   width: 368px;
   transform: translateX(0);
   opacity: 1;
@@ -449,9 +446,9 @@ img {
   height: 335px;
   padding: 24px 16px 24px 20px;
   overflow: hidden;
-  background: #fffdf4;
-  border: 1px solid rgba(52, 48, 25, 0.13);
-  border-radius: 6px;
+  background: #fdfef9;
+  border: 1px solid rgba(49, 46, 28, 0.13);
+  border-radius: 4px;
 }
 
 .contact__hero {
@@ -462,7 +459,7 @@ img {
   height: 120px;
   overflow: hidden;
   background: #d9d9d9;
-  border-radius: 4px 4px 0 0;
+  border-radius: 2px 2px 0 0;
   pointer-events: none;
 }
 
@@ -531,13 +528,13 @@ img {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  height: 28px;
+  height: 30px;
   flex: none;
   padding: 6px 8px;
-  background: #343019;
+  background: #312e1c;
   border-radius: 4px;
-  color: #fffdf4;
-  font-family: "Reddit Mono", monospace;
+  color: #fdfef9;
+  font-family: "IBM Plex Mono", monospace;
   font-size: 11px;
   line-height: 16px;
   letter-spacing: 0.01em;
@@ -558,7 +555,8 @@ img {
 
 .meet .restart__rule {
   width: 1px;
-  background: rgba(255, 253, 244, 0.13);
+  margin-right: -2px;
+  background: rgba(253, 254, 249, 0.13);
 }
 
 .meet .restart__rule img {
@@ -566,7 +564,7 @@ img {
 }
 
 .meet__label {
-  padding: 0 2px;
+  padding: 0 2px 0 0;
   text-box-edge: cap alphabetic;
   text-box-trim: trim-both;
 }
@@ -575,7 +573,7 @@ img {
   display: grid;
   place-items: center;
   width: 30px;
-  height: 28px;
+  height: 30px;
   flex: none;
   padding: 0;
   background: #fd882b;
@@ -604,7 +602,7 @@ img {
   height: min(655px, calc(100% - 126px));
   overflow: hidden;
   background: transparent;
-  border: 1px solid rgba(52, 48, 25, 0.13);
+  border: 1px solid rgba(49, 46, 28, 0.13);
   border-radius: 6px;
   background-clip: padding-box;
   touch-action: none;
@@ -625,8 +623,8 @@ img {
   height: 48px;
   flex: none;
   padding: 0 20px;
-  background: #f6f4ea;
-  border-bottom: 1px solid rgba(52, 48, 25, 0.13);
+  background: #f2f3ed;
+  border-bottom: 1px solid rgba(49, 46, 28, 0.13);
 }
 
 .share__title {
@@ -634,8 +632,8 @@ img {
   align-items: center;
   gap: 6px;
   min-width: 0;
-  color: #343019;
-  font-family: "Reddit Mono", monospace;
+  color: #312e1c;
+  font-family: "IBM Plex Mono", monospace;
   font-size: 12px;
   line-height: 16px;
   letter-spacing: 0.01em;
@@ -668,7 +666,7 @@ img {
   width: 416px;
   flex: none;
   overflow: hidden;
-  background: #fffdf4;
+  background: #fdfef9;
 }
 
 .share__banner {
@@ -723,9 +721,9 @@ img {
   width: 328px;
   height: 479px;
   overflow: hidden;
-  background: #fffdf4;
+  background: #fdfef9;
   background-clip: padding-box;
-  border: 1px solid rgba(52, 48, 25, 0.13);
+  border: 1px solid rgba(49, 46, 28, 0.13);
   border-radius: 4px;
 }
 
@@ -748,8 +746,8 @@ img {
 
 .biz__kicker {
   margin: 0;
-  color: #343019;
-  font-family: "Reddit Mono", monospace;
+  color: #312e1c;
+  font-family: "IBM Plex Mono", monospace;
   font-size: 11px;
   font-weight: 400;
   line-height: 15px;
@@ -759,7 +757,7 @@ img {
 
 .biz__name {
   margin: 0;
-  color: #343019;
+  color: #312e1c;
   font-family: "PP Editorial New", "Iowan Old Style", Palatino, Georgia, serif;
   font-size: 32px;
   font-weight: 400;
@@ -791,7 +789,7 @@ img {
 .biz__focus,
 .biz__meta p:not(.biz__kicker) {
   margin: 0;
-  color: #343019;
+  color: #312e1c;
   font-family: Satoshi, sans-serif;
   font-size: 13px;
   font-weight: 400;
@@ -819,7 +817,7 @@ img {
   display: grid;
   place-items: center;
   height: 203px;
-  background: #f6f4ea;
+  background: #f2f3ed;
   border-radius: 4px 4px 0 0;
 }
 
@@ -831,16 +829,16 @@ img {
 .share__save {
   display: grid;
   place-items: center;
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
   padding: 0;
-  background: #fffdf4;
-  border: 1px solid rgba(52, 48, 25, 0.13);
+  background: #fdfef9;
+  border: 1px solid rgba(49, 46, 28, 0.13);
   border-radius: 4px;
 }
 
 .share__save:hover {
-  background: #f6f4ea;
+  background: #f2f3ed;
 }
 
 .share__save img {
@@ -868,21 +866,21 @@ img {
   min-width: 0;
   padding: 48px 48px 48px 32px;
   overflow: auto;
-  background: #fffdf4;
+  background: #fdfef9;
 }
 
 .share__intro h2 {
-  color: #343019;
-  font-family: Satoshi, sans-serif;
+  color: #312e1c;
+  font-family: "PP Editorial New", "Iowan Old Style", Palatino, Georgia, serif;
   font-size: 24px;
-  font-weight: 500;
+  font-weight: 400;
   line-height: 30px;
   letter-spacing: -0.45px;
 }
 
 .share__intro p {
   margin-top: 5px;
-  color: #343019;
+  color: #312e1c;
   font-family: Satoshi, sans-serif;
   font-size: 14px;
   line-height: 18px;
@@ -895,7 +893,7 @@ img {
 
 .share__line {
   height: 1px;
-  background: rgba(52, 48, 25, 0.13);
+  background: rgba(49, 46, 28, 0.13);
 }
 
 .share__profile {
@@ -909,12 +907,13 @@ img {
   align-items: center;
   gap: 4px;
   height: 15px;
-  color: #343019;
-  font-family: "Reddit Mono", monospace;
+  color: #312e1c;
+  font-family: "IBM Plex Mono", monospace;
   font-size: 11px;
   line-height: 15px;
   letter-spacing: 0.01em;
-  text-transform: uppercase;
+  text-transform: none;
+  opacity: 0.8;
 }
 
 .share__eyebrow img {
@@ -923,7 +922,7 @@ img {
 }
 
 .share__bio {
-  color: #343019;
+  color: #312e1c;
   font-family: Satoshi, sans-serif;
   font-size: 14px;
   line-height: 19px;
@@ -933,19 +932,21 @@ img {
 .share__chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 5px;
+  gap: 6px 5px;
 }
 
 .share__chips span {
   display: flex;
   align-items: center;
-  padding: 4px 10px;
-  background: rgba(247, 233, 212, 0.8);
-  border: 1px solid rgba(173, 81, 1, 0.13);
-  border-radius: 14px;
+  justify-content: center;
+  padding: 3px 8px 4px;
+  background: rgba(253, 136, 43, 0.1);
+  border: 1px solid rgba(173, 81, 1, 0.3);
+  border-radius: 4px;
   color: #ad5101;
   font-family: Satoshi, sans-serif;
   font-size: 13px;
+  font-weight: 400;
   line-height: 18px;
   white-space: nowrap;
 }
@@ -957,12 +958,12 @@ img {
 }
 
 .share__label {
-  color: #343019;
-  font-family: "Reddit Mono", monospace;
+  color: #312e1c;
+  font-family: "IBM Plex Mono", monospace;
   font-size: 11px;
   line-height: 15px;
   letter-spacing: 0.01em;
-  text-transform: uppercase;
+  text-transform: none;
   opacity: 0.6;
 }
 
@@ -972,8 +973,8 @@ img {
   justify-content: space-between;
   gap: 8px;
   padding: 5px;
-  background: #f6f4ea;
-  border: 1px solid rgba(52, 48, 25, 0.13);
+  background: #f2f3ed;
+  border: 1px solid rgba(49, 46, 28, 0.13);
   border-radius: 6px;
 }
 
@@ -983,7 +984,7 @@ img {
   gap: 6px;
   min-width: 0;
   padding: 0 8px;
-  color: #343019;
+  color: #312e1c;
   font-family: Satoshi, sans-serif;
   font-size: 14px;
   line-height: 18px;
@@ -1005,14 +1006,14 @@ img {
 .share__copy {
   display: flex;
   align-items: center;
-  height: 28px;
+  height: 30px;
   flex: none;
   padding: 6px 10px;
   background: #fd882b;
   border: 0;
   border-radius: 4px;
-  color: #fffdf4;
-  font-family: "Reddit Mono", monospace;
+  color: #fdfef9;
+  font-family: "IBM Plex Mono", monospace;
   font-size: 11px;
   line-height: 16px;
   letter-spacing: 0.01em;
@@ -1036,8 +1037,8 @@ img {
   height: 69px;
   flex: none;
   padding: 20px;
-  background: #f6f4ea;
-  border-top: 1px solid rgba(52, 48, 25, 0.13);
+  background: #f2f3ed;
+  border-top: 1px solid rgba(49, 46, 28, 0.13);
 }
 
 .share__foot-actions {
@@ -1050,15 +1051,15 @@ img {
   display: flex;
   align-items: center;
   gap: 6px;
-  height: 28px;
+  height: 30px;
   padding: 6px 8px;
   background: transparent;
   border: 0;
   border-radius: 4px;
-  outline: 1px solid rgba(52, 48, 25, 0.13);
+  outline: 1px solid rgba(49, 46, 28, 0.13);
   outline-offset: 0;
-  color: #343019;
-  font-family: "Reddit Mono", monospace;
+  color: #312e1c;
+  font-family: "IBM Plex Mono", monospace;
   font-size: 11px;
   line-height: 16px;
   letter-spacing: 0.01em;
@@ -1114,7 +1115,7 @@ img {
   width: 1px;
   height: 13px;
   flex: none;
-  background: rgba(52, 48, 25, 0.13);
+  background: rgba(49, 46, 28, 0.13);
 }
 
 .contact__id {
@@ -1130,32 +1131,32 @@ img {
 }
 
 .contact__name h1 {
-  color: #343019;
-  font-family: Satoshi, sans-serif;
-  font-size: 21px;
-  font-weight: 500;
-  line-height: 26px;
+  color: #312e1c;
+  font-family: "PP Editorial New", "Iowan Old Style", Palatino, Georgia, serif;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 28px;
   letter-spacing: -0.01em;
 }
 
 .handle,
 .facts {
-  color: #343019;
+  color: #312e1c;
   font-family: Satoshi, sans-serif;
   font-size: 13px;
   font-weight: 400;
   line-height: 18px;
-  opacity: 0.8;
 }
 
 .handle,
 .fact__row > span:last-child {
+  opacity: 0.7;
   text-box-edge: cap alphabetic;
   text-box-trim: trim-both;
 }
 
 .bio {
-  color: #343019;
+  color: #312e1c;
   font-family: Satoshi, sans-serif;
   font-size: 14px;
   font-weight: 400;
@@ -1196,9 +1197,9 @@ img {
   gap: 20px;
   width: 100%;
   padding: 12px 20px 12px 16px;
-  background: #343019;
-  border: 1px solid rgba(52, 48, 25, 0.13);
-  border-radius: 6px;
+  background: #312e1c;
+  border: 1px solid rgba(49, 46, 28, 0.13);
+  border-radius: 4px;
 }
 
 .player__song {
@@ -1229,10 +1230,10 @@ img {
 .player__title {
   display: block;
   overflow: hidden;
-  color: #fffdf4;
+  color: #fdfef9;
   font-family: Satoshi, sans-serif;
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 400;
   line-height: 19px;
   letter-spacing: 0;
   text-decoration: none;
@@ -1243,7 +1244,7 @@ img {
 .player__artist {
   margin-top: 6px;
   overflow: hidden;
-  color: #fffdf4;
+  color: #fdfef9;
   font-family: Satoshi, sans-serif;
   font-size: 13px;
   font-weight: 400;
@@ -1257,7 +1258,7 @@ img {
   position: relative;
   flex: 1;
   height: 5px;
-  background: rgba(255, 253, 244, 0.16);
+  background: rgba(253, 254, 249, 0.16);
   border-radius: 200px;
 }
 
@@ -1267,7 +1268,7 @@ img {
   left: 0;
   width: 1px;
   height: 5px;
-  background: #fffdf4;
+  background: #fdfef9;
   border-radius: 22px;
 }
 
@@ -1277,7 +1278,7 @@ img {
   height: 28px;
   flex: none;
   padding: 0;
-  background: rgba(255, 253, 244, 0.16);
+  background: rgba(253, 254, 249, 0.16);
   border: 0;
   border-radius: 50%;
 }
@@ -1302,27 +1303,30 @@ img {
 
 .pair {
   display: flex;
-  gap: 12px;
+  gap: 6px;
+  width: 100%;
 }
 
 .weather,
 .note {
-  width: 178px;
+  flex: none;
+  width: calc((100% - 6px) / 2);
+  min-width: 0;
   height: 160px;
-  border: 1px solid rgba(52, 48, 25, 0.13);
-  border-radius: 6px;
+  border: 1px solid rgba(49, 46, 28, 0.13);
+  border-radius: 4px;
 }
 
 .weather {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 20px;
-  background: #343019;
+  padding: 16px 20px;
+  background: #312e1c;
 }
 
 .weather__city {
-  color: #fffdf4;
+  color: #fdfef9;
   font-family: Satoshi, sans-serif;
   font-size: 17px;
   font-weight: 400;
@@ -1333,7 +1337,7 @@ img {
 .weather__foot {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 4px;
 }
 
 .temp {
@@ -1341,16 +1345,17 @@ img {
   align-items: flex-start;
   gap: 2px;
   margin: 0;
-  color: #fffdf4;
+  color: #fdfef9;
   font-family: Satoshi, sans-serif;
   font-weight: 500;
 }
 
 .temp__n {
+  font-family: "PP Editorial New", "Iowan Old Style", Palatino, Georgia, serif;
   font-size: 56px;
+  font-weight: 400;
   line-height: 56px;
   letter-spacing: -0.45px;
-  margin-top: -6px;
 }
 
 .temp__u {
@@ -1367,7 +1372,7 @@ img {
   gap: 4px;
   min-width: 0;
   margin: 0;
-  color: #fffdf4;
+  color: #fdfef9;
   font-family: Satoshi, sans-serif;
   font-size: 13px;
   font-weight: 400;
@@ -1396,7 +1401,7 @@ img {
 .note {
   position: relative;
   padding: 0 16px 16px;
-  background: #fffdf4;
+  background: #fdfef9;
 }
 
 .note__bar {
@@ -1428,9 +1433,9 @@ img {
   width: 720px;
   height: 480px;
   overflow: hidden;
-  background: #fffdf4;
-  border: 1px solid rgba(52, 48, 25, 0.13);
-  border-radius: 6px;
+  background: #fdfef9;
+  border: 1px solid rgba(49, 46, 28, 0.13);
+  border-radius: 4px;
   touch-action: none;
 }
 
@@ -1443,8 +1448,8 @@ img {
 }
 
 .finder.is-lightbox {
-  background: #343019;
-  border: 1px solid rgba(52, 48, 25, 0.13);
+  background: #312e1c;
+  border: 1px solid rgba(49, 46, 28, 0.13);
 }
 
 .finder__crumb {
@@ -1455,9 +1460,9 @@ img {
   height: 100%;
   margin-left: 20px;
   padding-left: 20px;
-  border-left: 1px solid rgba(52, 48, 25, 0.13);
-  color: #343019;
-  font-family: "Reddit Mono", monospace;
+  border-left: 1px solid rgba(49, 46, 28, 0.13);
+  color: #312e1c;
+  font-family: "IBM Plex Mono", monospace;
   font-size: 12px;
   line-height: 16px;
   letter-spacing: 0.01em;
@@ -1494,7 +1499,7 @@ img {
   position: absolute;
   inset: 0;
   display: none;
-  background: #343019;
+  background: #312e1c;
 }
 
 .finder.is-lightbox .lightbox {
@@ -1586,13 +1591,13 @@ img {
   display: flex;
   align-items: center;
   gap: 6px;
-  height: 28px;
+  height: 30px;
   padding: 1px 8px 2px 8px;
-  background: #343019;
-  border: 1px solid rgba(255, 253, 244, 0.23);
+  background: #312e1c;
+  border: 1px solid rgba(253, 254, 249, 0.23);
   border-radius: 6px;
-  color: #fffdf4;
-  font-family: "Reddit Mono", monospace;
+  color: #fdfef9;
+  font-family: "IBM Plex Mono", monospace;
   font-size: 11px;
   letter-spacing: 0.01em;
   text-transform: uppercase;
@@ -1613,8 +1618,8 @@ img {
   height: 48px;
   flex: none;
   padding: 0 20px;
-  background: #f6f4ea;
-  border-bottom: 1px solid rgba(52, 48, 25, 0.13);
+  background: #f2f3ed;
+  border-bottom: 1px solid rgba(49, 46, 28, 0.13);
 }
 
 .finder__close {
@@ -1640,13 +1645,13 @@ img {
   width: 144px;
   height: 432px;
   padding: 10px;
-  border-right: 1px solid rgba(52, 48, 25, 0.13);
+  border-right: 1px solid rgba(49, 46, 28, 0.13);
 }
 
 .side__label {
   padding: 10px 12px;
-  color: #343019;
-  font-family: "Reddit Mono", monospace;
+  color: #312e1c;
+  font-family: "IBM Plex Mono", monospace;
   font-size: 11px;
   line-height: 15px;
   letter-spacing: 0.01em;
@@ -1663,8 +1668,8 @@ img {
   background: transparent;
   border: 0;
   border-radius: 4px;
-  color: #343019;
-  font-family: "Reddit Mono", monospace;
+  color: #312e1c;
+  font-family: "IBM Plex Mono", monospace;
   font-size: 12px;
   line-height: 16px;
   letter-spacing: 0.01em;
@@ -1675,7 +1680,7 @@ img {
 
 .side__item.is-current,
 .side__item.is-hot {
-  background: #f6f4ea;
+  background: #f2f3ed;
 }
 
 .side__item img {
@@ -1692,7 +1697,7 @@ img {
   padding: 0;
   background: transparent;
   border: 0;
-  color: #343019;
+  color: #312e1c;
   font-family: Satoshi, sans-serif;
   font-size: 13px;
   font-weight: 400;
@@ -1711,8 +1716,8 @@ img {
   position: relative;
   width: 50px;
   height: 50px;
-  background: #343019;
-  border: 1.272px solid rgba(52, 48, 25, 0.13);
+  background: #312e1c;
+  border: 1.272px solid rgba(49, 46, 28, 0.13);
   border-radius: 6px;
 }
 
@@ -1773,15 +1778,15 @@ img {
   width: 100%;
   padding: 5px;
   background: transparent;
-  border: 1px solid rgba(52, 48, 25, 0.13);
+  border: 1px solid rgba(49, 46, 28, 0.13);
   border-radius: 8px;
-  color: #343019;
+  color: #312e1c;
   text-align: left;
 }
 
 .trip.is-hot {
-  background: #f6f4ea;
-  border-color: #343019;
+  background: #f2f3ed;
+  border-color: #312e1c;
 }
 
 .trip__photo {
@@ -1816,8 +1821,8 @@ img {
   display: flex;
   align-items: center;
   gap: 4px;
-  color: #fffdf4;
-  font-family: "Reddit Mono", monospace;
+  color: #fdfef9;
+  font-family: "IBM Plex Mono", monospace;
   font-size: 11px;
   line-height: 11px;
   text-transform: uppercase;
@@ -1840,7 +1845,7 @@ img {
 }
 
 .trip__date {
-  font-family: "Reddit Mono", monospace;
+  font-family: "IBM Plex Mono", monospace;
   font-size: 11px;
   line-height: 15px;
   letter-spacing: 0.01em;
@@ -1857,7 +1862,7 @@ img {
   align-items: center;
   width: 100%;
   height: 44px;
-  background: #fffdf4;
+  background: #fdfef9;
 }
 
 .topbar__home {
@@ -1867,7 +1872,7 @@ img {
   width: 44px;
   height: 44px;
   flex: none;
-  border-right: 1px solid rgba(52, 48, 25, 0.13);
+  border-right: 1px solid rgba(49, 46, 28, 0.13);
 }
 
 .topbar__name {
@@ -1883,8 +1888,8 @@ img {
 
 .topbar__name p,
 .time {
-  color: #343019;
-  font-family: "Reddit Mono", monospace;
+  color: #312e1c;
+  font-family: "IBM Plex Mono", monospace;
   font-size: 12px;
   font-weight: 400;
   letter-spacing: 0.01em;
@@ -1905,13 +1910,12 @@ img {
 
 .lang {
   display: flex;
-  align-items: stretch;
+  align-items: center;
   gap: 4px;
   flex: none;
-  height: 28px;
   padding: 2px;
-  border: 1px solid rgba(52, 48, 25, 0.13);
-  border-radius: 6px;
+  background: #f2f3ed;
+  border-radius: 2px;
 }
 
 .lang button {
@@ -1919,24 +1923,24 @@ img {
   align-items: center;
   justify-content: center;
   width: 31px;
-  height: 100%;
   margin: 0;
-  padding: 0 8px;
+  padding: 4px 8px;
   background: transparent;
   border: 0;
-  color: #343019;
-  font-family: "Reddit Mono", monospace;
+  border-radius: 2px;
+  color: #312e1c;
+  font-family: "IBM Plex Mono", monospace;
   font-size: 11px;
-  line-height: 1;
-  letter-spacing: 0.01em;
+  font-weight: 400;
+  line-height: 15px;
+  letter-spacing: -0.11px;
   text-transform: uppercase;
-  border-radius: 4px;
   opacity: 0.6;
 }
 
 .lang .lang__on {
   width: 33px;
-  background: #f0ecdb;
+  background: #fdfef9;
   opacity: 1;
 }
 
@@ -1966,15 +1970,46 @@ img {
 }
 
 .time {
-  display: flex;
+  display: inline-grid;
+  grid-template-rows: 1fr;
   align-items: center;
-  gap: 15px;
   height: 44px;
   flex: none;
   padding: 0 14px 0 20px;
+  overflow: hidden;
   background: transparent;
   border: 0;
-  border-left: 1px solid rgba(52, 48, 25, 0.13);
+  border-left: 1px solid rgba(49, 46, 28, 0.13);
+}
+
+.time__live,
+.time__fit-row {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.time__live,
+.time__fit {
+  grid-area: 1 / 1;
+}
+
+.time__fit {
+  visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  width: max-content;
+  pointer-events: none;
+}
+
+.time__fit-zh {
+  font-family: "Source Han Sans SC", "PingFang SC", "Noto Sans SC", sans-serif;
+  text-transform: none;
+}
+
+.time__fit-zh .time__clock {
+  font-family: "IBM Plex Mono", monospace;
+  text-transform: uppercase;
 }
 
 .time__clock {
@@ -1991,7 +2026,7 @@ img {
   align-items: center;
   gap: 8px;
   padding: 8px 12px;
-  background: #fffdf4;
+  background: #fdfef9;
   border-radius: 8px;
   transform: translateX(-50%);
 }
@@ -2028,11 +2063,11 @@ img {
   justify-content: center;
   height: 24px;
   padding: 0 10px;
-  background: #343019;
-  border: 1px solid rgba(255, 253, 244, 0.8);
+  background: #312e1c;
+  border: 1px solid rgba(253, 254, 249, 0.8);
   border-radius: 12px;
   color: #fff;
-  font-family: "Reddit Mono", monospace;
+  font-family: "IBM Plex Mono", monospace;
   font-size: 11px;
   line-height: 15px;
   letter-spacing: 0.01em;
@@ -2053,7 +2088,7 @@ img {
   border-right: 5px solid transparent;
   border-bottom: 0;
   border-left: 5px solid transparent;
-  border-top: 6px solid #343019;
+  border-top: 6px solid #312e1c;
 }
 
 .dock__slot:hover .dock__tip {
@@ -2063,8 +2098,8 @@ img {
 .dock__tile {
   display: grid;
   place-items: center;
-  background: #343019;
-  border: 1.272px solid rgba(52, 48, 25, 0.13);
+  background: #312e1c;
+  border: 1.272px solid rgba(49, 46, 28, 0.13);
   border-radius: 6px;
 }
 
@@ -2082,13 +2117,13 @@ img {
   display: flex;
   align-items: center;
   gap: 6px;
-  height: 28px;
+  height: 30px;
   padding: 2px 8px;
-  background: #343019;
-  border: 1px solid rgba(52, 48, 25, 0.13);
-  border-radius: 6px;
-  color: #fffdf4;
-  font-family: "Reddit Mono", monospace;
+  background: #312e1c;
+  border: 1px solid rgba(49, 46, 28, 0.13);
+  border-radius: 4px;
+  color: #fdfef9;
+  font-family: "IBM Plex Mono", monospace;
   font-size: 11px;
   letter-spacing: 0.01em;
   text-transform: uppercase;
@@ -2157,7 +2192,7 @@ html.is-in .restart {
   position: absolute;
   left: calc(33.33% + 12px);
   top: 276px;
-  color: #fffdf4;
+  color: #fdfef9;
 }
 
 .gate__text {
@@ -2205,14 +2240,14 @@ html.is-in .restart {
 .gate__enter {
   position: relative;
   display: grid;
-  height: 28px;
+  height: 30px;
   margin-top: 32px;
   padding: 2px 8px;
-  background: rgba(52, 48, 25, 0.1);
+  background: rgba(49, 46, 28, 0.1);
   border: 1px solid transparent;
-  border-radius: 6px;
-  color: #fffdf4;
-  font-family: "Reddit Mono", monospace;
+  border-radius: 4px;
+  color: #fdfef9;
+  font-family: "IBM Plex Mono", monospace;
   font-size: 11px;
   letter-spacing: 0.01em;
   text-transform: uppercase;
@@ -2231,7 +2266,7 @@ html.is-in .restart {
   z-index: 0;
   inset: -1px;
   overflow: hidden;
-  border-radius: 6px;
+  border-radius: 4px;
   pointer-events: none;
 }
 
@@ -2270,7 +2305,7 @@ html.is-in .restart {
 
 .gate__enter.is-black .gate__fill {
   width: 100%;
-  background: #343019;
+  background: #312e1c;
   transition: background-color 140ms linear;
 }
 
@@ -2279,8 +2314,8 @@ html.is-in .restart {
 }
 
 .gate__enter.is-ready {
-  background: #343019;
-  border-color: rgba(52, 48, 25, 0.13);
+  background: #312e1c;
+  border-color: rgba(49, 46, 28, 0.13);
 }
 
 .gate__enter.is-ready .gate__fill,
@@ -2374,9 +2409,9 @@ button.dock__slot {
   width: min(1280px, calc(100% - 24px));
   height: calc(100% - 142px);
   overflow: hidden;
-  background: #fffdf4;
-  border: 1px solid rgba(52, 48, 25, 0.13);
-  border-radius: 6px;
+  background: #fdfef9;
+  border: 1px solid rgba(49, 46, 28, 0.13);
+  border-radius: 4px;
   resize: none;
   transform: translateX(-50%);
 }
@@ -2387,8 +2422,8 @@ button.dock__slot {
   height: 48px;
   flex: none;
   padding-right: 16px;
-  background: #f6f4ea;
-  border-bottom: 1px solid rgba(52, 48, 25, 0.13);
+  background: #f2f3ed;
+  border-bottom: 1px solid rgba(49, 46, 28, 0.13);
   touch-action: none;
 }
 
@@ -2401,7 +2436,7 @@ button.dock__slot {
   display: flex;
   align-items: stretch;
   min-width: 0;
-  border-left: 1px solid rgba(52, 48, 25, 0.13);
+  border-left: 1px solid rgba(49, 46, 28, 0.13);
 }
 
 .projects__tab {
@@ -2413,9 +2448,9 @@ button.dock__slot {
   overflow: hidden;
   background: transparent;
   border: 0;
-  border-right: 1px solid rgba(52, 48, 25, 0.13);
-  color: #343019;
-  font-family: "Reddit Mono", monospace;
+  border-right: 1px solid rgba(49, 46, 28, 0.13);
+  color: #312e1c;
+  font-family: "IBM Plex Mono", monospace;
   font-size: 12px;
   line-height: 48px;
   letter-spacing: 0.01em;
@@ -2427,7 +2462,7 @@ button.dock__slot {
 }
 
 .projects__tab.is-on {
-  background: #fffdf4;
+  background: #fdfef9;
   opacity: 1;
 }
 
@@ -2451,7 +2486,7 @@ button.dock__slot {
   position: relative;
   flex: 1;
   min-height: 0;
-  background: #fffdf4;
+  background: #fdfef9;
 }
 
 .projects__nav {
@@ -2476,8 +2511,8 @@ button.dock__slot {
   padding: 0;
   background: transparent;
   border: 0;
-  color: #343019;
-  font-family: "Reddit Mono", monospace;
+  color: #312e1c;
+  font-family: "IBM Plex Mono", monospace;
   font-size: 11px;
   line-height: 15px;
   text-align: left;
@@ -2491,7 +2526,8 @@ button.dock__slot {
   width: 8px;
   height: 1px;
   flex: none;
-  background: #343019;
+  background: #fd882b;
+  opacity: 0;
 }
 
 .projects__nav button.is-on {
@@ -2502,12 +2538,13 @@ button.dock__slot {
 
 .projects__nav button.is-on i {
   background: #fd882b;
+  opacity: 1;
 }
 
 .projects__scroll {
   height: 100%;
   overflow: auto;
-  scrollbar-color: rgba(52, 48, 25, 0.28) transparent;
+  scrollbar-color: rgba(49, 46, 28, 0.28) transparent;
   scrollbar-width: thin;
 }
 
@@ -2538,7 +2575,7 @@ button.dock__slot {
   flex-wrap: wrap;
   gap: 48px;
   padding-bottom: 24px;
-  border-bottom: 1px solid rgba(52, 48, 25, 0.13);
+  border-bottom: 1px solid rgba(49, 46, 28, 0.13);
 }
 
 .meta__item {
@@ -2548,7 +2585,7 @@ button.dock__slot {
 }
 
 .meta__label {
-  font-family: "Reddit Mono", monospace;
+  font-family: "IBM Plex Mono", monospace;
   font-size: 11px;
   line-height: 15px;
   letter-spacing: 0.01em;
@@ -2587,15 +2624,15 @@ button.dock__slot {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  height: 28px;
+  height: 30px;
   flex: none;
   padding: 6px 8px;
   background: transparent;
   border-radius: 4px;
-  outline: 1px solid rgba(52, 48, 25, 0.13);
+  outline: 1px solid rgba(49, 46, 28, 0.13);
   outline-offset: 0;
-  color: #343019;
-  font-family: "Reddit Mono", monospace;
+  color: #312e1c;
+  font-family: "IBM Plex Mono", monospace;
   font-size: 11px;
   line-height: 15px;
   letter-spacing: 0.01em;
@@ -2619,7 +2656,7 @@ button.dock__slot {
   width: 1px;
   height: 13px;
   flex: none;
-  background: rgba(52, 48, 25, 0.13);
+  background: rgba(49, 46, 28, 0.13);
 }
 
 .live span:last-child {
@@ -2698,15 +2735,15 @@ button.dock__slot {
 .spark {
   display: flex;
   align-items: center;
-  gap: 5px;
-  color: #343019;
-  font-family: "Reddit Mono", monospace;
+  gap: 4px;
+  color: #312e1c;
+  font-family: "IBM Plex Mono", monospace;
   font-size: 11px;
   font-weight: 400;
   line-height: 15px;
   letter-spacing: 0.01em;
-  text-transform: uppercase;
-  opacity: 1;
+  text-transform: capitalize;
+  opacity: 0.8;
 }
 
 .spark img {
@@ -2719,7 +2756,7 @@ button.dock__slot {
 .fig .spark,
 .goal .spark,
 .sub .spark {
-  opacity: 1;
+  opacity: 0.8;
 }
 
 .lede {
@@ -2761,7 +2798,7 @@ button.dock__slot {
   display: block;
   width: 100%;
   height: auto;
-  background: #f6f4ea;
+  background: #f2f3ed;
   border-radius: 8px;
 }
 
@@ -2774,7 +2811,7 @@ button.dock__slot {
   flex-direction: column;
   gap: 4px;
   padding: 5px;
-  border: 1px solid rgba(52, 48, 25, 0.13);
+  border: 1px solid rgba(49, 46, 28, 0.13);
   border-radius: 8px;
 }
 
@@ -2810,7 +2847,7 @@ button.dock__slot {
   position: relative;
   height: 312px;
   overflow: hidden;
-  background: #f6f4ea;
+  background: #f2f3ed;
   border-radius: 8px;
 }
 
@@ -2853,8 +2890,8 @@ button.dock__slot {
   display: flex;
   gap: 4px;
   padding: 2px;
-  background: #fffdf4;
-  border: 1px solid rgba(52, 48, 25, 0.13);
+  background: #fdfef9;
+  border: 1px solid rgba(49, 46, 28, 0.13);
   border-radius: 6px;
 }
 
@@ -2863,8 +2900,8 @@ button.dock__slot {
   background: transparent;
   border: 0;
   border-radius: 4px;
-  color: #343019;
-  font-family: "Reddit Mono", monospace;
+  color: #312e1c;
+  font-family: "IBM Plex Mono", monospace;
   font-size: 11px;
   line-height: 15px;
   letter-spacing: 0.01em;
@@ -2892,7 +2929,7 @@ button.dock__slot {
 .fig {
   margin: 0;
   padding: 5px 5px 0;
-  border: 1px solid rgba(52, 48, 25, 0.13);
+  border: 1px solid rgba(49, 46, 28, 0.13);
   border-radius: 8px;
 }
 
@@ -2906,7 +2943,7 @@ button.dock__slot {
   height: auto;
   aspect-ratio: auto;
   object-fit: contain;
-  background: #f6f4ea;
+  background: #f2f3ed;
   border-radius: 4px;
   pointer-events: none;
 }
@@ -2945,8 +2982,8 @@ button.dock__slot {
   width: 600px;
   height: 480px;
   padding: 0 16px 16px;
-  background: #fffdf4;
-  border: 1px solid rgba(52, 48, 25, 0.13);
+  background: #fdfef9;
+  border: 1px solid rgba(49, 46, 28, 0.13);
   border-radius: 6px;
   resize: none;
 }
@@ -2983,26 +3020,26 @@ button.dock__slot {
   display: flex;
   align-items: center;
   gap: 6px;
-  height: 28px;
+  height: 30px;
   padding: 0 8px;
   background: transparent;
-  border: 1px solid rgba(52, 48, 25, 0.13);
+  border: 1px solid rgba(49, 46, 28, 0.13);
   border-radius: 6px;
-  color: #343019;
-  font-family: "Reddit Mono", monospace;
+  color: #312e1c;
+  font-family: "IBM Plex Mono", monospace;
   font-size: 11px;
   letter-spacing: 0.01em;
   text-transform: uppercase;
 }
 
 .sketch__clear:hover {
-  background: rgba(52, 48, 25, 0.08);
+  background: rgba(49, 46, 28, 0.08);
 }
 
 .sketch__rule {
   width: 1px;
   height: 13px;
-  background: rgba(52, 48, 25, 0.13);
+  background: rgba(49, 46, 28, 0.13);
 }
 
 .swatches {
@@ -3019,12 +3056,12 @@ button.dock__slot {
   height: 16px;
   padding: 0;
   background: var(--ink);
-  border: 1px solid rgba(52, 48, 25, 0.13);
+  border: 1px solid rgba(49, 46, 28, 0.13);
   border-radius: 50%;
 }
 
-.swatch[data-color="#343019"] {
-  --ink: #343019;
+.swatch[data-color="#312e1c"] {
+  --ink: #312e1c;
 }
 
 .swatch[data-color="#FD882B"] {
@@ -3043,7 +3080,7 @@ button.dock__slot {
   top: 50%;
   width: 20px;
   height: 20px;
-  background: rgba(52, 48, 25, 0.08);
+  background: rgba(49, 46, 28, 0.08);
   border-radius: 50%;
   opacity: 0;
   transform: translate(-50%, -50%);
@@ -3095,7 +3132,7 @@ button.dock__slot {
 
   .topbar {
     z-index: 50;
-    border-bottom: 1px solid rgba(52, 48, 25, 0.13);
+    border-bottom: 1px solid rgba(49, 46, 28, 0.13);
   }
 
   .topbar__name {
@@ -3123,7 +3160,7 @@ button.dock__slot {
     flex: none;
     width: 1px;
     align-self: stretch;
-    background: rgba(52, 48, 25, 0.13);
+    background: rgba(49, 46, 28, 0.13);
   }
 
   .lang-link {
@@ -3135,8 +3172,8 @@ button.dock__slot {
     padding: 0;
     background: transparent;
     border: 0;
-    color: #343019;
-    font-family: "Reddit Mono", monospace;
+    color: #312e1c;
+    font-family: "IBM Plex Mono", monospace;
     font-size: 12px;
     font-weight: 400;
     line-height: 16px;
@@ -3213,7 +3250,7 @@ button.dock__slot {
   #phone-widgets {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 6px;
     padding: 12px 12px 92px;
   }
 
@@ -3260,8 +3297,8 @@ button.dock__slot {
     place-items: center;
     width: 100%;
     height: 100%;
-    background: #343019;
-    border: 1px solid rgba(52, 48, 25, 0.13);
+    background: #312e1c;
+    border: 1px solid rgba(49, 46, 28, 0.13);
     border-radius: 8px;
     transform-origin: center;
   }
@@ -3288,7 +3325,7 @@ button.dock__slot {
 
   .combo__label {
     margin: 12px 0 0;
-    color: #fffdf4;
+    color: #fdfef9;
     font-family: Satoshi, sans-serif;
     font-size: 13px;
     font-weight: 400;
@@ -3341,7 +3378,7 @@ button.dock__slot {
 
   .combo.is-open .combo__name {
     display: block;
-    color: #fffdf4;
+    color: #fdfef9;
     font-family: Satoshi, sans-serif;
     font-size: 13px;
     font-weight: 400;
@@ -3380,7 +3417,7 @@ button.dock__slot {
     padding: 0;
     background: transparent;
     border: 0;
-    color: #fffdf4;
+    color: #fdfef9;
     font-family: Satoshi, sans-serif;
     font-size: 13px;
     line-height: 18px;
@@ -3392,8 +3429,8 @@ button.dock__slot {
     place-items: center;
     width: 64px;
     height: 64px;
-    background: #343019;
-    border: 1.653px solid rgba(52, 48, 25, 0.13);
+    background: #312e1c;
+    border: 1.653px solid rgba(49, 46, 28, 0.13);
     border-radius: 7.8px;
   }
 
@@ -3411,7 +3448,7 @@ button.dock__slot {
     position: relative;
     top: auto;
     right: auto;
-    gap: 12px;
+    gap: 6px;
     width: 100%;
     opacity: 1;
     transform: none;
@@ -3457,7 +3494,7 @@ button.dock__slot {
     width: calc((100% - (12 / 402 * var(--app-width, 100vw))) / 2);
     min-width: 0;
     height: calc(160 / 402 * var(--app-width, 100vw));
-    border: 1px solid rgba(52, 48, 25, 0.13);
+    border: 1px solid rgba(49, 46, 28, 0.13);
   }
 
   .player__song {
@@ -3508,7 +3545,7 @@ button.dock__slot {
     gap: 6px;
     width: 76px;
     height: 40px;
-    background: #343019;
+    background: #312e1c;
     border-radius: 8px;
     transform: translateX(-50%);
   }
@@ -3524,7 +3561,7 @@ button.dock__slot {
   }
 
   .pager-dots button.is-on {
-    background: #fffdf4;
+    background: #fdfef9;
     opacity: 1;
   }
 
@@ -3577,7 +3614,7 @@ button.dock__slot {
   }
 
   .sketch {
-    border: 1px solid rgba(52, 48, 25, 0.13);
+    border: 1px solid rgba(49, 46, 28, 0.13);
   }
 
   .projects__tabs,
@@ -3598,11 +3635,11 @@ button.dock__slot {
     flex-direction: column;
     gap: 8px;
     padding: 5px 5px 12px;
-    background: #fffdf4;
-    border: 1px solid rgba(52, 48, 25, 0.13);
+    background: #fdfef9;
+    border: 1px solid rgba(49, 46, 28, 0.13);
     border-radius: 8px;
-    color: #343019;
-    font-family: "Reddit Mono", monospace;
+    color: #312e1c;
+    font-family: "IBM Plex Mono", monospace;
     font-size: 11px;
     letter-spacing: 0.01em;
     text-align: center;
@@ -3627,11 +3664,11 @@ button.dock__slot {
     gap: 6px;
     height: 30px;
     padding: 2px 8px;
-    background: #343019;
-    border: 1px solid rgba(52, 48, 25, 0.13);
+    background: #312e1c;
+    border: 1px solid rgba(49, 46, 28, 0.13);
     border-radius: 6px;
-    color: #fffdf4;
-    font-family: "Reddit Mono", monospace;
+    color: #fdfef9;
+    font-family: "IBM Plex Mono", monospace;
     font-size: 12px;
     letter-spacing: 0.01em;
     text-transform: uppercase;
@@ -3686,7 +3723,7 @@ button.dock__slot {
   .study .compare,
   .study .study-video,
   .study .plate {
-    background: #f6f4ea;
+    background: #f2f3ed;
   }
 
   .finder__body {
@@ -3706,7 +3743,7 @@ button.dock__slot {
   .projects__stage {
     overflow: auto;
     scrollbar-width: thin;
-    scrollbar-color: rgba(52, 48, 25, 0.28) transparent;
+    scrollbar-color: rgba(49, 46, 28, 0.28) transparent;
   }
 
   .projects.is-reading .projects__stage {
@@ -3721,7 +3758,7 @@ button.dock__slot {
 
   .projects__stage::-webkit-scrollbar-thumb,
   .projects__scroll::-webkit-scrollbar-thumb {
-    background: rgba(52, 48, 25, 0.28);
+    background: rgba(49, 46, 28, 0.28);
     border-radius: 8px;
   }
 
@@ -3826,8 +3863,8 @@ button.dock__slot {
 
   .close__word {
     display: block;
-    color: #343019;
-    font-family: "Reddit Mono", monospace;
+    color: #312e1c;
+    font-family: "IBM Plex Mono", monospace;
     font-size: 12px;
     font-weight: 400;
     line-height: 16px;
@@ -3856,7 +3893,7 @@ button.dock__slot {
 
   .share {
     touch-action: auto;
-    background: #fffdf4;
+    background: #fdfef9;
   }
 
   .share__body {
@@ -3865,7 +3902,7 @@ button.dock__slot {
     min-height: 0;
     overflow-x: hidden;
     overflow-y: auto;
-    background: #fffdf4;
+    background: #fdfef9;
   }
 
   .share__stage {
@@ -3942,7 +3979,7 @@ button.dock__slot {
     gap: 24px;
     padding: 32px 16px 24px;
     overflow: visible;
-    background: #fffdf4;
+    background: #fdfef9;
   }
 
   .share__intro {
@@ -3973,7 +4010,7 @@ button.dock__slot {
   .share__foot {
     justify-content: flex-end;
     gap: 5px;
-    background: #f6f4ea;
+    background: #f2f3ed;
   }
 }
 
@@ -4068,7 +4105,6 @@ html[lang="zh-CN"] .work__row,
 html[lang="zh-CN"] .exploring p,
 html[lang="zh-CN"] .exploring li,
 html[lang="zh-CN"] .bio,
-html[lang="zh-CN"] .facts,
 html[lang="zh-CN"] .weather__city,
 html[lang="zh-CN"] .trip__name,
 html[lang="zh-CN"] .trip__date,

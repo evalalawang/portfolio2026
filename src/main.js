@@ -1328,22 +1328,9 @@ const phoneHome = document.querySelector("#phone-home");
 const phoneTools = document.querySelector("#phone-tools");
 const phoneTrack = document.querySelector("#pager-track");
 const aboutCard = document.querySelector("#about");
-const aboutHeights = { wide: 0, phone: 0 };
-
-function aboutMode() {
-  return mobileQuery.matches ? "phone" : "wide";
-}
 
 function syncAboutHeight() {
-  if (!aboutCard) return;
-  const mode = aboutMode();
-  if (language() === "zh") {
-    const floor = aboutHeights[mode];
-    aboutCard.style.minHeight = floor ? `${floor}px` : "";
-    return;
-  }
-  aboutCard.style.minHeight = "";
-  aboutHeights[mode] = aboutCard.offsetHeight;
+  if (aboutCard) aboutCard.style.minHeight = "";
 }
 
 syncAboutHeight();
