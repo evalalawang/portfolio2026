@@ -38,6 +38,42 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: Satoshi;
+  src: url("/fonts/SourceHanSansSC-Normal.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  unicode-range: U+2E80-2FFF, U+3000-303F, U+31C0-31EF, U+3200-33FF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE30-FE4F, U+FF00-FFEF;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Satoshi;
+  src: url("/fonts/SourceHanSansSC-Normal.otf") format("opentype");
+  font-weight: 500;
+  font-style: normal;
+  unicode-range: U+2E80-2FFF, U+3000-303F, U+31C0-31EF, U+3200-33FF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE30-FE4F, U+FF00-FFEF;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PP Editorial New";
+  src: url("/fonts/SourceHanSansSC-Normal.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  unicode-range: U+2E80-2FFF, U+3000-303F, U+31C0-31EF, U+3200-33FF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE30-FE4F, U+FF00-FFEF;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("/fonts/SourceHanSansSC-Normal.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  unicode-range: U+2E80-2FFF, U+3000-303F, U+31C0-31EF, U+3200-33FF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE30-FE4F, U+FF00-FFEF;
+  font-display: swap;
+}
+
 * {
   box-sizing: border-box;
   cursor: none;
@@ -253,9 +289,12 @@ img {
   white-space: nowrap;
 }
 
-.tab:hover,
 .tab--on {
   background: #f2f3ed;
+}
+
+.tab:hover:not(.tab--on) {
+  background-image: linear-gradient(rgba(49, 46, 28, 0.05), rgba(49, 46, 28, 0.05));
 }
 
 .about__body {
@@ -1067,9 +1106,12 @@ img {
   white-space: nowrap;
 }
 
-.ghost:hover,
 .ghost.is-done {
-  background: #f0ecdb;
+  background-color: #f0ecdb;
+}
+
+.ghost:hover {
+  background-image: linear-gradient(rgba(49, 46, 28, 0.05), rgba(49, 46, 28, 0.05));
 }
 
 .ghost .ghost__check {
@@ -1978,7 +2020,7 @@ img {
 }
 
 .socials a:hover {
-  background: #f0ecdb;
+  background-image: linear-gradient(rgba(49, 46, 28, 0.05), rgba(49, 46, 28, 0.05));
 }
 
 .time {
@@ -2015,7 +2057,6 @@ img {
 }
 
 .time__fit-zh {
-  font-family: "Source Han Sans SC", "PingFang SC", "Noto Sans SC", sans-serif;
   text-transform: none;
 }
 
@@ -2918,7 +2959,7 @@ button.dock__slot {
 }
 
 .live:hover {
-  background: #f0ecdb;
+  background-image: linear-gradient(rgba(49, 46, 28, 0.05), rgba(49, 46, 28, 0.05));
 }
 
 .live img {
@@ -3164,25 +3205,30 @@ button.dock__slot {
   right: 12px;
   bottom: 15px;
   display: flex;
+  align-items: center;
   gap: 4px;
   padding: 2px;
-  background: #fdfef9;
-  border: 1px solid rgba(49, 46, 28, 0.13);
-  border-radius: 6px;
+  background: #f2f3ed;
+  border-radius: 2px;
 }
 
 .compare__switch button {
   position: relative;
   z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
   padding: 4px 8px;
   background: transparent;
   border: 0;
-  border-radius: 4px;
+  border-radius: 2px;
   color: #312e1c;
   font-family: "IBM Plex Mono", monospace;
   font-size: 11px;
+  font-weight: 400;
   line-height: 15px;
-  letter-spacing: 0.01em;
+  letter-spacing: -0.11px;
   text-transform: uppercase;
   opacity: 0.5;
   transition: opacity 140ms ease;
@@ -3197,8 +3243,8 @@ button.dock__slot {
 }
 
 .compare__switch .switch__pill {
-  background: #f0ecdb;
-  border-radius: 4px;
+  background: #fdfef9;
+  border-radius: 2px;
 }
 
 .subs {
@@ -3320,7 +3366,7 @@ button.dock__slot {
 }
 
 .sketch__clear:hover {
-  background: rgba(49, 46, 28, 0.08);
+  background-image: linear-gradient(rgba(49, 46, 28, 0.05), rgba(49, 46, 28, 0.05));
 }
 
 .sketch__rule {
@@ -3499,7 +3545,7 @@ button.dock__slot {
   }
 
   .lang-link.is-han {
-    font-family: "Source Han Sans SC", "PingFang SC", "Noto Sans SC", sans-serif;
+    font-family: "Source Han Sans SC", sans-serif;
     font-size: 14px;
     line-height: 18px;
     letter-spacing: 0;
@@ -4340,41 +4386,6 @@ html.is-in .pager-dots {
   transition: opacity 0.7s ease;
 }
 
-html[lang="zh-CN"] .kicker,
-html[lang="zh-CN"] .tab,
-html[lang="zh-CN"] .about__body,
-html[lang="zh-CN"] .about__body h2,
-html[lang="zh-CN"] .bio,
-html[lang="zh-CN"] .folder > span:last-child,
-html[lang="zh-CN"] .topbar__avail,
-html[lang="zh-CN"] .restart,
-html[lang="zh-CN"] .side,
-html[lang="zh-CN"] .finder__title,
-html[lang="zh-CN"] .finder__crumb,
-html[lang="zh-CN"] .trip__copy,
-html[lang="zh-CN"] .lightbox__back,
-html[lang="zh-CN"] .sketch__bar,
-html[lang="zh-CN"] .sketch__clear,
-html[lang="zh-CN"] .viewscale,
-html[lang="zh-CN"] .projects__name,
-html[lang="zh-CN"] .study-back,
-html[lang="zh-CN"] .study,
-html[lang="zh-CN"] .study__title,
-html[lang="zh-CN"] .study h2,
-html[lang="zh-CN"] .study h3,
-html[lang="zh-CN"] .lede,
-html[lang="zh-CN"] .spark,
-html[lang="zh-CN"] .meta,
-html[lang="zh-CN"] .projects__nav,
-html[lang="zh-CN"] .weather__label,
-html[lang="zh-CN"] .combo__label,
-html[lang="zh-CN"] .close__word,
-html[lang="zh-CN"] .phone-app,
-html[lang="zh-CN"] .compare__switch button,
-html[lang="zh-CN"] #time-date {
-  font-family: "Source Han Sans SC", "PingFang SC", "Noto Sans SC", sans-serif;
-}
-
 html[lang="zh-CN"] .emoji {
   font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
 }
@@ -4396,12 +4407,10 @@ html[lang="zh-CN"] .share__label,
 html[lang="zh-CN"] .share__copy,
 html[lang="zh-CN"] .share .meet,
 html[lang="zh-CN"] .share .ghost {
-  font-family: "Source Han Sans SC", "PingFang SC", "Noto Sans SC", sans-serif;
   font-weight: 400;
 }
 
 html[lang="zh-CN"] .live {
-  font-family: "Source Han Sans SC", "PingFang SC", "Noto Sans SC", sans-serif;
   font-weight: 400;
   letter-spacing: 0;
   text-transform: none;
@@ -4410,32 +4419,6 @@ html[lang="zh-CN"] .live {
 html[lang="zh-CN"] .live span:last-child {
   text-box-edge: auto;
   text-box-trim: none;
-}
-
-html[lang="zh-CN"] .contact .meet,
-html[lang="zh-CN"] .about__prose p,
-html[lang="zh-CN"] .beyond,
-html[lang="zh-CN"] .work__lead,
-html[lang="zh-CN"] .work__more,
-html[lang="zh-CN"] .work__row,
-html[lang="zh-CN"] .exploring p,
-html[lang="zh-CN"] .exploring li,
-html[lang="zh-CN"] .bio,
-html[lang="zh-CN"] .weather__city,
-html[lang="zh-CN"] .trip__name,
-html[lang="zh-CN"] .trip__date,
-html[lang="zh-CN"] .side__label,
-html[lang="zh-CN"] .side__item,
-html[lang="zh-CN"] .meta__label,
-html[lang="zh-CN"] .meta__value,
-html[lang="zh-CN"] .prose p,
-html[lang="zh-CN"] .muted,
-html[lang="zh-CN"] .col > p:not(.spark),
-html[lang="zh-CN"] .col h3,
-html[lang="zh-CN"] .card h3,
-html[lang="zh-CN"] .card p,
-html[lang="zh-CN"] .fig figcaption > p:last-child {
-  font-family: "Source Han Sans SC", "PingFang SC", "Noto Sans SC", sans-serif;
 }
 
 html[lang="zh-CN"] .contact .meet {

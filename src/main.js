@@ -689,6 +689,7 @@ function openProjects() {
 function resetStudyScroll() {
   scroller.scrollTop = 0;
   projects.scrollTop = 0;
+  syncViewscale();
 }
 
 function showStudy(id) {
@@ -779,7 +780,7 @@ function placePills() {
 function syncViewscale() {
   const scale = projects.querySelector(".viewscale");
   if (!scale) return;
-  scale.classList.toggle("is-away", scroller.scrollTop > 8);
+  scale.classList.toggle("is-away", scroller.scrollTop > 300);
 }
 
 projects.querySelectorAll(".viewscale button").forEach((button) => {
