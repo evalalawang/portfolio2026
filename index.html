@@ -456,6 +456,7 @@
           <p class="topbar__avail topbar__avail--phone">/ Available for work</p>
         </div>
         <div class="lang" role="group" aria-label="Language">
+          <span class="switch__pill" aria-hidden="true"></span>
           <button class="lang__on" type="button" data-lang="en" aria-pressed="true">EN</button>
           <button type="button" data-lang="zh" aria-pressed="false">中</button>
         </div>
@@ -687,6 +688,7 @@
                   </div>
                   <img class="compare__after" src="/case/after.jpg" alt="Redesigned My HONOR screens for device care, product discovery, and membership">
                   <div class="compare__switch" role="group" aria-label="Compare versions">
+                    <span class="switch__pill" aria-hidden="true"></span>
                     <button type="button" class="is-on" data-mode="before">Before</button>
                     <button type="button" data-mode="after">After</button>
                   </div>
@@ -1527,6 +1529,23 @@
             </article>
           </div>
         </div>
+        <div class="viewscale" role="group" aria-label="Browser size">
+          <span class="switch__pill" aria-hidden="true"></span>
+          <button class="is-on" type="button" data-scale="default" aria-pressed="true">
+            <span class="viewscale__glyph viewscale__glyph--default">
+              <img class="viewscale__ink" src="/assets/icon-view-default.svg" alt="" width="11" height="9.42857">
+              <img class="viewscale__paper" src="/assets/icon-view-default-paper.svg" alt="" width="11" height="9.42857">
+            </span>
+            <span>default</span>
+          </button>
+          <button type="button" data-scale="expand" aria-pressed="false">
+            <span class="viewscale__glyph viewscale__glyph--expand">
+              <img class="viewscale__ink" src="/assets/icon-view-expand-ink.svg" alt="" width="8.88713" height="9.45437">
+              <img class="viewscale__paper" src="/assets/icon-view-expand.svg" alt="" width="8.88713" height="9.45437">
+            </span>
+            <span>expand</span>
+          </button>
+        </div>
       </section>
 
       <section class="share" id="sharecard" data-drag hidden aria-label="Share and connect">
@@ -1652,7 +1671,18 @@
       </section>
     </div>
 
-    <img class="pointer" id="pointer" src="/assets/cursor.svg" alt="" hidden>
+    <div class="pointer" id="pointer" hidden>
+      <div class="pointer__pixel">
+        <img class="pointer__fill" src="/assets/cursor-pixel-union.svg" alt="" width="19.8916" height="20.5137">
+        <img class="pointer__body" src="/assets/cursor-pixel.svg" alt="" width="23.375" height="23">
+        <div class="pointer__sparks">
+          <img class="pointer__spark pointer__spark--1" src="/assets/cursor-spark-1.svg" alt="" width="13.044" height="12">
+          <img class="pointer__spark pointer__spark--2" src="/assets/cursor-spark-2.svg" alt="" width="16.0713" height="14.7861">
+          <img class="pointer__spark pointer__spark--3" src="/assets/cursor-spark-3.svg" alt="" width="21.6328" height="19.9014">
+        </div>
+      </div>
+      <img class="pointer__mark" src="/assets/cursor.svg" alt="" width="29.446" height="32.1741">
+    </div>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

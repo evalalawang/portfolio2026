@@ -261,10 +261,14 @@ function layerItems() {
 }
 
 function raise(win) {
+  if (win.classList.contains("projects") && !isPhone()) {
+    win.style.zIndex = "45";
+    return;
+  }
   windowZ += 1;
   if (windowZ >= DOCK_Z) {
     const ordered = layerItems()
-      .filter((item) => !item.hidden)
+      .filter((item) => !item.hidden && !(item.classList.contains("projects") && !isPhone()))
       .sort((a, b) => Number(a.style.zIndex || 0) - Number(b.style.zIndex || 0));
     let z = 28;
     ordered.forEach((item) => {
@@ -366,6 +370,7 @@ document.querySelectorAll("[data-drag]").forEach((el) => {
   el.addEventListener("pointerdown", (event) => {
     if (event.button !== 0) return;
     if (isPhone() && el.matches(".about, .folder, .finder, .projects, .sketch, .share")) return;
+    if (el.classList.contains("projects") && el.classList.contains("is-expanded")) return;
     if (event.target.closest("button, a, input, textarea, canvas, .projects__stage, .sketch__foot")) return;
     el.classList.remove("is-sizing");
     const rect = el.getBoundingClientRect();
@@ -411,6 +416,8 @@ window.addEventListener("resize", () => {
     el.style.removeProperty("top");
     el.style.removeProperty("transform");
   });
+  if (isPhone()) setCaseExpanded(false);
+  placePills();
 });
 
 function bindHover(el) {
@@ -433,6 +440,7 @@ function bindHover(el) {
 document.querySelectorAll(".folder, .file, .trip, .project, .side__item").forEach(bindHover);
 
 document.querySelector("#restart").addEventListener("click", () => {
+  setCaseExpanded(false);
   document.querySelectorAll("[data-drag]").forEach((el) => {
     el.style.removeProperty("left");
     el.style.removeProperty("top");
@@ -469,20 +477,106 @@ tabs.forEach((tab) => {
 });
 
 const pointer = document.querySelector("#pointer");
-const tipX = 7.2;
-const tipY = 7.7;
+const sparkNodes = pointer.querySelectorAll(".pointer__spark");
+const POINTER_TIP = 36;
+const SPARK_HOME = [
+  { hx: 26, hy: 1, phase: 0.4, drag: 0.07 },
+  { hx: 38, hy: 14, phase: 2.1, drag: 0.04 },
+  { hx: 0, hy: 32, phase: 4.2, drag: 0.024 },
+];
+const HOT_TARGET = "button, a, .folder, .dock__slot, [role='button'], [role='tab'], input, textarea, select, summary";
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const groups = SPARK_HOME.map((home) => ({ ...home, x: 0, y: 0 }));
+let pointerX = 0;
+let pointerY = 0;
+let pointerSpeed = 0;
+let pointerStamp = 0;
+let pointerHot = false;
+let pointerFrame = 0;
+
+function settleSparks() {
+  for (let i = 0; i < groups.length; i++) {
+    groups[i].x = pointerX + groups[i].hx;
+    groups[i].y = pointerY + groups[i].hy;
+  }
+}
+
+function placeSparks() {
+  for (let i = 0; i < groups.length; i++) {
+    const group = groups[i];
+    sparkNodes[i].style.transform = `translate(${POINTER_TIP + group.x - pointerX}px, ${POINTER_TIP + group.y - pointerY}px)`;
+  }
+}
+
+function tickSparks(now) {
+  if (pointer.hidden || pointerHot || isPhone()) {
+    pointerFrame = 0;
+    return;
+  }
+  pointerSpeed *= 0.9;
+  const still = pointerSpeed < 0.7;
+  const stretch = still ? 0 : Math.min(1, (pointerSpeed - 0.7) / 20);
+  const amp = still && !reducedMotion.matches ? 0.8 : 0;
+  const time = now * 0.0014;
+  const limit = 28 + stretch * 36;
+  for (let i = 0; i < groups.length; i++) {
+    const group = groups[i];
+    const spread = 1 + stretch * 0.55;
+    const homeX = pointerX + group.hx * spread;
+    const homeY = pointerY + group.hy * spread;
+    const follow = still ? 0.26 : group.drag + (1 - stretch) * 0.06;
+    const aimX = homeX + Math.sin(time + group.phase) * amp;
+    const aimY = homeY + Math.cos(time * 0.86 + group.phase) * amp;
+    group.x += (aimX - group.x) * follow;
+    group.y += (aimY - group.y) * follow;
+    const dx = group.x - homeX;
+    const dy = group.y - homeY;
+    const dist = Math.hypot(dx, dy);
+    if (dist > limit) {
+      const scale = limit / dist;
+      group.x = homeX + dx * scale;
+      group.y = homeY + dy * scale;
+    }
+  }
+  placeSparks();
+  pointerFrame = requestAnimationFrame(tickSparks);
+}
+
+function wakeSparks() {
+  if (pointerFrame || pointer.hidden || pointerHot || isPhone()) return;
+  pointerFrame = requestAnimationFrame(tickSparks);
+}
 
 function placePointer(x, y) {
-  pointer.style.transform = `translate(${x - tipX}px, ${y - tipY}px) rotate(-42deg)`;
+  pointer.style.transform = `translate(${x}px, ${y}px)`;
 }
 
 function hidePointer() {
   pointer.hidden = true;
+  if (pointerFrame) {
+    cancelAnimationFrame(pointerFrame);
+    pointerFrame = 0;
+  }
 }
 
 function insideViewport(x, y) {
   return x >= 0 && y >= 0 && x <= window.innerWidth && y <= window.innerHeight;
 }
+
+function setPointerHot(next) {
+  if (next === pointerHot) return;
+  pointerHot = next;
+  pointer.classList.toggle("is-hot", next);
+  if (!next) {
+    settleSparks();
+    wakeSparks();
+  } else if (pointerFrame) {
+    cancelAnimationFrame(pointerFrame);
+    pointerFrame = 0;
+  }
+}
+
+settleSparks();
 
 window.addEventListener("pointermove", (event) => {
   if (isPhone()) {
@@ -493,13 +587,26 @@ window.addEventListener("pointermove", (event) => {
     hidePointer();
     return;
   }
+  const now = performance.now();
+  const elapsed = pointerStamp ? Math.min(48, Math.max(8, now - pointerStamp)) : 16;
+  const step = Math.hypot(event.clientX - pointerX, event.clientY - pointerY) * (16 / elapsed);
+  if (step > pointerSpeed) pointerSpeed = step;
+  pointerX = event.clientX;
+  pointerY = event.clientY;
+  pointerStamp = now;
+  if (pointer.hidden) settleSparks();
   pointer.hidden = false;
-  placePointer(event.clientX, event.clientY);
+  setPointerHot(!!(event.target && event.target.closest && event.target.closest(HOT_TARGET)));
+  placePointer(pointerX, pointerY);
+  wakeSparks();
 });
 
 document.documentElement.addEventListener("pointerleave", hidePointer);
 document.addEventListener("mouseout", (event) => {
   if (!event.relatedTarget) hidePointer();
+});
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) hidePointer();
 });
 
 const projects = document.querySelector("#projects");
@@ -576,6 +683,7 @@ function openProjects() {
   raise(projects);
   markSheet();
   pushHistory();
+  requestAnimationFrame(placePills);
 }
 
 function resetStudyScroll() {
@@ -624,10 +732,68 @@ document.querySelector("#open-projects-file").addEventListener("click", (event) 
   openProjects();
 });
 
+function setCaseExpanded(expanded) {
+  const next = Boolean(expanded) && !isPhone();
+  projects.classList.toggle("is-expanded", next);
+  document.documentElement.classList.toggle("is-case-expanded", next);
+  projects.style.removeProperty("left");
+  projects.style.removeProperty("top");
+  projects.style.removeProperty("width");
+  projects.style.removeProperty("height");
+  projects.style.removeProperty("transform");
+  projects.querySelectorAll(".viewscale button").forEach((button) => {
+    const on = button.dataset.scale === (next ? "expand" : "default");
+    button.classList.toggle("is-on", on);
+    button.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  placePill(projects.querySelector(".viewscale"));
+}
+
+function placePill(group) {
+  if (!group) return;
+  const pill = group.querySelector(".switch__pill");
+  const active = group.querySelector(".is-on, .lang__on");
+  if (!pill || !active) return;
+  const groupRect = group.getBoundingClientRect();
+  const rect = active.getBoundingClientRect();
+  if (rect.width < 1) return;
+  const borderLeft = parseFloat(getComputedStyle(group).borderLeftWidth) || 0;
+  const borderTop = parseFloat(getComputedStyle(group).borderTopWidth) || 0;
+  const first = !pill.dataset.ready;
+  if (first) pill.style.transition = "none";
+  pill.style.width = `${rect.width}px`;
+  pill.style.height = `${rect.height}px`;
+  pill.style.transform = `translate(${rect.left - groupRect.left - borderLeft}px, ${rect.top - groupRect.top - borderTop}px)`;
+  if (first) {
+    pill.dataset.ready = "1";
+    requestAnimationFrame(() => {
+      pill.style.transition = "";
+    });
+  }
+}
+
+function placePills() {
+  document.querySelectorAll(".viewscale, .lang, .compare__switch").forEach(placePill);
+}
+
+function syncViewscale() {
+  const scale = projects.querySelector(".viewscale");
+  if (!scale) return;
+  scale.classList.toggle("is-away", scroller.scrollTop > 8);
+}
+
+projects.querySelectorAll(".viewscale button").forEach((button) => {
+  button.addEventListener("click", () => setCaseExpanded(button.dataset.scale === "expand"));
+});
+
+placePills();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(placePills);
+
 document.querySelector(".projects__close").addEventListener("click", () => {
   if (stepBack("projects")) return;
   projects.hidden = true;
   projects.classList.remove("is-reading");
+  setCaseExpanded(false);
   markSheet();
 });
 
@@ -697,7 +863,10 @@ document.querySelectorAll(".study-video").forEach((video) => {
   });
 });
 
-scroller.addEventListener("scroll", spyNav, { passive: true });
+scroller.addEventListener("scroll", () => {
+  spyNav();
+  syncViewscale();
+}, { passive: true });
 scroller.addEventListener("scrollend", () => {
   jumpLock = false;
 });
@@ -716,6 +885,7 @@ document.querySelectorAll(".compare__switch button").forEach((button) => {
     panel.querySelectorAll("button").forEach((item) => {
       item.classList.toggle("is-on", item === button);
     });
+    placePill(panel.querySelector(".compare__switch"));
   });
 });
 
@@ -1339,6 +1509,7 @@ document.fonts.ready.then(() => {
 });
 window.addEventListener("resize", syncAboutHeight);
 onLanguage(syncAboutHeight);
+onLanguage(() => requestAnimationFrame(placePills));
 
 const headline = document.querySelector(".headline");
 const parked = new Map();
@@ -1394,6 +1565,7 @@ function applyHistory(state) {
   if (view !== "projects") {
     projects.hidden = true;
     projects.classList.remove("is-reading");
+    setCaseExpanded(false);
   }
   if (view !== "sketch") sketch.hidden = true;
   windows.forEach((win) => {

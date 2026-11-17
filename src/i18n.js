@@ -14,6 +14,7 @@ const EXACT = new Map([
   ["My tools", "我的工具"],
   ["My projects", "我的项目"],
   ["default", "初始状态"],
+  ["expand", "展开"],
   ["note", "随写"],
   ["clear", "清除"],
   ["back to folder", "回到文件夹"],
