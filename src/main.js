@@ -4,20 +4,63 @@ import { language, onLanguage, phrase, setLanguage } from "./i18n.js";
 const TOP_BAR = 44;
 const DOCK_HEIGHT = 66;
 const DOCK_GAP = 16;
+const PARALLAX_RANGE = 5;
+const PARALLAX_HOLD = ".gate, .topbar, .dock, .folder, .about, .right-widget, .projects, .share, .sketch, .finder, .note";
+const parallaxQuery = window.matchMedia("(max-width: 768px)");
 const wallpaper = document.querySelector("#wallpaper");
-const wallpaperCanvas = document.querySelector("#wallpaper-canvas");
+const wallpaperLayers = [
+  { src: "/assets/wallpaper-sky.png", canvas: wallpaper.querySelector(".wallpaper__layer--sky canvas") },
+  { src: "/assets/wallpaper-middle.png", canvas: wallpaper.querySelector(".wallpaper__layer--middle canvas") },
+  { src: "/assets/wallpaper-foreground.png", canvas: wallpaper.querySelector(".wallpaper__layer--fore canvas") },
+];
+const skyShift = document.querySelector(".wallpaper__layer--sky");
+const middleShift = document.querySelector("#wallpaper-middle canvas");
+const foreShift = document.querySelector("#wallpaper-fore canvas");
+const stillCanvas = document.querySelector("#wallpaper-still");
 const contactCanvas = document.querySelector("#contact-dither");
 const photo = new Image();
 photo.src = "/assets/wallpaper.png";
+wallpaperLayers.forEach((layer) => {
+  layer.image = new Image();
+  layer.image.src = layer.src;
+});
 
-function paintWallpaper() {
-  if (!photo.complete || !photo.naturalWidth) return;
-  paintDither(photo, wallpaperCanvas, {
-    tile: 8,
-    levels: 5,
-    contrast: 1,
-    brightness: 105,
+const wallpaperDither = { tile: 8, levels: 5, contrast: 1, brightness: 105 };
+let wallpaperGateWaiting = false;
+
+function paintLayers() {
+  if (parallaxQuery.matches) return;
+  if (wallpaperLayers.some((layer) => !layer.image.complete || !layer.image.naturalWidth)) return;
+  if (wallpaperLayers.some((layer) => layer.canvas.clientWidth < 2)) {
+    requestAnimationFrame(paintLayers);
+    return;
+  }
+  wallpaperLayers.forEach((layer) => {
+    paintDither(layer.image, layer.canvas, { ...wallpaperDither, fit: "fill" });
   });
+  revealWallpaper();
+}
+
+function paintStill() {
+  if (!parallaxQuery.matches) return;
+  if (!photo.complete || !photo.naturalWidth) return;
+  if (stillCanvas.clientWidth < 2) {
+    requestAnimationFrame(paintStill);
+    return;
+  }
+  paintDither(photo, stillCanvas, wallpaperDither);
+  revealWallpaper();
+}
+
+function revealWallpaper() {
+  if (document.documentElement.classList.contains("is-wallpaper")) return;
+  alignParallax();
+  document.documentElement.classList.add("is-wallpaper");
+  document.documentElement.dataset.dither = "ready";
+  if (wallpaperGateWaiting) {
+    wallpaperGateWaiting = false;
+    typeGate();
+  }
 }
 
 function paintContact() {
@@ -30,24 +73,159 @@ function paintContact() {
   });
 }
 
-function paintAll() {
-  if (!photo.complete || !photo.naturalWidth) return;
-  if (wallpaperCanvas.clientWidth < 2 || contactCanvas.clientWidth < 2) {
-    requestAnimationFrame(paintAll);
+let contactPainted = false;
+function paintContactWhenReady() {
+  if (contactPainted || !photo.complete || !photo.naturalWidth) return;
+  if (contactCanvas.clientWidth < 2) {
+    requestAnimationFrame(paintContactWhenReady);
     return;
   }
-  paintWallpaper();
   paintContact();
-  document.documentElement.dataset.dither = "ready";
+  contactPainted = true;
+}
+
+function paintAll() {
+  if (parallaxQuery.matches) paintStill();
+  else paintLayers();
+  paintContactWhenReady();
 }
 
 photo.addEventListener("load", paintAll);
-if (photo.complete) paintAll();
+wallpaperLayers.forEach((layer) => layer.image.addEventListener("load", paintAll));
+if (photo.complete || wallpaperLayers.some((layer) => layer.image.complete)) paintAll();
+
+const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+const gateEnterButton = document.querySelector("#gate-enter");
+let parallaxOrigin = null;
+let parallaxRest = null;
+let parallaxAimX = 0;
+let parallaxAimY = 0;
+let parallaxX = 0;
+let parallaxY = 0;
+let parallaxFrame = 0;
+
+function rememberParallaxOrigin(force) {
+  const gate = document.getElementById("gate");
+  if (gate.hidden && parallaxOrigin && !force) return;
+  const hidden = gate.hidden;
+  if (hidden) gate.hidden = false;
+  const rect = gateEnterButton.getBoundingClientRect();
+  if (hidden) gate.hidden = true;
+  if (rect.width < 1 || rect.height < 1) return;
+  parallaxOrigin = {
+    x: rect.left + rect.width / 2,
+    y: rect.top + rect.height / 2,
+  };
+  parallaxRest = {
+    left: rect.left,
+    top: rect.top,
+    right: rect.right,
+    bottom: rect.bottom,
+  };
+}
+
+function pointerAtEnterButton(x, y) {
+  if (!parallaxRest) return false;
+  return x >= parallaxRest.left && x <= parallaxRest.right && y >= parallaxRest.top && y <= parallaxRest.bottom;
+}
+
+function alignParallax() {
+  rememberParallaxOrigin(true);
+  parallaxAimX = 0;
+  parallaxAimY = 0;
+  parallaxX = 0;
+  parallaxY = 0;
+  applyParallax();
+}
+
+function parallaxOpen() {
+  return document.documentElement.classList.contains("is-in") && !parallaxQuery.matches && !motionQuery.matches;
+}
+
+function applyParallax() {
+  const x = parallaxX * PARALLAX_RANGE;
+  const y = parallaxY * PARALLAX_RANGE;
+  middleShift.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0)`;
+  foreShift.style.transform = `translate3d(${(-x).toFixed(2)}px, ${(-y).toFixed(2)}px, 0)`;
+  skyShift.style.transform = `translate3d(0, ${(-y).toFixed(2)}px, 0)`;
+}
+
+function tickParallax() {
+  parallaxFrame = 0;
+  const dx = parallaxAimX - parallaxX;
+  const dy = parallaxAimY - parallaxY;
+  if (Math.abs(dx) < 0.001 && Math.abs(dy) < 0.001) {
+    parallaxX = parallaxAimX;
+    parallaxY = parallaxAimY;
+  } else {
+    parallaxX += dx * 0.16;
+    parallaxY += dy * 0.16;
+    wakeParallax();
+  }
+  applyParallax();
+}
+
+function wakeParallax() {
+  if (!parallaxFrame) parallaxFrame = requestAnimationFrame(tickParallax);
+}
+
+function trackParallax(event) {
+  rememberParallaxOrigin();
+  if (!parallaxOpen()) {
+    if (parallaxAimX || parallaxAimY) {
+      parallaxAimX = 0;
+      parallaxAimY = 0;
+      wakeParallax();
+    }
+    return;
+  }
+  const target = event.target;
+  if (target && target.closest && target.closest(PARALLAX_HOLD)) return;
+  if (pointerAtEnterButton(event.clientX, event.clientY)) {
+    parallaxAimX = 0;
+    parallaxAimY = 0;
+    wakeParallax();
+    return;
+  }
+  const width = window.innerWidth || 1;
+  const height = window.innerHeight || 1;
+  const origin = parallaxOrigin || { x: width / 2, y: height / 2 };
+  const reachX = Math.max(origin.x, width - origin.x) || 1;
+  const reachY = Math.max(origin.y, height - origin.y) || 1;
+  parallaxAimX = Math.min(1, Math.max(-1, (event.clientX - origin.x) / reachX));
+  parallaxAimY = Math.min(1, Math.max(-1, (event.clientY - origin.y) / reachY));
+  wakeParallax();
+}
+
+rememberParallaxOrigin();
+window.addEventListener("resize", () => rememberParallaxOrigin(true));
+
+parallaxQuery.addEventListener("change", () => {
+  if (!parallaxOpen()) {
+    parallaxAimX = 0;
+    parallaxAimY = 0;
+    wakeParallax();
+  }
+});
+motionQuery.addEventListener("change", () => {
+  if (!parallaxOpen()) {
+    parallaxAimX = 0;
+    parallaxAimY = 0;
+    wakeParallax();
+  }
+});
 
 const wallpaperObserver = new ResizeObserver(() => {
-  requestAnimationFrame(paintWallpaper);
+  requestAnimationFrame(() => {
+    if (parallaxQuery.matches) paintStill();
+    else paintLayers();
+  });
 });
 wallpaperObserver.observe(wallpaper);
+parallaxQuery.addEventListener("change", () => {
+  if (parallaxQuery.matches) paintStill();
+  else paintLayers();
+});
 
 const timeButton = document.querySelector("#time-button");
 const rightWidget = document.querySelector("#right-widget");
@@ -579,6 +757,7 @@ function setPointerHot(next) {
 settleSparks();
 
 window.addEventListener("pointermove", (event) => {
+  trackParallax(event);
   if (isPhone()) {
     hidePointer();
     return;
@@ -1461,11 +1640,13 @@ function openGate() {
   document.documentElement.classList.remove("is-in");
   gate.hidden = false;
   gate.classList.remove("is-leaving");
-  typeGate();
+  if (document.documentElement.classList.contains("is-wallpaper")) typeGate();
+  else wallpaperGateWaiting = true;
 }
 
 function closeGate() {
   if (!gateReady) return;
+  alignParallax();
   document.documentElement.classList.add("is-in");
   requestAnimationFrame(() => {
     document.documentElement.classList.remove("is-gated");
