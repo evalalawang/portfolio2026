@@ -64,12 +64,9 @@ export function paintDither(img, canvas, params) {
     canvas.height = height;
   }
   const ctx = canvas.getContext("2d", { willReadFrequently: true });
+  const cover = coverRect(img.naturalWidth, img.naturalHeight, width, height);
   ctx.clearRect(0, 0, width, height);
-  if (params.fit === "fill") ctx.drawImage(img, 0, 0, width, height);
-  else {
-    const cover = coverRect(img.naturalWidth, img.naturalHeight, width, height);
-    ctx.drawImage(img, cover.x, cover.y, cover.width, cover.height);
-  }
+  ctx.drawImage(img, cover.x, cover.y, cover.width, cover.height);
   const image = ctx.getImageData(0, 0, width, height);
   const data = image.data;
   const tile = tiles[params.tile];
