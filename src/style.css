@@ -15,10 +15,18 @@
 }
 
 @font-face {
-  font-family: "PP Editorial New";
-  src: local("PP Editorial New"), url("/fonts/PPEditorialNew-Regular.ttf") format("truetype");
+  font-family: "Source Serif Pro";
+  src: url("/fonts/SourceSerifPro-Regular.otf") format("opentype");
   font-weight: 400;
   font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Serif Pro";
+  src: url("/fonts/SourceSerifPro-It.otf") format("opentype");
+  font-weight: 400;
+  font-style: italic;
   font-display: swap;
 }
 
@@ -33,6 +41,14 @@
 @font-face {
   font-family: "IBM Plex Mono";
   src: url("/fonts/IBMPlexMono-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Reddit Mono";
+  src: url("/fonts/RedditMono-Regular.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -57,7 +73,7 @@
 }
 
 @font-face {
-  font-family: "PP Editorial New";
+  font-family: "Source Serif Pro";
   src: url("/fonts/SourceHanSansSC-Normal.otf") format("opentype");
   font-weight: 400;
   font-style: normal;
@@ -66,7 +82,25 @@
 }
 
 @font-face {
+  font-family: "Source Serif Pro";
+  src: url("/fonts/SourceHanSansSC-Normal.otf") format("opentype");
+  font-weight: 400;
+  font-style: italic;
+  unicode-range: U+2E80-2FFF, U+3000-303F, U+31C0-31EF, U+3200-33FF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE30-FE4F, U+FF00-FFEF;
+  font-display: swap;
+}
+
+@font-face {
   font-family: "IBM Plex Mono";
+  src: url("/fonts/SourceHanSansSC-Normal.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  unicode-range: U+2E80-2FFF, U+3000-303F, U+31C0-31EF, U+3200-33FF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE30-FE4F, U+FF00-FFEF;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Reddit Mono";
   src: url("/fonts/SourceHanSansSC-Normal.otf") format("opentype");
   font-weight: 400;
   font-style: normal;
@@ -88,7 +122,7 @@ body {
   margin: 0;
   overflow: hidden;
   background: #fdfef9;
-  color: #312e1c;
+  color: #2A2719;
   cursor: none;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -170,12 +204,46 @@ img {
   width: 600px;
   margin: 0;
   color: #fdfef9;
-  font-family: "PP Editorial New", "Iowan Old Style", Palatino, Georgia, serif;
+  font-family: "Source Serif Pro", "Iowan Old Style", Palatino, Georgia, serif;
   font-size: 52px;
   font-weight: 400;
   line-height: 1.2;
-  letter-spacing: -0.52px;
+  letter-spacing: -0.055em;
   pointer-events: none;
+}
+
+.headline i,
+.gate__text i,
+.about__body h2 i,
+.share__intro h2 i,
+.study h2 i {
+  font-style: italic;
+}
+
+.folder::after,
+.file::after,
+.project::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  inset: -9px;
+  pointer-events: none;
+  opacity: 0;
+  background-image:
+    url("/assets/corner-mark.svg"),
+    url("/assets/corner-mark.svg"),
+    url("/assets/corner-mark.svg"),
+    url("/assets/corner-mark.svg");
+  background-repeat: no-repeat;
+  background-position: left top, right top, left bottom, right bottom;
+  background-size: 10px 9.2px;
+  transition: opacity 160ms ease;
+}
+
+.folder:hover::after,
+.file:hover::after,
+.project:hover::after {
+  opacity: 1;
 }
 
 .folder {
@@ -207,7 +275,7 @@ img {
   inset: -4px;
   z-index: 0;
   border-radius: 4px;
-  background: rgba(49, 46, 28, 0.08);
+  background: rgba(42, 39, 25, 0.08);
   opacity: 0;
   pointer-events: none;
 }
@@ -249,7 +317,7 @@ img {
   padding-top: 16px;
   overflow: hidden;
   background: #fdfef9;
-  border: 1px solid rgba(49, 46, 28, 0.13);
+  border: 1px solid rgba(42, 39, 25, 0.13);
   border-radius: 4px;
   touch-action: none;
   user-select: none;
@@ -277,14 +345,14 @@ img {
   height: 30px;
   padding: 6px 12px;
   background: transparent;
-  border: 1px solid rgba(49, 46, 28, 0.13);
-  border-radius: 4px;
-  color: #312e1c;
+  border: 1px solid rgba(42, 39, 25, 0.13);
+  border-radius: 2px;
+  color: #2A2719;
   font-family: "IBM Plex Mono", monospace;
   font-size: 12px;
   font-weight: 400;
   line-height: 16px;
-  letter-spacing: 0.01em;
+  letter-spacing: 0;
   text-transform: uppercase;
   white-space: nowrap;
 }
@@ -294,7 +362,7 @@ img {
 }
 
 .tab:hover:not(.tab--on) {
-  background-image: linear-gradient(rgba(49, 46, 28, 0.05), rgba(49, 46, 28, 0.05));
+  background-image: linear-gradient(rgba(42, 39, 25, 0.05), rgba(42, 39, 25, 0.05));
 }
 
 .about__body {
@@ -303,7 +371,7 @@ img {
   width: 100%;
   padding: 24px 24px 24px 20px;
   background: #f2f3ed;
-  border-top: 1px solid rgba(49, 46, 28, 0.07);
+  border-top: 1px solid rgba(42, 39, 25, 0.07);
 }
 
 .about__body > div {
@@ -327,12 +395,12 @@ img {
 
 .about__body h2 {
   margin: 0;
-  color: #312e1c;
-  font-family: "PP Editorial New", "Iowan Old Style", Palatino, Georgia, serif;
+  color: #2A2719;
+  font-family: "Source Serif Pro", "Iowan Old Style", Palatino, Georgia, serif;
   font-size: 22px;
   font-weight: 400;
-  line-height: 28px;
-  letter-spacing: -0.44px;
+  line-height: 27px;
+  letter-spacing: -0.04em;
 }
 
 .kicker {
@@ -340,19 +408,19 @@ img {
   align-items: center;
   gap: 6px;
   margin: 0;
-  color: #312e1c;
+  color: #2A2719;
   font-family: "IBM Plex Mono", monospace;
   font-size: 12px;
   font-weight: 400;
   line-height: 16px;
-  letter-spacing: 0.01em;
+  letter-spacing: 0;
   text-transform: uppercase;
 }
 
 .about__prose p,
 .beyond,
 .work__more {
-  color: #312e1c;
+  color: #2A2719;
   font-family: Satoshi, sans-serif;
   font-size: 14px;
   font-weight: 400;
@@ -377,7 +445,7 @@ img {
   display: flex;
   align-items: center;
   gap: 4px;
-  color: #312e1c;
+  color: #2A2719;
   font-family: "IBM Plex Mono", monospace;
   font-size: 11px;
   line-height: 15px;
@@ -398,7 +466,7 @@ img {
   padding: 3px 8px 4px;
   background: rgba(253, 136, 43, 0.1);
   border: 1px solid rgba(173, 81, 1, 0.3);
-  border-radius: 4px;
+  border-radius: 2px;
   color: #ad5101;
   font-family: Satoshi, sans-serif;
   font-size: 13px;
@@ -414,7 +482,7 @@ img {
 }
 
 .work__lead {
-  color: #312e1c;
+  color: #2A2719;
   font-family: Satoshi, sans-serif;
   font-size: 14px;
   line-height: 19px;
@@ -426,7 +494,7 @@ img {
   display: flex;
   align-items: center;
   gap: 4px;
-  color: #312e1c;
+  color: #2A2719;
   font-family: Satoshi, sans-serif;
   font-size: 14px;
   line-height: 19px;
@@ -486,7 +554,7 @@ img {
   padding: 24px 16px 24px 20px;
   overflow: hidden;
   background: #fdfef9;
-  border: 1px solid rgba(49, 46, 28, 0.13);
+  border: 1px solid rgba(42, 39, 25, 0.13);
   border-radius: 4px;
 }
 
@@ -570,13 +638,13 @@ img {
   height: 30px;
   flex: none;
   padding: 6px 8px;
-  background: #312e1c;
-  border-radius: 4px;
+  background: #2A2719;
+  border-radius: 2px;
   color: #fdfef9;
   font-family: "IBM Plex Mono", monospace;
   font-size: 11px;
   line-height: 16px;
-  letter-spacing: 0.01em;
+  letter-spacing: 0;
   text-decoration: none;
   text-transform: uppercase;
   white-space: nowrap;
@@ -590,11 +658,11 @@ img {
   display: block;
   width: 16px;
   height: 11px;
+  opacity: 0.6;
 }
 
 .meet .restart__rule {
   width: 1px;
-  margin-right: -2px;
   background: rgba(253, 254, 249, 0.13);
 }
 
@@ -617,7 +685,7 @@ img {
   padding: 0;
   background: #fd882b;
   border: 0;
-  border-radius: 4px;
+  border-radius: 2px;
 }
 
 .share-open:hover {
@@ -641,7 +709,7 @@ img {
   height: min(655px, calc(100% - 126px));
   overflow: hidden;
   background: transparent;
-  border: 1px solid rgba(49, 46, 28, 0.13);
+  border: 1px solid rgba(42, 39, 25, 0.13);
   border-radius: 6px;
   background-clip: padding-box;
   touch-action: none;
@@ -663,7 +731,7 @@ img {
   flex: none;
   padding: 0 20px;
   background: #f2f3ed;
-  border-bottom: 1px solid rgba(49, 46, 28, 0.13);
+  border-bottom: 1px solid rgba(42, 39, 25, 0.13);
 }
 
 .share__title {
@@ -671,11 +739,11 @@ img {
   align-items: center;
   gap: 6px;
   min-width: 0;
-  color: #312e1c;
+  color: #2A2719;
   font-family: "IBM Plex Mono", monospace;
   font-size: 12px;
   line-height: 16px;
-  letter-spacing: 0.01em;
+  letter-spacing: 0;
   text-transform: uppercase;
 }
 
@@ -762,7 +830,7 @@ img {
   overflow: hidden;
   background: #fdfef9;
   background-clip: padding-box;
-  border: 1px solid rgba(49, 46, 28, 0.13);
+  border: 1px solid rgba(42, 39, 25, 0.13);
   border-radius: 4px;
 }
 
@@ -780,28 +848,59 @@ img {
   display: flex;
   flex-direction: column;
   gap: 7px;
-  width: 149px;
+  width: max-content;
+  max-width: 200px;
 }
 
 .biz__kicker {
   margin: 0;
-  color: #312e1c;
+  color: #2A2719;
   font-family: "IBM Plex Mono", monospace;
   font-size: 11px;
   font-weight: 400;
   line-height: 15px;
-  letter-spacing: 0.01em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: capitalize;
+  opacity: 0.6;
+}
+
+.biz__kicker--name {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  opacity: 1;
+}
+
+.biz__kicker--name img {
+  display: block;
+  width: 12px;
+  height: 12px;
+  flex: none;
+}
+
+.biz__kicker--name span {
+  opacity: 0.6;
 }
 
 .biz__name {
   margin: 0;
-  color: #312e1c;
-  font-family: "PP Editorial New", "Iowan Old Style", Palatino, Georgia, serif;
+  color: #2A2719;
+  font-family: "Source Serif Pro", "Iowan Old Style", Palatino, Georgia, serif;
   font-size: 32px;
   font-weight: 400;
   line-height: 32px;
-  letter-spacing: -0.45px;
+  letter-spacing: -0.055em;
+  white-space: nowrap;
+}
+
+.biz__sparkle {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 225px;
+  width: 103px;
+  height: 87px;
+  pointer-events: none;
 }
 
 .biz__portrait {
@@ -828,7 +927,7 @@ img {
 .biz__focus,
 .biz__meta p:not(.biz__kicker) {
   margin: 0;
-  color: #312e1c;
+  color: #2A2719;
   font-family: Satoshi, sans-serif;
   font-size: 13px;
   font-weight: 400;
@@ -840,29 +939,36 @@ img {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 38px;
+  width: 100%;
+}
+
+.biz__meta .biz__block--tight {
+  width: 160px;
 }
 
 .biz__block--end {
   align-items: flex-end;
+  width: 83px;
   text-align: right;
 }
 
 .biz__qrwrap {
   position: absolute;
+  top: 288px;
   right: 7px;
-  bottom: 0;
   left: 7px;
-  display: grid;
-  place-items: center;
   height: 203px;
   background: #f2f3ed;
   border-radius: 4px 4px 0 0;
 }
 
 .biz__qr {
+  position: absolute;
+  top: 35px;
+  left: 50%;
   width: 108px;
   height: 108px;
+  transform: translateX(-50%);
 }
 
 .share__save {
@@ -872,8 +978,8 @@ img {
   height: 30px;
   padding: 0;
   background: #fdfef9;
-  border: 1px solid rgba(49, 46, 28, 0.13);
-  border-radius: 4px;
+  border: 1px solid rgba(42, 39, 25, 0.13);
+  border-radius: 2px;
 }
 
 .share__save:hover {
@@ -909,17 +1015,17 @@ img {
 }
 
 .share__intro h2 {
-  color: #312e1c;
-  font-family: "PP Editorial New", "Iowan Old Style", Palatino, Georgia, serif;
-  font-size: 24px;
+  color: #2A2719;
+  font-family: "Source Serif Pro", "Iowan Old Style", Palatino, Georgia, serif;
+  font-size: 28px;
   font-weight: 400;
-  line-height: 30px;
-  letter-spacing: -0.45px;
+  line-height: 32px;
+  letter-spacing: -0.05em;
 }
 
 .share__intro p {
   margin-top: 5px;
-  color: #312e1c;
+  color: #2A2719;
   font-family: Satoshi, sans-serif;
   font-size: 14px;
   line-height: 18px;
@@ -932,7 +1038,7 @@ img {
 
 .share__line {
   height: 1px;
-  background: rgba(49, 46, 28, 0.13);
+  background: rgba(42, 39, 25, 0.13);
 }
 
 .share__profile {
@@ -946,11 +1052,11 @@ img {
   align-items: center;
   gap: 4px;
   height: 15px;
-  color: #312e1c;
+  color: #2A2719;
   font-family: "IBM Plex Mono", monospace;
   font-size: 11px;
   line-height: 15px;
-  letter-spacing: 0.01em;
+  letter-spacing: 0;
   text-transform: none;
   opacity: 0.8;
 }
@@ -961,7 +1067,7 @@ img {
 }
 
 .share__bio {
-  color: #312e1c;
+  color: #2A2719;
   font-family: Satoshi, sans-serif;
   font-size: 14px;
   line-height: 19px;
@@ -981,7 +1087,7 @@ img {
   padding: 3px 8px 4px;
   background: rgba(253, 136, 43, 0.1);
   border: 1px solid rgba(173, 81, 1, 0.3);
-  border-radius: 4px;
+  border-radius: 2px;
   color: #ad5101;
   font-family: Satoshi, sans-serif;
   font-size: 13px;
@@ -997,11 +1103,11 @@ img {
 }
 
 .share__label {
-  color: #312e1c;
+  color: #2A2719;
   font-family: "IBM Plex Mono", monospace;
   font-size: 11px;
   line-height: 15px;
-  letter-spacing: 0.01em;
+  letter-spacing: 0;
   text-transform: none;
   opacity: 0.6;
 }
@@ -1013,8 +1119,8 @@ img {
   gap: 8px;
   padding: 5px;
   background: #f2f3ed;
-  border: 1px solid rgba(49, 46, 28, 0.13);
-  border-radius: 6px;
+  border: 1px solid rgba(42, 39, 25, 0.13);
+  border-radius: 2px;
 }
 
 .share__url {
@@ -1023,7 +1129,7 @@ img {
   gap: 6px;
   min-width: 0;
   padding: 0 8px;
-  color: #312e1c;
+  color: #2A2719;
   font-family: Satoshi, sans-serif;
   font-size: 14px;
   line-height: 18px;
@@ -1050,12 +1156,12 @@ img {
   padding: 6px 10px;
   background: #fd882b;
   border: 0;
-  border-radius: 4px;
+  border-radius: 2px;
   color: #fdfef9;
   font-family: "IBM Plex Mono", monospace;
   font-size: 11px;
   line-height: 16px;
-  letter-spacing: 0.01em;
+  letter-spacing: 0;
   text-transform: uppercase;
 }
 
@@ -1077,7 +1183,7 @@ img {
   flex: none;
   padding: 20px;
   background: #f2f3ed;
-  border-top: 1px solid rgba(49, 46, 28, 0.13);
+  border-top: 1px solid rgba(42, 39, 25, 0.13);
 }
 
 .share__foot-actions {
@@ -1094,14 +1200,14 @@ img {
   padding: 6px 8px;
   background: transparent;
   border: 0;
-  border-radius: 4px;
-  outline: 1px solid rgba(49, 46, 28, 0.13);
+  border-radius: 2px;
+  outline: 1px solid rgba(42, 39, 25, 0.13);
   outline-offset: 0;
-  color: #312e1c;
+  color: #2A2719;
   font-family: "IBM Plex Mono", monospace;
   font-size: 11px;
   line-height: 16px;
-  letter-spacing: 0.01em;
+  letter-spacing: 0;
   text-transform: uppercase;
   white-space: nowrap;
 }
@@ -1111,7 +1217,7 @@ img {
 }
 
 .ghost:hover {
-  background-image: linear-gradient(rgba(49, 46, 28, 0.05), rgba(49, 46, 28, 0.05));
+  background-image: linear-gradient(rgba(42, 39, 25, 0.05), rgba(42, 39, 25, 0.05));
 }
 
 .ghost .ghost__check {
@@ -1157,7 +1263,7 @@ img {
   width: 1px;
   height: 13px;
   flex: none;
-  background: rgba(49, 46, 28, 0.13);
+  background: rgba(42, 39, 25, 0.13);
 }
 
 .contact__id {
@@ -1173,17 +1279,17 @@ img {
 }
 
 .contact__name h1 {
-  color: #312e1c;
-  font-family: "PP Editorial New", "Iowan Old Style", Palatino, Georgia, serif;
+  color: #2A2719;
+  font-family: "Source Serif Pro", "Iowan Old Style", Palatino, Georgia, serif;
   font-size: 22px;
   font-weight: 400;
-  line-height: 28px;
-  letter-spacing: -0.01em;
+  line-height: 27px;
+  letter-spacing: -0.04em;
 }
 
 .handle,
 .facts {
-  color: #312e1c;
+  color: #2A2719;
   font-family: Satoshi, sans-serif;
   font-size: 13px;
   font-weight: 400;
@@ -1198,7 +1304,7 @@ img {
 }
 
 .bio {
-  color: #312e1c;
+  color: #2A2719;
   font-family: Satoshi, sans-serif;
   font-size: 14px;
   font-weight: 400;
@@ -1239,8 +1345,8 @@ img {
   gap: 20px;
   width: 100%;
   padding: 12px 20px 12px 16px;
-  background: #312e1c;
-  border: 1px solid rgba(49, 46, 28, 0.13);
+  background: #2A2719;
+  border: 1px solid rgba(42, 39, 25, 0.13);
   border-radius: 4px;
 }
 
@@ -1355,7 +1461,7 @@ img {
   width: calc((100% - 6px) / 2);
   min-width: 0;
   height: 160px;
-  border: 1px solid rgba(49, 46, 28, 0.13);
+  border: 1px solid rgba(42, 39, 25, 0.13);
   border-radius: 4px;
 }
 
@@ -1364,7 +1470,7 @@ img {
   flex-direction: column;
   justify-content: space-between;
   padding: 16px 20px;
-  background: #312e1c;
+  background: #2A2719;
 }
 
 .weather__city {
@@ -1379,7 +1485,7 @@ img {
 .weather__foot {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 10px;
 }
 
 .temp {
@@ -1393,19 +1499,23 @@ img {
 }
 
 .temp__n {
-  font-family: "PP Editorial New", "Iowan Old Style", Palatino, Georgia, serif;
+  font-family: "Source Serif Pro", "Iowan Old Style", Palatino, Georgia, serif;
   font-size: 56px;
   font-weight: 400;
-  line-height: 56px;
+  line-height: 1;
   letter-spacing: -0.45px;
+  text-box-edge: cap alphabetic;
+  text-box-trim: trim-both;
 }
 
 .temp__u {
   font-size: 17px;
   font-weight: 400;
-  line-height: 17px;
-  margin-top: -1px;
+  line-height: 1;
+  margin-top: 0;
   letter-spacing: 0;
+  text-box-edge: cap alphabetic;
+  text-box-trim: trim-both;
 }
 
 .weather__sky {
@@ -1476,7 +1586,7 @@ img {
   height: 480px;
   overflow: hidden;
   background: #fdfef9;
-  border: 1px solid rgba(49, 46, 28, 0.13);
+  border: 1px solid rgba(42, 39, 25, 0.13);
   border-radius: 4px;
   touch-action: none;
 }
@@ -1490,8 +1600,8 @@ img {
 }
 
 .finder.is-lightbox {
-  background: #312e1c;
-  border: 1px solid rgba(49, 46, 28, 0.13);
+  background: #2A2719;
+  border: 1px solid rgba(42, 39, 25, 0.13);
 }
 
 .finder__crumb {
@@ -1502,12 +1612,12 @@ img {
   height: 100%;
   margin-left: 20px;
   padding-left: 20px;
-  border-left: 1px solid rgba(49, 46, 28, 0.13);
-  color: #312e1c;
+  border-left: 1px solid rgba(42, 39, 25, 0.13);
+  color: #2A2719;
   font-family: "IBM Plex Mono", monospace;
   font-size: 12px;
   line-height: 16px;
-  letter-spacing: 0.01em;
+  letter-spacing: 0;
   text-transform: uppercase;
   white-space: nowrap;
 }
@@ -1541,7 +1651,7 @@ img {
   position: absolute;
   inset: 0;
   display: none;
-  background: #312e1c;
+  background: #2A2719;
 }
 
 .finder.is-lightbox .lightbox {
@@ -1635,13 +1745,13 @@ img {
   gap: 6px;
   height: 30px;
   padding: 1px 8px 2px 8px;
-  background: #312e1c;
+  background: #2A2719;
   border: 1px solid rgba(253, 254, 249, 0.23);
   border-radius: 6px;
   color: #fdfef9;
   font-family: "IBM Plex Mono", monospace;
   font-size: 11px;
-  letter-spacing: 0.01em;
+  letter-spacing: 0;
   text-transform: uppercase;
 }
 
@@ -1661,7 +1771,7 @@ img {
   flex: none;
   padding: 0 20px;
   background: #f2f3ed;
-  border-bottom: 1px solid rgba(49, 46, 28, 0.13);
+  border-bottom: 1px solid rgba(42, 39, 25, 0.13);
 }
 
 .finder__close {
@@ -1687,16 +1797,16 @@ img {
   width: 144px;
   height: 432px;
   padding: 10px;
-  border-right: 1px solid rgba(49, 46, 28, 0.13);
+  border-right: 1px solid rgba(42, 39, 25, 0.13);
 }
 
 .side__label {
   padding: 10px 12px;
-  color: #312e1c;
+  color: #2A2719;
   font-family: "IBM Plex Mono", monospace;
   font-size: 11px;
   line-height: 15px;
-  letter-spacing: 0.01em;
+  letter-spacing: 0;
   text-transform: uppercase;
   opacity: 0.5;
 }
@@ -1710,11 +1820,11 @@ img {
   background: transparent;
   border: 0;
   border-radius: 4px;
-  color: #312e1c;
+  color: #2A2719;
   font-family: "IBM Plex Mono", monospace;
   font-size: 12px;
   line-height: 16px;
-  letter-spacing: 0.01em;
+  letter-spacing: 0;
   text-align: left;
   text-transform: uppercase;
   white-space: nowrap;
@@ -1739,7 +1849,7 @@ img {
   padding: 0;
   background: transparent;
   border: 0;
-  color: #312e1c;
+  color: #2A2719;
   font-family: Satoshi, sans-serif;
   font-size: 13px;
   font-weight: 400;
@@ -1758,8 +1868,8 @@ img {
   position: relative;
   width: 50px;
   height: 50px;
-  background: #312e1c;
-  border: 1.272px solid rgba(49, 46, 28, 0.13);
+  background: #2A2719;
+  border: 1.272px solid rgba(42, 39, 25, 0.13);
   border-radius: 6px;
 }
 
@@ -1820,15 +1930,14 @@ img {
   width: 100%;
   padding: 5px;
   background: transparent;
-  border: 1px solid rgba(49, 46, 28, 0.13);
-  border-radius: 8px;
-  color: #312e1c;
+  border: 1px solid rgba(42, 39, 25, 0.13);
+  border-radius: 4px;
+  color: #2A2719;
   text-align: left;
 }
 
 .trip.is-hot {
   background: #f2f3ed;
-  border-color: #312e1c;
 }
 
 .trip__photo {
@@ -1836,7 +1945,7 @@ img {
   width: 144px;
   height: 130px;
   overflow: hidden;
-  border-radius: 4px;
+  border-radius: 2px;
 }
 
 .trip__pic {
@@ -1890,7 +1999,7 @@ img {
   font-family: "IBM Plex Mono", monospace;
   font-size: 11px;
   line-height: 15px;
-  letter-spacing: 0.01em;
+  letter-spacing: 0;
   text-transform: uppercase;
   opacity: 0.5;
 }
@@ -1914,7 +2023,7 @@ img {
   width: 44px;
   height: 44px;
   flex: none;
-  border-right: 1px solid rgba(49, 46, 28, 0.13);
+  border-right: 1px solid rgba(42, 39, 25, 0.13);
 }
 
 .topbar__name {
@@ -1930,11 +2039,11 @@ img {
 
 .topbar__name p,
 .time {
-  color: #312e1c;
+  color: #2A2719;
   font-family: "IBM Plex Mono", monospace;
   font-size: 12px;
   font-weight: 400;
-  letter-spacing: 0.01em;
+  letter-spacing: 0;
   text-transform: uppercase;
   white-space: nowrap;
 }
@@ -1958,6 +2067,7 @@ img {
   flex: none;
   padding: 2px;
   background: #f2f3ed;
+  border: 1px solid rgba(42, 39, 25, 0.07);
   border-radius: 2px;
 }
 
@@ -1973,12 +2083,12 @@ img {
   background: transparent;
   border: 0;
   border-radius: 2px;
-  color: #312e1c;
+  color: #2A2719;
   font-family: "IBM Plex Mono", monospace;
   font-size: 11px;
   font-weight: 400;
   line-height: 15px;
-  letter-spacing: -0.11px;
+  letter-spacing: 0;
   text-transform: uppercase;
   opacity: 0.5;
   transition: opacity 140ms ease;
@@ -2020,7 +2130,7 @@ img {
 }
 
 .socials a:hover {
-  background-image: linear-gradient(rgba(49, 46, 28, 0.05), rgba(49, 46, 28, 0.05));
+  background-image: linear-gradient(rgba(42, 39, 25, 0.05), rgba(42, 39, 25, 0.05));
 }
 
 .time {
@@ -2033,7 +2143,7 @@ img {
   overflow: hidden;
   background: transparent;
   border: 0;
-  border-left: 1px solid rgba(49, 46, 28, 0.13);
+  border-left: 1px solid rgba(42, 39, 25, 0.13);
 }
 
 .time__live,
@@ -2080,7 +2190,7 @@ img {
   gap: 8px;
   padding: 8px 12px;
   background: #fdfef9;
-  border-radius: 8px;
+  border-radius: 4px;
   transform: translateX(-50%);
 }
 
@@ -2116,14 +2226,14 @@ img {
   justify-content: center;
   height: 24px;
   padding: 0 10px;
-  background: #312e1c;
+  background: #2A2719;
   border: 1px solid rgba(253, 254, 249, 0.8);
   border-radius: 12px;
   color: #fff;
   font-family: "IBM Plex Mono", monospace;
   font-size: 11px;
   line-height: 15px;
-  letter-spacing: 0.01em;
+  letter-spacing: 0;
   text-transform: uppercase;
   white-space: nowrap;
   box-shadow: 0 2px 2.5px rgba(0, 0, 0, 0.16);
@@ -2141,7 +2251,7 @@ img {
   border-right: 5px solid transparent;
   border-bottom: 0;
   border-left: 5px solid transparent;
-  border-top: 6px solid #312e1c;
+  border-top: 6px solid #2A2719;
 }
 
 .dock__slot:hover .dock__tip {
@@ -2151,9 +2261,9 @@ img {
 .dock__tile {
   display: grid;
   place-items: center;
-  background: #312e1c;
-  border: 1.272px solid rgba(49, 46, 28, 0.13);
-  border-radius: 6px;
+  background: #2A2719;
+  border: 1.272px solid rgba(42, 39, 25, 0.13);
+  border-radius: 4px;
 }
 
 .dock__globe img {
@@ -2172,13 +2282,13 @@ img {
   gap: 6px;
   height: 30px;
   padding: 2px 8px;
-  background: #312e1c;
-  border: 1px solid rgba(49, 46, 28, 0.13);
-  border-radius: 4px;
+  background: #2A2719;
+  border: 1px solid rgba(42, 39, 25, 0.13);
+  border-radius: 2px;
   color: #fdfef9;
   font-family: "IBM Plex Mono", monospace;
   font-size: 11px;
-  letter-spacing: 0.01em;
+  letter-spacing: 0;
   text-transform: uppercase;
 }
 
@@ -2364,11 +2474,11 @@ html.is-case-expanded .dock {
 
 .gate__text {
   margin: 0;
-  font-family: "PP Editorial New", "Iowan Old Style", Palatino, Georgia, serif;
+  font-family: "Source Serif Pro", "Iowan Old Style", Palatino, Georgia, serif;
   font-size: 52px;
   font-weight: 400;
   line-height: 1.2;
-  letter-spacing: -0.52px;
+  letter-spacing: -0.055em;
 }
 
 .gate__line {
@@ -2410,13 +2520,13 @@ html.is-case-expanded .dock {
   height: 30px;
   margin-top: 32px;
   padding: 2px 8px;
-  background: rgba(49, 46, 28, 0.1);
+  background: rgba(42, 39, 25, 0.1);
   border: 1px solid transparent;
-  border-radius: 4px;
+  border-radius: 2px;
   color: #fdfef9;
   font-family: "IBM Plex Mono", monospace;
   font-size: 11px;
-  letter-spacing: 0.01em;
+  letter-spacing: 0;
   text-transform: uppercase;
   backdrop-filter: blur(25px);
   -webkit-backdrop-filter: blur(25px);
@@ -2433,7 +2543,7 @@ html.is-case-expanded .dock {
   z-index: 0;
   inset: -1px;
   overflow: hidden;
-  border-radius: 4px;
+  border-radius: 2px;
   pointer-events: none;
 }
 
@@ -2457,7 +2567,7 @@ html.is-case-expanded .dock {
   align-self: center;
   color: #fff;
   font-size: 12px;
-  letter-spacing: 0.01em;
+  letter-spacing: 0;
   text-align: right;
   transition: opacity 80ms linear;
 }
@@ -2472,7 +2582,7 @@ html.is-case-expanded .dock {
 
 .gate__enter.is-black .gate__fill {
   width: 100%;
-  background: #312e1c;
+  background: #2A2719;
   transition: background-color 140ms linear;
 }
 
@@ -2481,8 +2591,8 @@ html.is-case-expanded .dock {
 }
 
 .gate__enter.is-ready {
-  background: #312e1c;
-  border-color: rgba(49, 46, 28, 0.13);
+  background: #2A2719;
+  border-color: rgba(42, 39, 25, 0.13);
 }
 
 .gate__enter.is-ready .gate__fill,
@@ -2523,7 +2633,7 @@ html.is-case-expanded .dock {
 
   .gate__text {
     font-size: 37.63px;
-    letter-spacing: -0.3763px;
+    letter-spacing: -0.055em;
   }
 
   .gate__caret {
@@ -2541,7 +2651,7 @@ html.is-case-expanded .dock {
     margin-top: 25px;
     padding: 7px 11px;
     font-size: 12px;
-    letter-spacing: 0.01em;
+    letter-spacing: 0;
   }
 
   .gate__ready {
@@ -2577,7 +2687,7 @@ button.dock__slot {
   height: calc(100% - 142px);
   overflow: hidden;
   background: #fdfef9;
-  border: 1px solid rgba(49, 46, 28, 0.13);
+  border: 1px solid rgba(42, 39, 25, 0.13);
   border-radius: 4px;
   resize: none;
   transform: translateX(-50%);
@@ -2616,7 +2726,7 @@ button.dock__slot {
   align-items: center;
   gap: 4px;
   padding: 3px;
-  background: #312e1c;
+  background: #2A2719;
   border-radius: 4px;
   transform: translateX(-50%);
   opacity: 1;
@@ -2646,7 +2756,7 @@ button.dock__slot {
   font-size: 11px;
   font-weight: 400;
   line-height: 16px;
-  letter-spacing: -0.11px;
+  letter-spacing: 0;
   text-transform: uppercase;
   white-space: nowrap;
   opacity: 0.5;
@@ -2658,7 +2768,7 @@ button.dock__slot {
 }
 
 .viewscale button.is-on {
-  color: #312e1c;
+  color: #2A2719;
   opacity: 1;
 }
 
@@ -2740,7 +2850,7 @@ button.dock__slot {
   flex: none;
   padding-right: 16px;
   background: #f2f3ed;
-  border-bottom: 1px solid rgba(49, 46, 28, 0.13);
+  border-bottom: 1px solid rgba(42, 39, 25, 0.13);
   touch-action: none;
 }
 
@@ -2753,7 +2863,7 @@ button.dock__slot {
   display: flex;
   align-items: stretch;
   min-width: 0;
-  border-left: 1px solid rgba(49, 46, 28, 0.13);
+  border-left: 1px solid rgba(42, 39, 25, 0.13);
 }
 
 .projects__tab {
@@ -2765,12 +2875,12 @@ button.dock__slot {
   overflow: hidden;
   background: transparent;
   border: 0;
-  border-right: 1px solid rgba(49, 46, 28, 0.13);
-  color: #312e1c;
+  border-right: 1px solid rgba(42, 39, 25, 0.13);
+  color: #2A2719;
   font-family: "IBM Plex Mono", monospace;
   font-size: 12px;
   line-height: 48px;
-  letter-spacing: 0.01em;
+  letter-spacing: 0;
   text-align: center;
   text-overflow: ellipsis;
   text-transform: uppercase;
@@ -2828,7 +2938,7 @@ button.dock__slot {
   padding: 0;
   background: transparent;
   border: 0;
-  color: #312e1c;
+  color: #2A2719;
   font-family: "IBM Plex Mono", monospace;
   font-size: 11px;
   line-height: 15px;
@@ -2861,7 +2971,7 @@ button.dock__slot {
 .projects__scroll {
   height: 100%;
   overflow: auto;
-  scrollbar-color: rgba(49, 46, 28, 0.28) transparent;
+  scrollbar-color: rgba(42, 39, 25, 0.28) transparent;
   scrollbar-width: thin;
 }
 
@@ -2880,11 +2990,11 @@ button.dock__slot {
 
 .study__title {
   margin: 0;
-  font-family: "PP Editorial New", "Iowan Old Style", Palatino, Georgia, serif;
+  font-family: "Source Serif Pro", "Iowan Old Style", Palatino, Georgia, serif;
   font-size: 40px;
   font-weight: 400;
   line-height: 48px;
-  letter-spacing: -0.8px;
+  letter-spacing: -0.055em;
 }
 
 .meta {
@@ -2892,7 +3002,7 @@ button.dock__slot {
   flex-wrap: wrap;
   gap: 48px;
   padding-bottom: 24px;
-  border-bottom: 1px solid rgba(49, 46, 28, 0.13);
+  border-bottom: 1px solid rgba(42, 39, 25, 0.13);
 }
 
 .meta__item {
@@ -2905,7 +3015,7 @@ button.dock__slot {
   font-family: "IBM Plex Mono", monospace;
   font-size: 11px;
   line-height: 15px;
-  letter-spacing: 0.01em;
+  letter-spacing: 0;
   text-transform: uppercase;
 }
 
@@ -2914,15 +3024,15 @@ button.dock__slot {
   font-size: 14px;
   line-height: 19px;
   letter-spacing: 0;
-  opacity: 0.8;
+  opacity: 1;
 }
 
 .study h2 {
-  font-family: "PP Editorial New", "Iowan Old Style", Palatino, Georgia, serif;
+  font-family: "Source Serif Pro", "Iowan Old Style", Palatino, Georgia, serif;
   font-size: 28px;
   font-weight: 400;
   line-height: 32px;
-  letter-spacing: -0.56px;
+  letter-spacing: -0.05em;
 }
 
 .chunk__head {
@@ -2945,21 +3055,21 @@ button.dock__slot {
   flex: none;
   padding: 6px 8px;
   background: transparent;
-  border-radius: 4px;
-  outline: 1px solid rgba(49, 46, 28, 0.13);
+  border-radius: 2px;
+  outline: 1px solid rgba(42, 39, 25, 0.13);
   outline-offset: 0;
-  color: #312e1c;
+  color: #2A2719;
   font-family: "IBM Plex Mono", monospace;
   font-size: 11px;
   line-height: 15px;
-  letter-spacing: 0.01em;
+  letter-spacing: 0;
   text-decoration: none;
   text-transform: uppercase;
   white-space: nowrap;
 }
 
 .live:hover {
-  background-image: linear-gradient(rgba(49, 46, 28, 0.05), rgba(49, 46, 28, 0.05));
+  background-image: linear-gradient(rgba(42, 39, 25, 0.05), rgba(42, 39, 25, 0.05));
 }
 
 .live img {
@@ -2973,7 +3083,7 @@ button.dock__slot {
   width: 1px;
   height: 13px;
   flex: none;
-  background: rgba(49, 46, 28, 0.13);
+  background: rgba(42, 39, 25, 0.13);
 }
 
 .live span:last-child {
@@ -2986,7 +3096,7 @@ button.dock__slot {
   position: relative;
   display: block;
   overflow: hidden;
-  border-radius: 4px;
+  border-radius: 2px;
 }
 
 .card__shot::after {
@@ -3008,7 +3118,7 @@ button.dock__slot {
   font-size: 17px;
   font-weight: 400;
   line-height: 22px;
-  letter-spacing: 0;
+  letter-spacing: -0.005em;
 }
 
 .block,
@@ -3042,7 +3152,7 @@ button.dock__slot {
   font-weight: 400;
   line-height: 19px;
   letter-spacing: 0;
-  opacity: 0.8;
+  opacity: 1;
 }
 
 .prose strong {
@@ -3053,12 +3163,12 @@ button.dock__slot {
   display: flex;
   align-items: center;
   gap: 4px;
-  color: #312e1c;
+  color: #2A2719;
   font-family: "IBM Plex Mono", monospace;
   font-size: 11px;
   font-weight: 400;
   line-height: 15px;
-  letter-spacing: 0.01em;
+  letter-spacing: 0;
   text-transform: capitalize;
   opacity: 0.8;
 }
@@ -3081,7 +3191,7 @@ button.dock__slot {
   font-size: 17px;
   font-weight: 400;
   line-height: 22px;
-  letter-spacing: 0;
+  letter-spacing: -0.005em;
 }
 
 .cards,
@@ -3116,7 +3226,7 @@ button.dock__slot {
   width: 100%;
   height: auto;
   background: #f2f3ed;
-  border-radius: 8px;
+  border-radius: 2px;
 }
 
 .cols {
@@ -3128,15 +3238,15 @@ button.dock__slot {
   flex-direction: column;
   gap: 4px;
   padding: 5px;
-  border: 1px solid rgba(49, 46, 28, 0.13);
-  border-radius: 8px;
+  border: 1px solid rgba(42, 39, 25, 0.13);
+  border-radius: 4px;
 }
 
 .card img {
   width: 100%;
   height: 154px;
   object-fit: cover;
-  border-radius: 4px;
+  border-radius: 2px;
 }
 
 .card__copy {
@@ -3151,7 +3261,7 @@ button.dock__slot {
   font-size: 14px;
   line-height: 19px;
   letter-spacing: 0;
-  opacity: 0.8;
+  opacity: 1;
 }
 
 .col {
@@ -3165,7 +3275,7 @@ button.dock__slot {
   height: 312px;
   overflow: hidden;
   background: #f2f3ed;
-  border-radius: 8px;
+  border-radius: 2px;
 }
 
 .compare__before,
@@ -3209,6 +3319,7 @@ button.dock__slot {
   gap: 4px;
   padding: 2px;
   background: #f2f3ed;
+  border: 1px solid rgba(42, 39, 25, 0.07);
   border-radius: 2px;
 }
 
@@ -3223,12 +3334,12 @@ button.dock__slot {
   background: transparent;
   border: 0;
   border-radius: 2px;
-  color: #312e1c;
+  color: #2A2719;
   font-family: "IBM Plex Mono", monospace;
   font-size: 11px;
   font-weight: 400;
   line-height: 15px;
-  letter-spacing: -0.11px;
+  letter-spacing: 0;
   text-transform: uppercase;
   opacity: 0.5;
   transition: opacity 140ms ease;
@@ -3262,8 +3373,8 @@ button.dock__slot {
 .fig {
   margin: 0;
   padding: 5px 5px 0;
-  border: 1px solid rgba(49, 46, 28, 0.13);
-  border-radius: 8px;
+  border: 1px solid rgba(42, 39, 25, 0.13);
+  border-radius: 4px;
 }
 
 .fig--clip {
@@ -3277,7 +3388,7 @@ button.dock__slot {
   aspect-ratio: auto;
   object-fit: contain;
   background: #f2f3ed;
-  border-radius: 4px;
+  border-radius: 2px;
   pointer-events: none;
 }
 
@@ -3295,7 +3406,7 @@ button.dock__slot {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 4px;
+  border-radius: 2px;
 }
 
 .fig figcaption {
@@ -3316,7 +3427,7 @@ button.dock__slot {
   height: 480px;
   padding: 0 16px 16px;
   background: #fdfef9;
-  border: 1px solid rgba(49, 46, 28, 0.13);
+  border: 1px solid rgba(42, 39, 25, 0.13);
   border-radius: 6px;
   resize: none;
 }
@@ -3356,23 +3467,23 @@ button.dock__slot {
   height: 30px;
   padding: 0 8px;
   background: transparent;
-  border: 1px solid rgba(49, 46, 28, 0.13);
-  border-radius: 6px;
-  color: #312e1c;
+  border: 1px solid rgba(42, 39, 25, 0.13);
+  border-radius: 2px;
+  color: #2A2719;
   font-family: "IBM Plex Mono", monospace;
   font-size: 11px;
-  letter-spacing: 0.01em;
+  letter-spacing: 0;
   text-transform: uppercase;
 }
 
 .sketch__clear:hover {
-  background-image: linear-gradient(rgba(49, 46, 28, 0.05), rgba(49, 46, 28, 0.05));
+  background-image: linear-gradient(rgba(42, 39, 25, 0.05), rgba(42, 39, 25, 0.05));
 }
 
 .sketch__rule {
   width: 1px;
   height: 13px;
-  background: rgba(49, 46, 28, 0.13);
+  background: rgba(42, 39, 25, 0.13);
 }
 
 .swatches {
@@ -3389,12 +3500,12 @@ button.dock__slot {
   height: 16px;
   padding: 0;
   background: var(--ink);
-  border: 1px solid rgba(49, 46, 28, 0.13);
+  border: 1px solid rgba(42, 39, 25, 0.13);
   border-radius: 50%;
 }
 
-.swatch[data-color="#312e1c"] {
-  --ink: #312e1c;
+.swatch[data-color="#2A2719"] {
+  --ink: #2A2719;
 }
 
 .swatch[data-color="#FD882B"] {
@@ -3413,7 +3524,7 @@ button.dock__slot {
   top: 50%;
   width: 20px;
   height: 20px;
-  background: rgba(49, 46, 28, 0.08);
+  background: rgba(42, 39, 25, 0.08);
   border-radius: 50%;
   opacity: 0;
   transform: translate(-50%, -50%);
@@ -3465,7 +3576,7 @@ button.dock__slot {
 
   .topbar {
     z-index: 50;
-    border-bottom: 1px solid rgba(49, 46, 28, 0.13);
+    border-bottom: 1px solid rgba(42, 39, 25, 0.13);
   }
 
   .viewscale {
@@ -3521,7 +3632,7 @@ button.dock__slot {
     flex: none;
     width: 1px;
     align-self: stretch;
-    background: rgba(49, 46, 28, 0.13);
+    background: rgba(42, 39, 25, 0.13);
   }
 
   .lang-link {
@@ -3533,12 +3644,12 @@ button.dock__slot {
     padding: 0;
     background: transparent;
     border: 0;
-    color: #312e1c;
+    color: #2A2719;
     font-family: "IBM Plex Mono", monospace;
     font-size: 12px;
     font-weight: 400;
     line-height: 16px;
-    letter-spacing: 0.01em;
+    letter-spacing: 0;
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 3px;
@@ -3658,8 +3769,8 @@ button.dock__slot {
     place-items: center;
     width: 100%;
     height: 100%;
-    background: #312e1c;
-    border: 1px solid rgba(49, 46, 28, 0.13);
+    background: #2A2719;
+    border: 1px solid rgba(42, 39, 25, 0.13);
     border-radius: 8px;
     transform-origin: center;
   }
@@ -3790,8 +3901,8 @@ button.dock__slot {
     place-items: center;
     width: 64px;
     height: 64px;
-    background: #312e1c;
-    border: 1.653px solid rgba(49, 46, 28, 0.13);
+    background: #2A2719;
+    border: 1.653px solid rgba(42, 39, 25, 0.13);
     border-radius: 7.8px;
   }
 
@@ -3802,7 +3913,7 @@ button.dock__slot {
     width: auto;
     margin: 120px 4px 0;
     font-size: 38px;
-    letter-spacing: -0.38px;
+    letter-spacing: -0.055em;
   }
 
   .right-widget {
@@ -3855,7 +3966,7 @@ button.dock__slot {
     width: calc((100% - (12 / 402 * var(--app-width, 100vw))) / 2);
     min-width: 0;
     height: calc(160 / 402 * var(--app-width, 100vw));
-    border: 1px solid rgba(49, 46, 28, 0.13);
+    border: 1px solid rgba(42, 39, 25, 0.13);
   }
 
   .player__song {
@@ -3906,7 +4017,7 @@ button.dock__slot {
     gap: 6px;
     width: 76px;
     height: 40px;
-    background: #312e1c;
+    background: #2A2719;
     border-radius: 8px;
     transform: translateX(-50%);
   }
@@ -3975,7 +4086,7 @@ button.dock__slot {
   }
 
   .sketch {
-    border: 1px solid rgba(49, 46, 28, 0.13);
+    border: 1px solid rgba(42, 39, 25, 0.13);
   }
 
   .projects__tabs,
@@ -3997,12 +4108,12 @@ button.dock__slot {
     gap: 8px;
     padding: 5px 5px 12px;
     background: #fdfef9;
-    border: 1px solid rgba(49, 46, 28, 0.13);
+    border: 1px solid rgba(42, 39, 25, 0.13);
     border-radius: 8px;
-    color: #312e1c;
+    color: #2A2719;
     font-family: "IBM Plex Mono", monospace;
     font-size: 11px;
-    letter-spacing: 0.01em;
+    letter-spacing: 0;
     text-align: center;
     text-transform: uppercase;
   }
@@ -4025,13 +4136,13 @@ button.dock__slot {
     gap: 6px;
     height: 30px;
     padding: 2px 8px;
-    background: #312e1c;
-    border: 1px solid rgba(49, 46, 28, 0.13);
+    background: #2A2719;
+    border: 1px solid rgba(42, 39, 25, 0.13);
     border-radius: 6px;
     color: #fdfef9;
     font-family: "IBM Plex Mono", monospace;
     font-size: 12px;
-    letter-spacing: 0.01em;
+    letter-spacing: 0;
     text-transform: uppercase;
   }
 
@@ -4104,7 +4215,7 @@ button.dock__slot {
   .projects__stage {
     overflow: auto;
     scrollbar-width: thin;
-    scrollbar-color: rgba(49, 46, 28, 0.28) transparent;
+    scrollbar-color: rgba(42, 39, 25, 0.28) transparent;
   }
 
   .projects.is-reading .projects__stage {
@@ -4119,7 +4230,7 @@ button.dock__slot {
 
   .projects__stage::-webkit-scrollbar-thumb,
   .projects__scroll::-webkit-scrollbar-thumb {
-    background: rgba(49, 46, 28, 0.28);
+    background: rgba(42, 39, 25, 0.28);
     border-radius: 8px;
   }
 
@@ -4224,12 +4335,12 @@ button.dock__slot {
 
   .close__word {
     display: block;
-    color: #312e1c;
+    color: #2A2719;
     font-family: "IBM Plex Mono", monospace;
     font-size: 12px;
     font-weight: 400;
     line-height: 16px;
-    letter-spacing: -0.12px;
+    letter-spacing: 0;
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 2px;

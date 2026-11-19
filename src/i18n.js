@@ -25,7 +25,7 @@ const EXACT = new Map([
   ["Area", "关注领域"],
   ["Digital products · Interactive experience · AI", "数字产品 · 交互体验 · AI"],
   ["Email", "邮箱"],
-  ["LinkedIn", "领英"],
+  ["Linkedin", "领英"],
   ["Let’s chat!", "来聊聊吧！"],
   ["Save my contact, share my work, or introduce me to your team.", "保存我的联系方式、分享我的作品，或者把我推荐给你的团队。"],
   ["Summary", "简介"],
@@ -349,7 +349,25 @@ const SPECIFIC = [
   { selector: ".beyond, .work__more", en: ".", zh: "。" },
 ];
 
-const SKIP = ".gate, .player, .dock, .headline, .projects__tabs, .phone-studies, .phone-tools, .socials, .contact__name, .handle, #time-clock, .file, #lang-link, .topbar__short";
+const SKIP = ".gate, .player, .dock, .headline, .projects__tabs, .phone-studies, .phone-tools, .socials, .contact__name, .handle, #time-clock, .file, #lang-link, .topbar__short, .about__body h2, .share__intro h2, .study h2";
+
+const HEADLINES = [
+  { en: "Overview", html: "Overv<i>i</i>ew", zh: "项目概述" },
+  { en: "Design challenge", html: "Des<i>i</i>gn ch<i>a</i>llenge", zh: "设计挑战" },
+  { en: "Design decisions", html: "Des<i>i</i>gn decisi<i>o</i>ns", zh: "设计决策" },
+  { en: "Design and prototype", html: "Des<i>i</i>gn and prot<i>o</i>type", zh: "设计与原型" },
+  { en: "Outcome and reflection", html: "Outc<i>o</i>me and refl<i>e</i>ction", zh: "项目成果与反思", banking: "项目反思" },
+  { en: "Creative concept", html: "Cr<i>e</i>ative c<i>o</i>ncept", zh: "创意概念" },
+  { en: "Sentimental Objects", html: "S<i>e</i>ntimental Obj<i>e</i>cts", zh: "情感物件（Sentimental Objects）" },
+  { en: "Little Pond", html: "L<i>i</i>ttle P<i>o</i>nd", zh: "小池（Little Pond）" },
+];
+
+const MARKED = [
+  { selector: "[data-panel='me'] h2", en: "Ab<i>o</i>ut me.", zh: "关于我" },
+  { selector: "[data-panel='work'] h2", en: "Wh<i>a</i>t I do.", zh: "工作经历" },
+  { selector: "[data-panel='beyond'] h2", en: "Bey<i>o</i>nd des<i>i</i>gn.", zh: "设计之外" },
+  { selector: ".share__intro h2", en: "Let’s ch<i>a</i>t!", zh: "来聊聊吧！" },
+];
 
 const originals = new WeakMap();
 const listeners = [];
@@ -411,6 +429,18 @@ export function setLanguage(next) {
   document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
   stamp();
   paintCopy();
+  MARKED.forEach((item) => {
+    document.querySelectorAll(item.selector).forEach((node) => {
+      node.innerHTML = lang === "zh" ? item.zh : item.en;
+    });
+  });
+  document.querySelectorAll(".study h2").forEach((node) => {
+    const current = node.textContent.trim();
+    const item = HEADLINES.find((entry) => entry.en === current || entry.zh === current || entry.banking === current);
+    if (!item) return;
+    const zh = item.banking && node.closest("[data-project='banking']") ? item.banking : item.zh;
+    node.innerHTML = lang === "zh" ? zh : item.html;
+  });
   document.querySelectorAll(".lang [data-lang]").forEach((button) => {
     const on = button.dataset.lang === lang;
     button.classList.toggle("lang__on", on);

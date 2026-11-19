@@ -1222,7 +1222,28 @@ function weatherFor(code, isDay) {
   return map[code] || (night ? ["cloudy-night", "Cloudy"] : ["cloudy", "Cloudy"]);
 }
 
-const GATE_LINES = ["Hello there!", "Welcome to my space."];
+const GATE_LINES = [
+  ["H", ["e"], "llo there!"],
+  ["Welc", ["o"], "me to my sp", ["a"], "ce."],
+];
+
+function gateLength(line) {
+  return line.reduce((sum, part) => sum + (Array.isArray(part) ? part[0].length : part.length), 0);
+}
+
+function gateHtml(line, count) {
+  let left = count;
+  let html = "";
+  for (const part of line) {
+    if (left <= 0) break;
+    const italic = Array.isArray(part);
+    const text = italic ? part[0] : part;
+    const slice = text.slice(0, left);
+    left -= slice.length;
+    html += italic ? `<i>${slice}</i>` : slice;
+  }
+  return html;
+}
 const gate = document.querySelector("#gate");
 const gateLines = [...gate.querySelectorAll(".gate__line")];
 const gateEnter = document.querySelector("#gate-enter");
@@ -1321,8 +1342,8 @@ function typeGate() {
     }
     gateLines.forEach((item, index) => item.classList.toggle("is-typing", index === line));
     count += 1;
-    gateLines[line].querySelector(".gate__chars").textContent = GATE_LINES[line].slice(0, count);
-    if (count >= GATE_LINES[line].length) {
+    gateLines[line].querySelector(".gate__chars").innerHTML = gateHtml(GATE_LINES[line], count);
+    if (count >= gateLength(GATE_LINES[line])) {
       line += 1;
       count = 0;
       gateTimer = window.setTimeout(tick, 280);
