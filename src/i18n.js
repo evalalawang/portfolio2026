@@ -1,5 +1,5 @@
 const EXACT = new Map([
-  ["/ Available for work", "/ 接受新机会"],
+  ["AVAILABILITY OPEN\u00A0·\u00A0AVAILABILITY OPEN\u00A0·\u00A0", "接受新机会\u00A0·\u00A0接受新机会\u00A0·\u00A0"],
   ["close", "关闭"],
   ["Memory folder", "记忆相册"],
   ["Portfolio folder", "作品集"],

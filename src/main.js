@@ -35,6 +35,88 @@ function paintContact() {
   });
 }
 
+function paintPortraits() {
+  paintPortrait(document.querySelector(".portrait img"), 79);
+  paintPortrait(document.querySelector("img.biz__portrait"), 76);
+}
+
+function paintPortrait(img, cssSize) {
+  if (!img || img.tagName !== "IMG" || !img.complete || !img.naturalWidth) return;
+  const width = img.naturalWidth;
+  const height = img.naturalHeight;
+  const source = document.createElement("canvas");
+  source.width = width;
+  source.height = height;
+  const sourceCtx = source.getContext("2d", { willReadFrequently: true });
+  sourceCtx.drawImage(img, 0, 0);
+  const frame = sourceCtx.getImageData(0, 0, width, height);
+  const pixels = frame.data;
+  const solid = new Uint8Array(width * height);
+  for (let i = 0; i < solid.length; i++) solid[i] = pixels[i * 4 + 3] === 255 ? 1 : 0;
+  const color = new Uint8ClampedArray(pixels);
+  let left = solid.reduce((count, value) => count + (value ? 0 : 1), 0);
+  while (left) {
+    const next = solid.slice();
+    let filled = 0;
+    for (let y = 0; y < height; y++) {
+      for (let x = 0; x < width; x++) {
+        const index = y * width + x;
+        if (solid[index]) continue;
+        for (let ny = Math.max(0, y - 1); ny <= Math.min(height - 1, y + 1) && !next[index]; ny++) {
+          for (let nx = Math.max(0, x - 1); nx <= Math.min(width - 1, x + 1); nx++) {
+            const near = ny * width + nx;
+            if (!solid[near]) continue;
+            const to = index * 4;
+            const from = near * 4;
+            color[to] = color[from];
+            color[to + 1] = color[from + 1];
+            color[to + 2] = color[from + 2];
+            color[to + 3] = 255;
+            next[index] = 1;
+            filled++;
+            break;
+          }
+        }
+      }
+    }
+    if (!filled) break;
+    solid.set(next);
+    left -= filled;
+  }
+  sourceCtx.putImageData(new ImageData(color, width, height), 0, 0);
+
+  const dpr = Math.max(1, window.devicePixelRatio || 1);
+  const size = Math.round(cssSize * dpr);
+  let view = img.nextElementSibling;
+  if (!view || view.tagName !== "CANVAS") {
+    view = document.createElement("canvas");
+    view.className = img.className;
+    img.after(view);
+  }
+  view.width = size;
+  view.height = size;
+  const viewCtx = view.getContext("2d", { willReadFrequently: true });
+  viewCtx.imageSmoothingEnabled = true;
+  viewCtx.imageSmoothingQuality = "high";
+  viewCtx.drawImage(source, 0, 0, size, size);
+  const smooth = viewCtx.getImageData(0, 0, size, size);
+  for (let y = 0; y < size; y++) {
+    const sy = Math.min(height - 1, Math.floor((y + 0.5) * height / size));
+    for (let x = 0; x < size; x++) {
+      const sx = Math.min(width - 1, Math.floor((x + 0.5) * width / size));
+      smooth.data[(y * size + x) * 4 + 3] = pixels[sy * width * 4 + sx * 4 + 3] >= 128 ? 255 : 0;
+    }
+  }
+  viewCtx.putImageData(smooth, 0, 0);
+  img.style.visibility = "hidden";
+}
+
+document.querySelectorAll(".portrait img, img.biz__portrait").forEach((img) => {
+  if (img.complete) paintPortraits();
+  else img.addEventListener("load", paintPortraits);
+});
+window.addEventListener("resize", paintPortraits);
+
 let contactPainted = false;
 function paintContactWhenReady() {
   if (contactPainted || !photo.complete || !photo.naturalWidth) return;
@@ -376,12 +458,15 @@ document.querySelectorAll("[data-drag]").forEach((el) => {
   let startX = 0;
   let startY = 0;
   let dragged = false;
+  let pressedTab = null;
 
   el.addEventListener("pointerdown", (event) => {
     if (event.button !== 0) return;
     if (isPhone() && el.matches(".about, .folder, .finder, .projects, .sketch, .share")) return;
     if (el.classList.contains("projects") && el.classList.contains("is-expanded")) return;
-    if (event.target.closest("button, a, input, textarea, canvas, .projects__stage, .sketch__foot")) return;
+    const pressed = event.target.closest("button, a, input, textarea, canvas, .projects__stage, .sketch__foot");
+    const tab = el.classList.contains("about") ? event.target.closest(".tab") : null;
+    if (pressed && !tab) return;
     el.classList.remove("is-sizing");
     const rect = el.getBoundingClientRect();
     originX = event.clientX - rect.left;
@@ -389,8 +474,9 @@ document.querySelectorAll("[data-drag]").forEach((el) => {
     startX = event.clientX;
     startY = event.clientY;
     dragged = false;
+    pressedTab = tab;
     pointerId = event.pointerId;
-    el.setPointerCapture(event.pointerId);
+    if (!tab) el.setPointerCapture(event.pointerId);
   });
 
   el.addEventListener("pointermove", (event) => {
@@ -398,6 +484,7 @@ document.querySelectorAll("[data-drag]").forEach((el) => {
     const dx = event.clientX - startX;
     const dy = event.clientY - startY;
     if (!dragged && Math.hypot(dx, dy) < DRAG_SLOP) return;
+    if (pressedTab && !el.hasPointerCapture(event.pointerId)) el.setPointerCapture(event.pointerId);
     if (!dragged && el.matches(".finder, .projects, .sketch, .share")) {
       if (el.classList.contains("projects")) el.style.transform = "none";
       raise(el);
@@ -411,9 +498,21 @@ document.querySelectorAll("[data-drag]").forEach((el) => {
 
   function end(event) {
     if (pointerId !== event.pointerId) return;
+    const tab = pressedTab;
     pointerId = null;
+    pressedTab = null;
     el.classList.remove("is-dragging");
-    if (!dragged && el.dataset.open) openFromDesktop(el.dataset.open);
+    if (dragged) {
+      const stopClick = (clickEvent) => {
+        clickEvent.stopPropagation();
+        clickEvent.preventDefault();
+      };
+      window.addEventListener("click", stopClick, true);
+      setTimeout(() => window.removeEventListener("click", stopClick, true), 0);
+      return;
+    }
+    if (tab) tab.click();
+    else if (el.dataset.open) openFromDesktop(el.dataset.open);
   }
 
   el.addEventListener("pointerup", end);
@@ -448,6 +547,10 @@ function bindHover(el) {
 }
 
 document.querySelectorAll(".folder, .file, .trip, .project, .side__item").forEach(bindHover);
+
+document.querySelector(".topbar__apple").addEventListener("click", () => {
+  window.location.reload();
+});
 
 document.querySelector("#restart").addEventListener("click", () => {
   setCaseExpanded(false);
@@ -1531,14 +1634,25 @@ const phoneTools = document.querySelector("#phone-tools");
 const phoneTrack = document.querySelector("#pager-track");
 const aboutCard = document.querySelector("#about");
 
+let syncingAbout = false;
+
 function syncAboutHeight() {
-  if (aboutCard) aboutCard.style.minHeight = "";
+  if (syncingAbout || !aboutCard) return;
+  const body = aboutCard.querySelector(".about__body");
+  if (!body) return;
+  syncingAbout = true;
+  const origin = language();
+  body.style.minHeight = "0px";
+  const first = body.offsetHeight;
+  setLanguage(origin === "zh" ? "en" : "zh");
+  const second = body.offsetHeight;
+  setLanguage(origin);
+  body.style.minHeight = `${Math.max(first, second)}px`;
+  syncingAbout = false;
 }
 
 syncAboutHeight();
-document.fonts.ready.then(() => {
-  if (language() !== "zh") syncAboutHeight();
-});
+document.fonts.ready.then(syncAboutHeight);
 window.addEventListener("resize", syncAboutHeight);
 onLanguage(syncAboutHeight);
 onLanguage(() => requestAnimationFrame(placePills));
@@ -1838,10 +1952,26 @@ document.querySelector("#lang-link").addEventListener("click", () => {
 });
 paintLangLink();
 
+function paceAvail() {
+  const speed = 32;
+  document.querySelectorAll(".avail__track").forEach((track) => {
+    const sample = track.querySelector("span");
+    if (!sample) return;
+    const probe = sample.cloneNode(true);
+    const font = getComputedStyle(sample).font;
+    probe.style.cssText = `position:absolute;visibility:hidden;white-space:nowrap;font:${font};`;
+    document.body.appendChild(probe);
+    const distance = probe.getBoundingClientRect().width;
+    probe.remove();
+    if (distance > 0) track.style.animationDuration = `${distance / speed}s`;
+  });
+}
+
 onLanguage(() => {
   paintLangLink();
   paintTime();
   paintWeatherLabel();
+  requestAnimationFrame(paceAvail);
   document.querySelectorAll(".finder").forEach((win) => {
     const id = win.dataset.folder;
     if (!id || !FOLDERS[id]) return;
@@ -1855,6 +1985,7 @@ onLanguage(() => {
 });
 
 openGate();
+document.fonts.ready.then(paceAvail);
 
 if (isPhone()) {
   history.replaceState({
