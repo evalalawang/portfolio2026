@@ -53,6 +53,9 @@
         var ogImage = document.querySelector('meta[property="og:image"]');
         if (ogUrl) ogUrl.content = url;
         if (ogImage && ogImage.content.charAt(0) === "/") ogImage.content = location.origin + ogImage.content;
+        try {
+          if (localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark";
+        } catch (error) {}
       })();
     </script>
     <link rel="stylesheet" href="/src/style.css">
@@ -248,7 +251,7 @@
                 <img src="/assets/icon-note.svg" alt="">
                 note
               </p>
-              <img src="/assets/note-close.svg" alt="">
+              <img class="note__dots" src="/assets/note-close.svg" alt="">
             </div>
             <img class="note__script" src="/assets/welcome.svg" alt="">
           </section>
@@ -465,10 +468,16 @@
           <p class="topbar__avail topbar__avail--desk"><span class="avail"><span class="avail__track"><span>AVAILABILITY OPEN&nbsp;·&nbsp;AVAILABILITY OPEN&nbsp;·&nbsp;</span><span>AVAILABILITY OPEN&nbsp;·&nbsp;AVAILABILITY OPEN&nbsp;·&nbsp;</span></span></span></p>
           <p class="topbar__avail topbar__avail--phone"><span class="avail"><span class="avail__track"><span>AVAILABILITY OPEN&nbsp;·&nbsp;AVAILABILITY OPEN&nbsp;·&nbsp;</span><span>AVAILABILITY OPEN&nbsp;·&nbsp;AVAILABILITY OPEN&nbsp;·&nbsp;</span></span></span></p>
         </div>
-        <div class="lang" role="group" aria-label="Language">
+        <div class="mode" role="group" aria-label="Color mode">
           <span class="switch__pill" aria-hidden="true"></span>
-          <button class="lang__on" type="button" data-lang="en" aria-pressed="true">EN</button>
-          <button type="button" data-lang="zh" aria-pressed="false">中</button>
+          <button class="is-on" type="button" data-mode="light" aria-pressed="true">
+            <img src="/assets/icon-mode-sun.svg" alt="">
+            <span>Light</span>
+          </button>
+          <button type="button" data-mode="dark" aria-pressed="false">
+            <img src="/assets/icon-mode-moon.svg" alt="">
+            <span>Dark</span>
+          </button>
         </div>
         <div class="socials">
           <a href="https://www.linkedin.com/in/iamyifanwang" target="_blank" rel="noreferrer" aria-label="LinkedIn"><img src="/assets/icon-linkedin.svg" alt=""></a>
@@ -477,6 +486,7 @@
         </div>
         <span class="lang-link__rule" aria-hidden="true"></span>
         <button class="lang-link is-han" id="lang-link" type="button" lang="zh-CN" aria-label="切换到中文">中</button>
+        <div class="topbar__end">
         <button class="time" id="time-button" type="button" aria-expanded="true" aria-controls="right-widget">
           <span class="time__live">
             <span id="time-date">Fri, 30 Oct 2026</span>
@@ -493,6 +503,25 @@
             </span>
           </span>
         </button>
+        <div class="langmenu">
+          <button class="langmenu__btn" type="button" aria-expanded="false" aria-controls="lang-menu">
+            <span class="langmenu__row">
+              <span class="langmenu__current">EN</span>
+              <img src="/assets/icon-chevron-down.svg" alt="">
+            </span>
+          </button>
+          <div class="langmenu__pop" id="lang-menu" hidden>
+            <button type="button" data-lang="en" class="is-on" aria-pressed="true">
+              <span>EN</span>
+              <img src="/assets/icon-lang-check.svg" alt="">
+            </button>
+            <button type="button" data-lang="zh" aria-pressed="false">
+              <span lang="zh-CN">中</span>
+              <img src="/assets/icon-lang-check.svg" alt="">
+            </button>
+          </div>
+        </div>
+        </div>
       </header>
 
       <nav class="dock" aria-label="Dock">

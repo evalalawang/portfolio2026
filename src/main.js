@@ -9,14 +9,21 @@ const wallpaperCanvas = document.querySelector("#wallpaper-canvas");
 const contactCanvas = document.querySelector("#contact-dither");
 const photo = new Image();
 photo.src = "/assets/wallpaper.png";
+const nightPhoto = new Image();
+nightPhoto.src = "/assets/wallpaper-night.jpg";
+
+function scenePhoto() {
+  return document.documentElement.dataset.theme === "dark" ? nightPhoto : photo;
+}
 
 function paintWallpaper() {
-  if (!photo.complete || !photo.naturalWidth) return;
+  const source = scenePhoto();
+  if (!source.complete || !source.naturalWidth) return;
   if (wallpaperCanvas.clientWidth < 2) {
     requestAnimationFrame(paintWallpaper);
     return;
   }
-  paintDither(photo, wallpaperCanvas, {
+  paintDither(source, wallpaperCanvas, {
     tile: 8,
     levels: 5,
     contrast: 1,
@@ -26,8 +33,9 @@ function paintWallpaper() {
 }
 
 function paintContact() {
-  if (!photo.complete || !photo.naturalWidth) return;
-  paintDither(photo, contactCanvas, {
+  const source = scenePhoto();
+  if (!source.complete || !source.naturalWidth) return;
+  paintDither(source, contactCanvas, {
     tile: 4,
     levels: 7,
     contrast: 1,
@@ -134,7 +142,9 @@ function paintAll() {
 }
 
 photo.addEventListener("load", paintAll);
+nightPhoto.addEventListener("load", paintAll);
 if (photo.complete) paintAll();
+if (nightPhoto.complete) paintAll();
 
 const wallpaperObserver = new ResizeObserver(() => {
   requestAnimationFrame(paintWallpaper);
@@ -887,7 +897,7 @@ function placePill(group) {
 }
 
 function placePills() {
-  document.querySelectorAll(".viewscale, .lang, .compare__switch").forEach(placePill);
+  document.querySelectorAll(".viewscale, .mode, .compare__switch").forEach(placePill);
 }
 
 function syncViewscale() {
@@ -1019,7 +1029,7 @@ function paintSketch() {
   ctx.lineJoin = "round";
   strokes.forEach((stroke) => {
     if (!stroke.points.length) return;
-    ctx.strokeStyle = stroke.color;
+    ctx.strokeStyle = stroke.color === "#2A2719" && document.documentElement.dataset.theme === "dark" ? "#FDFEF9" : stroke.color;
     ctx.beginPath();
     ctx.moveTo(stroke.points[0].x, stroke.points[0].y);
     if (stroke.points.length === 1) {
@@ -1951,6 +1961,81 @@ document.querySelector("#lang-link").addEventListener("click", () => {
   setLanguage(language() === "zh" ? "en" : "zh");
 });
 paintLangLink();
+
+const langMenu = document.querySelector(".langmenu");
+const langButton = document.querySelector(".langmenu__btn");
+const langPop = document.querySelector(".langmenu__pop");
+
+function closeLangMenu() {
+  if (!langPop || !langButton) return;
+  langPop.hidden = true;
+  langButton.setAttribute("aria-expanded", "false");
+}
+
+if (langButton && langPop) {
+  langButton.addEventListener("click", () => {
+    const open = langPop.hidden;
+    langPop.hidden = !open;
+    langButton.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  langPop.addEventListener("click", (event) => {
+    if (event.target.closest("[data-lang]")) closeLangMenu();
+  });
+  document.addEventListener("click", (event) => {
+    if (!langMenu.contains(event.target)) closeLangMenu();
+  });
+}
+
+function applyTheme(next) {
+  const theme = next === "dark" ? "dark" : "light";
+  document.documentElement.dataset.theme = theme;
+  try {
+    localStorage.setItem("theme", theme);
+  } catch (error) {}
+  document.querySelectorAll(".mode [data-mode]").forEach((button) => {
+    const on = button.dataset.mode === theme;
+    button.classList.toggle("is-on", on);
+    button.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+  if (themeColor) themeColor.content = theme === "dark" ? "#1A1914" : "#fdfef9";
+  const hills = document.querySelector(".share__hills");
+  if (hills) hills.src = theme === "dark" ? "/share/share-bg-night.jpg" : "/share/share-bg.jpg";
+  const contactHills = document.querySelector(".contact__hills img");
+  if (contactHills) contactHills.src = theme === "dark" ? "/assets/wallpaper-night.jpg" : "/assets/contact-hills.png";
+  document.querySelectorAll(".folder > img").forEach((img) => {
+    img.src = theme === "dark" ? "/assets/folder-orange.svg" : "/assets/folder.svg";
+  });
+  document.querySelectorAll(".close__dots, .note__dots").forEach((img) => {
+    img.src = theme === "dark" ? "/assets/close-dots-dark.svg" : (img.classList.contains("note__dots") ? "/assets/note-close.svg" : "/assets/close-dots.svg");
+  });
+  document.querySelectorAll(".file__icon img").forEach((img) => {
+    img.src = theme === "dark" ? "/assets/icon-note-file-dark.svg" : "/assets/icon-note-file.svg";
+  });
+  const globe = document.querySelector(".dock__globe img");
+  if (globe) globe.src = theme === "dark" ? "/assets/icon-globe-dark.svg" : "/assets/icon-globe.svg";
+  const gridA = document.querySelector(".grid--a");
+  const gridB = document.querySelector(".grid--b");
+  if (gridA) gridA.src = theme === "dark" ? "/assets/grid-a-dark.svg" : "/assets/grid-a.svg";
+  if (gridB) gridB.src = theme === "dark" ? "/assets/grid-b-dark.svg" : "/assets/grid-b.svg";
+  paintWallpaper();
+  paintContact();
+  paintSketch();
+  const portrait = document.querySelector(".portrait img");
+  if (portrait) {
+    const src = theme === "dark" ? "/assets/contact-portrait-dark.png" : "/assets/contact-portrait.png";
+    if (portrait.getAttribute("src") !== src) {
+      portrait.addEventListener("load", () => paintPortrait(portrait, 79), { once: true });
+      portrait.src = src;
+    }
+  }
+  requestAnimationFrame(placePills);
+}
+
+document.querySelectorAll(".mode [data-mode]").forEach((button) => {
+  button.addEventListener("click", () => applyTheme(button.dataset.mode));
+});
+applyTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
 
 function paceAvail() {
   const speed = 32;

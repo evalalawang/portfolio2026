@@ -349,7 +349,7 @@ const SPECIFIC = [
   { selector: ".beyond, .work__more", en: ".", zh: "。" },
 ];
 
-const SKIP = ".gate, .player, .dock, .headline, .projects__tabs, .phone-studies, .phone-tools, .socials, .contact__name, .handle, #time-clock, .file, #lang-link, .topbar__short, .about__body h2, .share__intro h2, .study h2";
+const SKIP = ".gate, .player, .dock, .headline, .projects__tabs, .phone-studies, .phone-tools, .socials, .contact__name, .handle, #time-clock, .file, #lang-link, .topbar__short, .about__body h2, .share__intro h2, .study h2, .mode, .langmenu";
 
 const HEADLINES = [
   { en: "Overview", html: "Overv<i>i</i>ew", zh: "项目概述" },
@@ -441,14 +441,16 @@ export function setLanguage(next) {
     const zh = item.banking && node.closest("[data-project='banking']") ? item.banking : item.zh;
     node.innerHTML = lang === "zh" ? zh : item.html;
   });
-  document.querySelectorAll(".lang [data-lang]").forEach((button) => {
+  document.querySelectorAll(".langmenu [data-lang]").forEach((button) => {
     const on = button.dataset.lang === lang;
-    button.classList.toggle("lang__on", on);
+    button.classList.toggle("is-on", on);
     button.setAttribute("aria-pressed", on ? "true" : "false");
   });
+  const current = document.querySelector(".langmenu__current");
+  if (current) current.textContent = lang === "zh" ? "中" : "EN";
   listeners.forEach((listener) => listener(lang));
 }
 
-document.querySelectorAll(".lang [data-lang]").forEach((button) => {
+document.querySelectorAll(".langmenu [data-lang]").forEach((button) => {
   button.addEventListener("click", () => setLanguage(button.dataset.lang));
 });

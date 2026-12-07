@@ -2247,17 +2247,184 @@ img {
   background-image: linear-gradient(rgba(42, 39, 25, 0.05), rgba(42, 39, 25, 0.05));
 }
 
+.topbar__end {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  height: 44px;
+  flex: none;
+  padding: 0 16px 0 20px;
+  border-left: 1px solid rgba(42, 39, 25, 0.13);
+}
+
 .time {
   display: inline-grid;
   grid-template-rows: 1fr;
   align-items: center;
   height: 44px;
   flex: none;
-  padding: 0 14px 0 20px;
+  padding: 0;
   overflow: hidden;
   background: transparent;
   border: 0;
-  border-left: 1px solid rgba(42, 39, 25, 0.13);
+}
+
+.mode {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+  height: 28px;
+  padding: 2px;
+  background: #f2f3ed;
+  border: 1px solid rgba(42, 39, 25, 0.13);
+  border-radius: 2px;
+}
+
+.mode button {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 24px;
+  margin: 0;
+  padding: 4px 8px;
+  background: transparent;
+  border: 0;
+  border-radius: 2px;
+  color: #2A2719;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 15px;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  opacity: 0.5;
+}
+
+.mode button img {
+  display: block;
+  flex: none;
+}
+
+.mode button span {
+  max-width: 0;
+  overflow: hidden;
+  padding: 0;
+  opacity: 0;
+  white-space: nowrap;
+}
+
+.mode button.is-on {
+  opacity: 1;
+}
+
+.mode button.is-on span {
+  max-width: 48px;
+  padding: 0 2px;
+  opacity: 1;
+}
+
+.mode button:not(.is-on):hover {
+  opacity: 1;
+}
+
+.mode .switch__pill {
+  background: #fdfef9;
+  border-radius: 2px;
+}
+
+.langmenu {
+  position: relative;
+  flex: none;
+  width: 55px;
+}
+
+.langmenu__btn,
+.langmenu__pop button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 2px;
+  color: #2A2719;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 15px;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.langmenu__btn {
+  height: 28px;
+  padding: 2px;
+  border: 1px solid rgba(42, 39, 25, 0.13);
+}
+
+.langmenu__row,
+.langmenu__pop button {
+  justify-content: space-between;
+}
+
+.langmenu__row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: 100%;
+  height: 24px;
+  padding: 0 8px;
+}
+
+.langmenu__pop button {
+  height: 24px;
+  padding: 4px 8px;
+}
+
+.langmenu__current,
+.langmenu__pop button span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  padding: 0 2px;
+}
+
+.langmenu img {
+  display: block;
+  flex: none;
+}
+
+.langmenu__pop {
+  position: absolute;
+  z-index: 5;
+  top: 32px;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 55px;
+  padding: 2px;
+  background: #fdfef9;
+  border: 1px solid rgba(42, 39, 25, 0.13);
+  border-radius: 2px;
+}
+
+.langmenu__pop[hidden] {
+  display: none;
+}
+
+.langmenu__pop button.is-on {
+  background: rgba(42, 39, 25, 0.05);
+}
+
+.langmenu__pop button:not(.is-on) img {
+  visibility: hidden;
 }
 
 .time__live,
@@ -2290,8 +2457,16 @@ img {
 }
 
 .time__clock {
-  min-width: 72px;
   text-align: left;
+}
+
+html:not([lang="zh-CN"]) .time__fit-zh,
+html[lang="zh-CN"] .time__fit-row:not(.time__fit-zh) {
+  display: none;
+}
+
+.langmenu__btn:hover {
+  background: rgba(42, 39, 25, 0.05);
 }
 
 .dock {
@@ -2341,7 +2516,7 @@ img {
   height: 24px;
   padding: 0 10px;
   background: #2A2719;
-  border: 1px solid rgba(253, 254, 249, 0.8);
+  border: 1px solid rgba(253, 254, 249, 0.13);
   border-radius: 12px;
   color: #fff;
   font-family: "IBM Plex Mono", monospace;
@@ -2953,6 +3128,7 @@ button.dock__slot {
   .viewscale button,
   .viewscale__glyph img,
   .lang button,
+  .mode button span,
   .compare__switch button {
     transition: none;
   }
@@ -3746,6 +3922,8 @@ button.dock__slot {
   .restart,
   .topbar__home,
   .lang,
+  .mode,
+  .topbar__end,
   .time,
   .desktop > .about,
   .desktop > .right-widget,
@@ -4745,4 +4923,347 @@ html[lang="zh-CN"] .meta__value {
 
 html[lang="zh-CN"] .about__gap {
   height: 1.5em;
+}
+
+html[data-theme="dark"] {
+  background: #1A1914;
+  color: #FDFEF9;
+}
+
+html[data-theme="dark"] body,
+html[data-theme="dark"] .desktop,
+html[data-theme="dark"] .topbar,
+html[data-theme="dark"] .about__body,
+html[data-theme="dark"] .contact,
+html[data-theme="dark"] .note,
+html[data-theme="dark"] .finder,
+html[data-theme="dark"] .share,
+html[data-theme="dark"] .share__stage,
+html[data-theme="dark"] .share__panel,
+html[data-theme="dark"] .share__body,
+html[data-theme="dark"] .projects,
+html[data-theme="dark"] .projects__stage,
+html[data-theme="dark"] .sketch,
+html[data-theme="dark"] .dock,
+html[data-theme="dark"] .phone-app,
+html[data-theme="dark"] .phone-studies button,
+html[data-theme="dark"] .langmenu__pop {
+  background: #1A1914;
+  color: #FDFEF9;
+}
+
+html[data-theme="dark"] .share__bar,
+html[data-theme="dark"] .share__link,
+html[data-theme="dark"] .share__foot,
+html[data-theme="dark"] .finder__bar,
+html[data-theme="dark"] .projects__bar,
+html[data-theme="dark"] .side__item.is-current,
+html[data-theme="dark"] .side__item.is-hot,
+html[data-theme="dark"] .trip.is-hot,
+html[data-theme="dark"] .plate,
+html[data-theme="dark"] .compare,
+html[data-theme="dark"] .compare__switch,
+html[data-theme="dark"] .study-video,
+html[data-theme="dark"] .mode,
+html[data-theme="dark"] .dock__tile,
+html[data-theme="dark"] .project__tile {
+  background: #23221D;
+}
+
+html[data-theme="dark"] .grid {
+  left: 0;
+  top: 0;
+  opacity: 0.1;
+}
+
+html[data-theme="dark"] .topbar,
+html[data-theme="dark"] .topbar__home,
+html[data-theme="dark"] .topbar__end,
+html[data-theme="dark"] .about__body,
+html[data-theme="dark"] .contact,
+html[data-theme="dark"] .share,
+html[data-theme="dark"] .share__bar,
+html[data-theme="dark"] .share__line,
+html[data-theme="dark"] .share__link,
+html[data-theme="dark"] .share__foot,
+html[data-theme="dark"] .share__rule,
+html[data-theme="dark"] .note,
+html[data-theme="dark"] .weather,
+html[data-theme="dark"] .player,
+html[data-theme="dark"] .finder,
+html[data-theme="dark"] .finder__bar,
+html[data-theme="dark"] .finder__crumb,
+html[data-theme="dark"] .side,
+html[data-theme="dark"] .projects,
+html[data-theme="dark"] .projects__bar,
+html[data-theme="dark"] .projects__bar::after,
+html[data-theme="dark"] .tabs::after,
+html[data-theme="dark"] .sketch,
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .fig,
+html[data-theme="dark"] .meta,
+html[data-theme="dark"] .compare,
+html[data-theme="dark"] .compare__switch,
+html[data-theme="dark"] .live,
+html[data-theme="dark"] .ghost,
+html[data-theme="dark"] .mode,
+html[data-theme="dark"] .langmenu__btn,
+html[data-theme="dark"] .langmenu__pop,
+html[data-theme="dark"] .dock__tile,
+html[data-theme="dark"] .project__tile,
+html[data-theme="dark"] .trip,
+html[data-theme="dark"] .phone-app,
+html[data-theme="dark"] .phone-app__icon,
+html[data-theme="dark"] .combo__glyph,
+html[data-theme="dark"] .swatch,
+html[data-theme="dark"] .phone-studies button,
+html[data-theme="dark"] .lang-link__rule,
+html[data-theme="dark"] .restart,
+html[data-theme="dark"] .study-back {
+  border-color: rgba(253, 254, 249, 0.13);
+}
+
+html[data-theme="dark"] .tabs::after,
+html[data-theme="dark"] .projects__bar::after,
+html[data-theme="dark"] .share__line,
+html[data-theme="dark"] .share__rule,
+html[data-theme="dark"] .live__rule,
+html[data-theme="dark"] .sketch__rule,
+html[data-theme="dark"] .lang-link__rule,
+html[data-theme="dark"] .projects__scroll::-webkit-scrollbar-thumb,
+html[data-theme="dark"] .projects__stage::-webkit-scrollbar-thumb {
+  background: rgba(253, 254, 249, 0.13);
+}
+
+html[data-theme="dark"] .tab,
+html[data-theme="dark"] .projects__tab {
+  color: rgba(253, 254, 249, 0.5);
+}
+
+html[data-theme="dark"] .tab:hover,
+html[data-theme="dark"] .tab.tab--on,
+html[data-theme="dark"] .projects__tab:hover,
+html[data-theme="dark"] .projects__tab.is-on {
+  color: #FDFEF9;
+}
+
+html[data-theme="dark"] .kicker,
+html[data-theme="dark"] .about__body h2,
+html[data-theme="dark"] .exploring p,
+html[data-theme="dark"] .contact__name h1,
+html[data-theme="dark"] .handle,
+html[data-theme="dark"] .facts,
+html[data-theme="dark"] .bio,
+html[data-theme="dark"] .share__title,
+html[data-theme="dark"] .share__intro h2,
+html[data-theme="dark"] .share__eyebrow,
+html[data-theme="dark"] .share__label,
+html[data-theme="dark"] .share__url,
+html[data-theme="dark"] .ghost,
+html[data-theme="dark"] .finder__crumb,
+html[data-theme="dark"] .side__label,
+html[data-theme="dark"] .side__item,
+html[data-theme="dark"] .project,
+html[data-theme="dark"] .file,
+html[data-theme="dark"] .trip,
+html[data-theme="dark"] .topbar__name p,
+html[data-theme="dark"] .time,
+html[data-theme="dark"] .lang-link,
+html[data-theme="dark"] .langmenu__btn,
+html[data-theme="dark"] .langmenu__pop button,
+html[data-theme="dark"] .projects__nav button,
+html[data-theme="dark"] .spark,
+html[data-theme="dark"] .live,
+html[data-theme="dark"] .compare__switch button,
+html[data-theme="dark"] .sketch__clear,
+html[data-theme="dark"] .close__word,
+html[data-theme="dark"] .study h2,
+html[data-theme="dark"] .phone-app,
+html[data-theme="dark"] .phone-studies button,
+html[data-theme="dark"] .combo__label,
+html[data-theme="dark"] .combo.is-open .combo__name {
+  color: #FDFEF9;
+}
+
+html[data-theme="dark"] .about__prose p,
+html[data-theme="dark"] .beyond,
+html[data-theme="dark"] .work__lead,
+html[data-theme="dark"] .work__more,
+html[data-theme="dark"] .work__row,
+html[data-theme="dark"] .share__intro p,
+html[data-theme="dark"] .share__bio,
+html[data-theme="dark"] .prose p,
+html[data-theme="dark"] .lede,
+html[data-theme="dark"] .muted,
+html[data-theme="dark"] .col > p:not(.spark),
+html[data-theme="dark"] .card p,
+html[data-theme="dark"] .fig figcaption > p:last-child {
+  color: rgba(253, 254, 249, 0.6);
+}
+
+html[data-theme="dark"] .exploring li,
+html[data-theme="dark"] .share__chips span {
+  background: rgba(253, 136, 43, 0.08);
+  border-color: rgba(253, 136, 43, 0.25);
+  color: #fd882b;
+}
+
+html[data-theme="dark"] .meet {
+  background: #FDFEF9;
+  color: #1A1914;
+}
+
+html[data-theme="dark"] .meet:hover {
+  background: #F2F3ED;
+}
+
+html[data-theme="dark"] .meet .restart__rule {
+  background: rgba(26, 25, 20, 0.13);
+}
+
+html[data-theme="dark"] .meet img {
+  filter: brightness(0);
+  opacity: 1;
+}
+
+html[data-theme="dark"] .share-open,
+html[data-theme="dark"] .share__copy {
+  background-color: #fdb072;
+  background-image: url("/assets/copy-btn-gradient.svg");
+  background-repeat: no-repeat;
+  border: 1px solid rgba(253, 254, 249, 0.09);
+  color: #FDFEF9;
+}
+
+html[data-theme="dark"] .share-open {
+  background-size: 138.69px 95.18px;
+  background-position: -68px -44px;
+}
+
+html[data-theme="dark"] .share__copy {
+  background-size: 138.69px 95.18px;
+  background-position: -31.59px -35.59px;
+}
+
+html[data-theme="dark"] .share-open:hover,
+html[data-theme="dark"] .share__copy:hover {
+  filter: brightness(1.08);
+}
+
+html[data-theme="dark"] .restart,
+html[data-theme="dark"] .study-back,
+html[data-theme="dark"] .finder.is-lightbox,
+html[data-theme="dark"] .lightbox__back {
+  background: #1A1914;
+  color: #FDFEF9;
+}
+
+html[data-theme="dark"] .restart:hover,
+html[data-theme="dark"] .study-back:hover,
+html[data-theme="dark"] .lightbox__back:hover {
+  background: #23221D;
+}
+
+html[data-theme="dark"] .player,
+html[data-theme="dark"] .weather {
+  background: #1A1914;
+  border-color: rgba(253, 254, 249, 0.13);
+}
+
+html[data-theme="dark"] .tab::before,
+html[data-theme="dark"] .projects__tab::before {
+  background-image: url("/assets/tab-folder-dark.svg");
+}
+
+html[data-theme="dark"] .tab--on::before,
+html[data-theme="dark"] .projects__tab.is-on::before {
+  background-image: url("/assets/tab-folder-on-dark.svg");
+}
+
+html[data-theme="dark"] .tab--on::after,
+html[data-theme="dark"] .projects__tab.is-on::after {
+  background: #1A1914;
+}
+
+html[data-theme="dark"] .socials a:hover,
+html[data-theme="dark"] .topbar__apple:hover,
+html[data-theme="dark"] .ghost:hover,
+html[data-theme="dark"] .live:hover,
+html[data-theme="dark"] .sketch__clear:hover,
+html[data-theme="dark"] .langmenu__pop button.is-on {
+  background-color: transparent;
+  background-image: linear-gradient(rgba(253, 254, 249, 0.05), rgba(253, 254, 249, 0.05));
+}
+
+html[data-theme="dark"] .ghost,
+html[data-theme="dark"] .live,
+html[data-theme="dark"] .sketch__clear {
+  border-color: rgba(253, 254, 249, 0.13);
+  outline-color: rgba(253, 254, 249, 0.13);
+}
+
+html[data-theme="dark"] .wash {
+  background: rgba(253, 254, 249, 0.05);
+}
+
+html[data-theme="dark"] .swatch[data-color="#2A2719"] {
+  --ink: #FDFEF9;
+}
+
+html[data-theme="dark"] .emoji {
+  color: #FDFEF9;
+}
+
+html[data-theme="dark"] .ghost.is-done,
+html[data-theme="dark"] .ghost.is-done:hover,
+html[data-theme="dark"] .ghost.is-done:active,
+html[data-theme="dark"] .ghost.is-done:focus,
+html[data-theme="dark"] .ghost.is-done:focus-visible {
+  background: transparent;
+  background-image: none;
+}
+
+html[data-theme="dark"] .mode button:not(.is-on) {
+  color: #FDFEF9;
+}
+
+html[data-theme="dark"] .mode button:not(.is-on) img {
+  filter: brightness(0) invert(1);
+}
+
+html[data-theme="dark"] .langmenu img {
+  filter: brightness(0) invert(1);
+}
+
+html[data-theme="dark"] .langmenu__btn:hover {
+  background: rgba(253, 254, 249, 0.05);
+}
+
+html[data-theme="dark"] .mode button.is-on,
+html[data-theme="dark"] .compare__switch button.is-on {
+  color: #1A1914;
+}
+
+html[data-theme="dark"] .viewscale {
+  border: 1px solid rgba(253, 254, 249, 0.13);
+}
+
+html[data-theme="dark"] :is(
+  .topbar__apple,
+  .socials a,
+  .fact__icon,
+  .close__mark,
+  .side__item,
+  .projects__name,
+  .finder__bar .kicker,
+  .note__bar .kicker,
+  .sketch__bar .kicker,
+  .share__title,
+  .share__url,
+  .ghost,
+  .live,
+  .sketch__clear
+) img,
+html[data-theme="dark"] .note__script {
+  filter: brightness(0) invert(1);
 }
