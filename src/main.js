@@ -2014,6 +2014,10 @@ function applyTheme(next) {
   });
   const globe = document.querySelector(".dock__globe img");
   if (globe) globe.src = theme === "dark" ? "/assets/icon-globe-dark.svg" : "/assets/icon-globe.svg";
+  const nexLogo = document.querySelector(".project__nex-logo");
+  if (nexLogo) nexLogo.src = theme === "dark" ? "/assets/icon-nex-dark.svg" : "/assets/icon-nex-light.svg";
+  const nexExt = document.querySelector(".project__ext");
+  if (nexExt) nexExt.src = theme === "dark" ? "/assets/icon-external-dark.svg" : "/assets/icon-external.svg";
   const gridA = document.querySelector(".grid--a");
   const gridB = document.querySelector(".grid--b");
   if (gridA) gridA.src = theme === "dark" ? "/assets/grid-a-dark.svg" : "/assets/grid-a.svg";

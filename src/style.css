@@ -1931,6 +1931,13 @@ img {
   width: 73px;
 }
 
+.project--nex {
+  left: 320px;
+  top: 64px;
+  width: 109px;
+  text-decoration: none;
+}
+
 .project__tile {
   position: relative;
   width: 50px;
@@ -1944,6 +1951,32 @@ img {
   position: absolute;
   top: 13px;
   left: 13px;
+}
+
+.project--nex .project__tile {
+  overflow: hidden;
+}
+
+.project--nex .project__tile img.project__nex-logo {
+  top: 50%;
+  left: 50%;
+  width: 50px;
+  height: 50px;
+  transform: translate(-50%, -50%);
+}
+
+.project__caption {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  white-space: nowrap;
+}
+
+.project__ext {
+  position: static;
+  flex: none;
+  width: 14px;
+  height: 14px;
 }
 
 .file--chill {
@@ -3927,7 +3960,8 @@ button.dock__slot {
   .time,
   .desktop > .about,
   .desktop > .right-widget,
-  .desktop > .headline {
+  .desktop > .headline,
+  .project--nex {
     display: none;
   }
 

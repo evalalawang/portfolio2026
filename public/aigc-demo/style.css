@@ -1071,21 +1071,24 @@ img {
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 32px;
   height: 32px;
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: 8px;
-  font-size: 13px;
-  line-height: 18px;
 }
 
 .toast__view {
-  padding: 7px 10px;
+  padding: 6px;
 }
 
 .toast__close {
-  width: 32px;
   padding: 7px;
+}
+
+.toast__view img,
+.toast__close img {
+  display: block;
 }
 
 .toast__view:hover,
@@ -2046,10 +2049,15 @@ img {
   bottom: 17px;
   display: flex;
   align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
   gap: 8px;
+  width: max-content;
+  max-width: none;
   opacity: 0;
   pointer-events: none;
   transform: translateX(-50%);
+  transform-origin: center bottom;
   transition: opacity 0.12s ease;
 }
 
@@ -2180,12 +2188,6 @@ img {
 .composer--overlay {
   height: 125px;
   z-index: 2;
-}
-
-@media (max-width: 1599px) {
-  .lightbox__info {
-    display: none;
-  }
 }
 
 @media (max-width: 1439px) {

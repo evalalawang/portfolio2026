@@ -349,7 +349,7 @@ const SPECIFIC = [
   { selector: ".beyond, .work__more", en: ".", zh: "。" },
 ];
 
-const SKIP = ".gate, .player, .dock, .headline, .projects__tabs, .phone-studies, .phone-tools, .socials, .contact__name, .handle, #time-clock, .file, #lang-link, .topbar__short, .about__body h2, .share__intro h2, .study h2, .mode, .langmenu";
+const SKIP = ".gate, .player, .dock, .headline, .projects__tabs, .phone-studies, .phone-tools, .socials, .contact__name, .handle, #time-clock, .file, .project--nex, #lang-link, .topbar__short, .about__body h2, .share__intro h2, .study h2, .mode, .langmenu";
 
 const HEADLINES = [
   { en: "Overview", html: "Overv<i>i</i>ew", zh: "项目概述" },

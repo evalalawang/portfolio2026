@@ -356,6 +356,7 @@ function updateLayout() {
   updateTypeSlider();
   if (preview.classList.contains("is-visible")) placePreview();
   if (typeof updateScrollBottom === "function") updateScrollBottom();
+  if (typeof layoutLightbox === "function") layoutLightbox();
 }
 
 function scrollChatToLatest() {
@@ -388,12 +389,87 @@ function bindChatImageScroll() {
 
 const lightboxImage = document.querySelector("#lightbox-image");
 const lightboxClose = document.querySelector("#lightbox-close");
+const lightboxStage = document.querySelector(".lightbox__stage");
+const lightboxInfo = document.querySelector(".lightbox__info");
+const lightboxPrev = document.querySelector("#lightbox-prev");
+const lightboxNext = document.querySelector("#lightbox-next");
+const overlayComposer = document.querySelector(".composer--overlay");
 const lightboxRefs = [...document.querySelectorAll(".lightbox__ref")];
 const lightboxSources = lightboxRefs.map((ref) => ref.dataset.lightboxSrc);
 let lightboxIndex = 1;
 
+const LIGHTBOX_TOP = 78;
+const LIGHTBOX_SENDER_GAP = 76;
+const LIGHTBOX_MAX_W = 800;
+const LIGHTBOX_MAX_H = 600;
+const LIGHTBOX_RATIO = 4 / 3;
+const LIGHTBOX_INFO_W = 300;
+const LIGHTBOX_GAP = 40;
+const LIGHTBOX_ARROW = 35;
+const LIGHTBOX_INSET = 20;
+const lightboxActions = document.querySelector(".lightbox__actions");
+
 function lightboxOpen() {
   return lightbox && !lightbox.hidden;
+}
+
+function layoutLightbox() {
+  if (!lightboxOpen() || !lightboxStage || !lightboxInfo || !overlayComposer) return;
+
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+  const composerTop = overlayComposer.getBoundingClientRect().top || vh - 20 - 125;
+  const arrowLeft = vw - LIGHTBOX_INSET - LIGHTBOX_ARROW;
+  const maxH = Math.min(
+    LIGHTBOX_MAX_H,
+    Math.max(0, composerTop - LIGHTBOX_SENDER_GAP - LIGHTBOX_TOP)
+  );
+  const maxWForGaps = Math.max(0, vw - 2 * (LIGHTBOX_INFO_W + LIGHTBOX_GAP * 2 + LIGHTBOX_INSET + LIGHTBOX_ARROW));
+
+  let imgW = Math.min(LIGHTBOX_MAX_W, maxH * LIGHTBOX_RATIO, maxWForGaps);
+  let imgH = imgW / LIGHTBOX_RATIO;
+  if (imgH > maxH) {
+    imgH = maxH;
+    imgW = imgH * LIGHTBOX_RATIO;
+  }
+
+  const imgLeft = (vw - imgW) / 2;
+  const imgRight = imgLeft + imgW;
+  const gap = Math.max(0, (arrowLeft - imgRight - LIGHTBOX_INFO_W) / 2);
+  const infoLeft = imgRight + gap;
+
+  const idealTop = (composerTop - imgH) / 2;
+  const minTop = LIGHTBOX_TOP;
+  const maxTop = Math.max(minTop, composerTop - LIGHTBOX_SENDER_GAP - imgH);
+  const imgTop = Math.min(Math.max(idealTop, minTop), maxTop);
+
+  lightboxStage.style.top = `${imgTop}px`;
+  lightboxStage.style.left = `${imgLeft}px`;
+  lightboxStage.style.width = `${imgW}px`;
+  lightboxStage.style.height = `${imgH}px`;
+  lightboxStage.style.transform = "none";
+
+  lightboxInfo.style.display = "flex";
+  const infoH = lightboxInfo.offsetHeight || 221;
+  const imgCenter = imgTop + imgH / 2;
+  let infoTop = imgCenter - infoH / 2;
+  const minInfoTop = LIGHTBOX_TOP;
+  const maxInfoTop = composerTop - 16 - infoH;
+  infoTop = Math.min(Math.max(infoTop, minInfoTop), Math.max(minInfoTop, maxInfoTop));
+  lightboxInfo.style.top = `${infoTop}px`;
+  lightboxInfo.style.left = `${infoLeft}px`;
+
+  const arrowTop = imgTop + imgH / 2 - LIGHTBOX_ARROW / 2;
+  if (lightboxPrev) lightboxPrev.style.top = `${arrowTop}px`;
+  if (lightboxNext) lightboxNext.style.top = `${arrowTop}px`;
+
+  if (lightboxActions) {
+    lightboxActions.style.transform = "translateX(-50%)";
+    const actionsW = lightboxActions.scrollWidth;
+    const available = Math.max(0, imgW - 24);
+    const scale = actionsW > available && actionsW > 0 ? available / actionsW : 1;
+    lightboxActions.style.transform = `translateX(-50%) scale(${scale})`;
+  }
 }
 
 function setLightboxImage(index) {
@@ -411,6 +487,7 @@ function openLightbox(src) {
   const match = lightboxSources.indexOf(src);
   setLightboxImage(match >= 0 ? match : 1);
   lightbox.hidden = false;
+  layoutLightbox();
 }
 
 function closeLightbox() {
