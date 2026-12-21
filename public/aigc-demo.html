@@ -1,0 +1,1064 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>nex AIGC Demo | Yifan Wang</title>
+    <link rel="stylesheet" href="./aigc-demo/style.css">
+  </head>
+  <body>
+    <div class="app">
+      <aside class="nav">
+        <div class="nav__brand">
+          <div class="nav__logo">
+            <img src="./aigc-demo/assets/logo-mark.svg" width="25" height="25" alt="">
+            <span class="nav__wordmark">nex</span>
+          </div>
+          <img src="./aigc-demo/assets/icon-collapse.svg" width="16" height="16" alt="">
+        </div>
+
+        <nav class="nav__menu" aria-label="主导航">
+          <button class="nav__create" type="button">
+            <img src="./aigc-demo/assets/icon-plus.svg" width="21" height="21" alt="">
+            <span class="nav__label">创建新项目</span>
+          </button>
+          <button class="nav__item" type="button">
+            <img src="./aigc-demo/assets/icon-home.svg" width="21" height="21" alt="">
+            <span class="nav__label">首页</span>
+          </button>
+          <button class="nav__item" type="button">
+            <img src="./aigc-demo/assets/icon-projects.svg" width="21" height="21" alt="">
+            <span class="nav__label">全部项目</span>
+          </button>
+          <button class="nav__item" type="button">
+            <img src="./aigc-demo/assets/icon-assets.svg" width="21" height="21" alt="">
+            <span class="nav__label">资产库</span>
+          </button>
+          <button class="nav__item" type="button">
+            <img src="./aigc-demo/assets/icon-brand.svg" width="21" height="21" alt="">
+            <span class="nav__label">品牌套件</span>
+          </button>
+          <button class="nav__item" type="button">
+            <img src="./aigc-demo/assets/icon-workflow.svg" width="21" height="21" alt="">
+            <span class="nav__label">工作流</span>
+          </button>
+          <button class="nav__item" type="button">
+            <img src="./aigc-demo/assets/icon-plugin.svg" width="21" height="21" alt="">
+            <span class="nav__label">插件</span>
+          </button>
+          <img class="nav__divider" src="./aigc-demo/assets/line-nav.svg" width="210" height="1" alt="">
+          <p class="nav__section">最近项目</p>
+          <button class="nav__recent" type="button">
+            <span class="nav__recent-thumb">
+              <img src="./aigc-demo/assets/style-ref.png" alt="">
+            </span>
+            <span>樱花鸡尾酒广告分镜方案</span>
+          </button>
+        </nav>
+
+        <div class="nav__spacer"></div>
+
+        <button class="nav__upgrade" type="button">
+          <img src="./aigc-demo/assets/icon-upgrade.svg" width="21" height="21" alt="">
+          <span class="nav__upgrade-copy">
+            <span class="nav__label">升级会员</span>
+            <span class="nav__badge">低至5折</span>
+          </span>
+        </button>
+        <div class="nav__user">
+          <div class="nav__profile">
+            <img src="./aigc-demo/assets/avatar.svg" width="25" height="25" alt="">
+            <span class="nav__label">Evalavida</span>
+          </div>
+          <button class="nav__bell" type="button" aria-label="通知">
+            <img src="./aigc-demo/assets/icon-bell.svg" width="21" height="21" alt="">
+          </button>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <div class="toolbar">
+          <button class="icon-btn" type="button" aria-label="搜索">
+            <img src="./aigc-demo/assets/icon-search.svg" width="21" height="21" alt="">
+          </button>
+          <button class="icon-btn" type="button" aria-label="筛选">
+            <img src="./aigc-demo/assets/icon-filter.svg" width="21" height="21" alt="">
+          </button>
+          <button class="icon-btn icon-btn--credits" type="button">
+            <img src="./aigc-demo/assets/icon-credits.svg" width="21" height="21" alt="">
+            780
+          </button>
+          <button class="icon-btn icon-btn--assets" id="assets-open" type="button" hidden>
+            <img src="./aigc-demo/assets/icon-assets.svg" width="21" height="21" alt="">
+            资产管理
+          </button>
+        </div>
+
+        <section class="chat">
+          <div class="chat__scroll">
+            <div class="prompt">
+              <p>根据这里的风格和人物</p>
+              <img class="prompt__thumb" src="./aigc-demo/assets/style-ref.png" alt="风格1">
+              <p class="prompt__style">风格1</p>
+              <p>创造视频创意分镜，产品为鸡尾酒，女主在白天的樱花树下享受微醺时刻</p>
+            </div>
+
+            <article class="reply">
+              <div class="reply__status">
+                <span>已完成</span>
+                <img src="./aigc-demo/assets/icon-chevron.svg" width="16" height="16" alt="">
+              </div>
+              <div class="reply__body">
+                <p>分镜方案来了！基于参考图的人物形象（短发女主、浅粉针织衫）、绿色鸡尾油罐和春日樱花氛围，两个题材各 5 组，全部按 5 秒 / 9:16 / 爆款节奏（黄金3秒钩子 + 中段产品植入 + 结尾定格CTA）设计：</p>
+                <h2>题材一：场景种草 · 外出野餐</h2>
+                <h3>方案1「花瓣落罐」治愈系</h3>
+                <ul>
+                  <li>0-2s 钩子：特写一片樱花花瓣缓缓落在绿色罐身上轻轻弹起</li>
+                  <li>2-4s：女主坐樱花树下，斑驳光影中闭眼微笑举杯，花瓣纷飞</li>
+                  <li>4-5s：产品在野餐布中央定格，大字幕「春天就该这个味道」+ 小黄车引导</li>
+                  <li>情感点：被春天温柔包裹的松弛微醺感</li>
+                </ul>
+                <h3>方案2「别人春游 vs 我的春游」分屏反差</h3>
+                <ul>
+                  <li>0-2s 钩子：分屏——左边人挤人的赏樱大队，右边女主躺野餐布上独酌</li>
+                  <li>2-4s：镜头摇向女主对镜头举罐，字幕「聪明人都这么玩」</li>
+                  <li>4-5s：产品+野餐篮定格，字幕「野餐氛围感神器」</li>
+                  <li>情感点：反套路的得意小狡黠</li>
+                </ul>
+                <h3>方案3 ASMR拉环声</h3>
+                <ul>
+                  <li>0-2s 钩子：第一秒直接「啵」的拉环特写（强音效前置）</li>
+                  <li>2-4s：罐口气泡上升微距镜头，女主就樱花背景抿一口、满足闭眼</li>
+                  <li>4-5s：罐身定格，字幕「听声音就想喝」</li>
+                  <li>情感点：解馋、即时满足</li>
+                </ul>
+                <h3>方案4「春天的第一口微醺」字幕流</h3>
+                <ul>
+                  <li>0-2s 钩子：大字幕置顶「春游只带这一罐」，女主樱花隧道里边走边喝</li>
+                  <li>2-4s：转场到树下坐定，举罐迎向逆光，罐身透亮</li>
+                  <li>4-5s：产品定格 + CTA「小黄车已备好」</li>
+                  <li>情感点：春日仪式感、期待感</li>
+                </ul>
+                <h2>题材二：原生日常 · 朋友聚会随手分享</h2>
+                <h3>方案1「手持vlog自拍感」</h3>
+                <ul>
+                  <li>0-2s 钩子：闺蜜手持手机自拍视角冲进画面「别拍我喝酒！」</li>
+                  <li>2-4s：两人碰罐仰头大笑，樱花虚成背景光斑</li>
+                  <li>4-5s：画外音「这罐真的绝」+ 产品定格</li>
+                  <li>情感点：随性不端着的真实感</li>
+                </ul>
+                <h3>方案2「帆布包掏货」随手开箱</h3>
+                <ul>
+                  <li>0-2s 钩子：女主手伸进大帆布包翻找「今天带了好东西」</li>
+                  <li>2-4s：掏出绿色罐的瞬间慢动作，草坪樱花背景</li>
+                  <li>4-5s：罐放草坪上，字幕「出门包里常备」</li>
+                  <li>情感点：小得意的分享欲</li>
+                </ul>
+                <h3>方案3「午后犯困·闺蜜递酒」</h3>
+                <ul>
+                  <li>0-2s 钩子：女主瘫在野餐垫打哈欠「好困…」字幕置顶</li>
+                  <li>2-4s：闺蜜把罐身凝着水珠的鸡尾酒怼到她眼前「来点微醺的？」</li>
+                  <li>4-5s：女主眼睛一亮接过，产品定格 + CTA</li>
+                  <li>情感点：被朋友宠着的慵懒松弛</li>
+                </ul>
+                <h3>方案4「碰杯慢动作+笑场」</h3>
+                <ul>
+                  <li>0-2s 钩子：两人举罐对视，碰罐瞬间慢动作，花瓣同步飘落</li>
+                  <li>2-4s：慢动作破功，两人笑场大笑</li>
+                  <li>4-5s：定格在笑着举罐的脸，产品一角入镜</li>
+                  <li>情感点：真实不演的开心</li>
+                </ul>
+              </div>
+            </article>
+
+            <div class="prompt-block">
+              <div class="prompt-block__refs">
+                <img class="prompt-block__ref prompt-block__ref--scene" src="./aigc-demo/assets/ref-scene.jpg" alt="参考场景">
+                <img class="prompt-block__ref prompt-block__ref--portrait" src="./aigc-demo/assets/ref-portrait.jpg" alt="参考人物">
+                <img class="prompt-block__ref prompt-block__ref--can" src="./aigc-demo/assets/ref-can.jpg" alt="参考产品">
+              </div>
+              <div class="prompt">
+                <img class="prompt__thumb" src="./aigc-demo/assets/style-ref.png" alt="风格1">
+                <p class="prompt__style">风格1</p>
+                <p>根据这里的风格合并人物和景色，选取相同景别，主角的动作放松自然愉悦坐在凳子上，手握罐头</p>
+              </div>
+            </div>
+
+            <article class="reply reply--gen">
+              <div class="reply__status">
+                <span>已完成</span>
+                <img src="./aigc-demo/assets/icon-chevron.svg" width="16" height="16" alt="">
+              </div>
+              <div class="gen">
+                <div class="gen__copy">
+                  <p>根据你的要求已完成生成，按照参考风格合并人物和景色，选取相同景别，主角的动作放松坐在凳子上并且手握罐头</p>
+                  <div class="gen__meta">
+                    <span>MuseSteamer AI 2.0 Turbo · 4:3 · 1.5k</span>
+                    <span class="gen__sep">|</span>
+                    <span>星期六 15:12</span>
+                    <span class="gen__sep">|</span>
+                    <span class="gen__cost">
+                      <img src="./aigc-demo/assets/icon-credit-sm.svg" width="12" height="12" alt="">
+                      6
+                    </span>
+                  </div>
+                </div>
+                <div class="gen__media" data-open-overlay>
+                  <img class="gen__image" src="./aigc-demo/assets/gen-result.jpg" alt="生成结果">
+                  <span class="gen__overlay"></span>
+                  <div class="gen__tools">
+                    <button class="gen__tool" type="button" aria-label="下载">
+                      <img src="./aigc-demo/assets/icon-download.svg" width="21" height="21" alt="">
+                      <span class="gen__tip">下载</span>
+                    </button>
+                    <button class="gen__tool" type="button" aria-label="复制">
+                      <img src="./aigc-demo/assets/icon-copy.svg" width="21" height="21" alt="">
+                      <span class="gen__tip">复制</span>
+                    </button>
+                    <button class="gen__tool" type="button" aria-label="收藏">
+                      <img src="./aigc-demo/assets/icon-heart.svg" width="21" height="21" alt="">
+                      <span class="gen__tip">收藏</span>
+                    </button>
+                  </div>
+                  <button class="gen__edit" type="button">
+                    <span class="gen__edit-label">编辑处理</span>
+                    <img src="./aigc-demo/assets/icon-caret-dark.svg" width="16" height="16" alt="">
+                  </button>
+                </div>
+                <div class="gen__actions">
+                  <button class="gen__action" type="button">
+                    <img src="./aigc-demo/assets/icon-quote.svg" width="21" height="21" alt="">
+                    引用到提示词
+                  </button>
+                  <button class="gen__action" type="button">
+                    <img src="./aigc-demo/assets/icon-reedit-chat.svg" width="21" height="21" alt="">
+                    重新编辑
+                  </button>
+                  <button class="gen__action" type="button">
+                    <img src="./aigc-demo/assets/icon-reedit.svg" width="21" height="21" alt="">
+                    重新生成
+                  </button>
+                  <button class="gen__action gen__action--more" type="button" aria-label="更多">
+                    <img src="./aigc-demo/assets/icon-more.svg" width="16" height="3" alt="">
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <div class="prompt-block" id="video-prompt" hidden>
+              <div class="prompt-block__refs">
+                <img class="prompt-block__ref prompt-block__ref--scene" src="./aigc-demo/assets/gen-result.jpg" alt="风格2">
+              </div>
+              <div class="prompt">
+                <img class="prompt__thumb" src="./aigc-demo/assets/gen-result.jpg" alt="风格2">
+                <p class="prompt__style">风格2</p>
+                <p>参考，不修改场景及人物生成基于ASMR创意脚本的视频</p>
+              </div>
+            </div>
+
+            <article class="reply reply--gen" id="video-reply" hidden>
+              <div class="reply__status" id="video-status">
+                <span>生成中</span>
+                <span class="reply__dots" id="video-dots">.</span>
+              </div>
+              <div class="gen">
+                <div class="gen__copy">
+                  <p id="video-copy">正在根据要求读取脚本文档，提取ASMR创意方案的分镜素材并参考图片风格及人物动作生成视频</p>
+                  <div class="gen__meta">
+                    <span>MuseSteamer AI 2.0 Turbo · 4:3 · 8s · 720p</span>
+                    <span class="gen__sep">|</span>
+                    <span>星期六 15:45</span>
+                    <span class="gen__sep">|</span>
+                    <span class="gen__cost">
+                      <img src="./aigc-demo/assets/icon-credit-sm.svg" width="12" height="12" alt="">
+                      45
+                    </span>
+                  </div>
+                </div>
+                <div class="gen__media gen__media--progress" id="video-media">
+                  <img class="gen__image" id="video-image" src="./aigc-demo/assets/video-gradient.png" alt="视频生成中">
+                  <span class="gen__blur" id="video-blur"></span>
+                  <span class="gen__progress" id="video-progress">1%</span>
+                  <span class="gen__overlay"></span>
+                  <button class="gen__play" id="video-play" type="button" aria-label="播放" hidden>
+                    <img src="./aigc-demo/assets/icon-play.svg" width="22" height="24" alt="">
+                  </button>
+                  <div class="gen__tools">
+                    <button class="gen__tool" type="button" aria-label="下载">
+                      <img src="./aigc-demo/assets/icon-download.svg" width="21" height="21" alt="">
+                      <span class="gen__tip">下载</span>
+                    </button>
+                    <button class="gen__tool" type="button" aria-label="复制">
+                      <img src="./aigc-demo/assets/icon-copy.svg" width="21" height="21" alt="">
+                      <span class="gen__tip">复制</span>
+                    </button>
+                    <button class="gen__tool" type="button" aria-label="收藏">
+                      <img src="./aigc-demo/assets/icon-heart.svg" width="21" height="21" alt="">
+                      <span class="gen__tip">收藏</span>
+                    </button>
+                  </div>
+                  <button class="gen__edit" type="button">
+                    <span class="gen__edit-label">编辑处理</span>
+                    <img src="./aigc-demo/assets/icon-caret-dark.svg" width="16" height="16" alt="">
+                  </button>
+                </div>
+                <div class="gen__actions" id="video-actions" hidden>
+                  <button class="gen__action" type="button">
+                    <img src="./aigc-demo/assets/icon-quote.svg" width="21" height="21" alt="">
+                    引用到提示词
+                  </button>
+                  <button class="gen__action" type="button">
+                    <img src="./aigc-demo/assets/icon-reedit-chat.svg" width="21" height="21" alt="">
+                    重新编辑
+                  </button>
+                  <button class="gen__action" type="button">
+                    <img src="./aigc-demo/assets/icon-reedit.svg" width="21" height="21" alt="">
+                    重新生成
+                  </button>
+                  <button class="gen__action gen__action--more" type="button" aria-label="更多">
+                    <img src="./aigc-demo/assets/icon-more.svg" width="16" height="3" alt="">
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="chat__fade"></div>
+        </section>
+
+        <button class="scroll-bottom" id="scroll-bottom" type="button" aria-label="回到底部" hidden>
+          <img src="./aigc-demo/assets/icon-scroll-down.svg" width="21" height="21" alt="">
+        </button>
+
+        <form class="composer" id="composer" action="#" onsubmit="return false;">
+          <p class="composer__placeholder" id="composer-placeholder">描述画面并添加素材，输入@引用参考素材，适用于图文、音频、视频元素</p>
+          <div class="composer__filled" id="composer-filled" hidden>
+            <img class="prompt__thumb" src="./aigc-demo/assets/gen-result.jpg" alt="风格2">
+            <span class="prompt__style">风格2</span>
+            <span>参考，不修改场景及人物生成基于ASMR创意脚本的视频</span>
+          </div>
+          <div class="composer__guide" id="composer-guide" hidden></div>
+          <div class="composer__bar">
+            <div class="composer__left">
+              <button class="composer__add" type="button" aria-label="添加素材">
+                <img src="./aigc-demo/assets/icon-plus-composer.svg" width="21" height="21" alt="">
+              </button>
+              <div class="composer__modes">
+                <button class="mode" type="button">
+                  <img src="./aigc-demo/assets/icon-video-mode.png" width="14" height="11" alt="">
+                  视频模式
+                  <img src="./aigc-demo/assets/icon-caret.svg" width="12" height="12" alt="">
+                </button>
+                <button class="mode" type="button">
+                  <img src="./aigc-demo/assets/icon-model.svg" width="16" height="16" alt="">
+                  MuseSteamer AI 2.0 Turbo
+                  <img src="./aigc-demo/assets/icon-caret.svg" width="12" height="12" alt="">
+                </button>
+                <button class="mode" type="button">
+                  <img src="./aigc-demo/assets/icon-aspect.svg" width="16" height="16" alt="">
+                  16:9 · 720p
+                  <img src="./aigc-demo/assets/icon-caret.svg" width="12" height="12" alt="">
+                </button>
+                <button class="mode" type="button">
+                  <img src="./aigc-demo/assets/icon-duration.svg" width="16" height="16" alt="">
+                  5s
+                  <img src="./aigc-demo/assets/icon-caret.svg" width="12" height="12" alt="">
+                </button>
+                <button class="mode" type="button">
+                  <img src="./aigc-demo/assets/icon-count.svg" width="16" height="16" alt="">
+                  1
+                  <img src="./aigc-demo/assets/icon-caret.svg" width="12" height="12" alt="">
+                </button>
+                <button class="composer__more" type="button" aria-label="更多" hidden>
+                  <img src="./aigc-demo/assets/icon-more.svg" width="12" height="2" alt="">
+                </button>
+              </div>
+            </div>
+            <div class="composer__right">
+              <div class="composer__cost">
+                <span class="composer__cost-icon">
+                  <img src="./aigc-demo/assets/icon-credit-sm.svg" width="12.1193" height="12.0538" alt="">
+                </span>
+                50
+              </div>
+              <button class="composer__send" type="button" aria-label="发送">
+                <img src="./aigc-demo/assets/icon-send.svg" width="21" height="21" alt="">
+              </button>
+            </div>
+          </div>
+        </form>
+      </main>
+
+      <aside class="assets">
+        <div class="assets__top">
+          <button class="icon-btn assets__search" id="assets-search" type="button" aria-label="搜索资产">
+            <img src="./aigc-demo/assets/icon-search.svg" width="21" height="21" alt="">
+            <span class="assets__search-field">
+              <span class="assets__search-caret"></span>
+              搜索...
+            </span>
+          </button>
+          <button class="icon-btn" id="assets-close" type="button" aria-label="关闭资产面板">
+            <img src="./aigc-demo/assets/icon-close.svg" width="21" height="21" alt="">
+          </button>
+        </div>
+
+        <div class="assets__tabs">
+          <button class="assets__tab is-active" type="button" data-source="created">创作资产</button>
+          <button class="assets__tab" type="button" data-source="uploaded">上传素材</button>
+        </div>
+
+        <div class="assets__filters">
+          <div class="assets__types-wrap">
+            <button class="assets__types-nav assets__types-nav--prev" id="types-prev" type="button" aria-label="向左滑动类型" hidden>
+              <img src="./aigc-demo/assets/icon-chevron.svg" width="16" height="16" alt="">
+            </button>
+            <div class="assets__types" id="assets-types">
+              <button class="assets__type is-active" type="button" data-type="image">图片</button>
+              <button class="assets__type" type="button" data-type="audio">音频</button>
+              <button class="assets__type" type="button" data-type="video">视频</button>
+              <button class="assets__type" type="button" data-type="doc">文档</button>
+            </div>
+            <button class="assets__types-nav assets__types-nav--next" id="types-next" type="button" aria-label="向右滑动类型" hidden>
+              <img src="./aigc-demo/assets/icon-chevron.svg" width="16" height="16" alt="">
+            </button>
+          </div>
+          <div class="assets__tools">
+            <button class="assets__category" id="assets-category" type="button" aria-expanded="false">
+              <img src="./aigc-demo/assets/icon-category.svg" width="16" height="16" alt="">
+              内容分类
+              <img class="assets__caret" src="./aigc-demo/assets/icon-caret.svg" width="12" height="12" alt="">
+            </button>
+            <button class="icon-btn" id="assets-filter" type="button" aria-label="筛选资产" aria-expanded="false">
+              <img src="./aigc-demo/assets/icon-filter.svg" width="21" height="21" alt="">
+            </button>
+          </div>
+        </div>
+
+        <div class="selection" id="selection-bar" hidden>
+          <div class="selection__left">
+            <p class="selection__count">已选择1个素材</p>
+            <div class="selection__actions">
+              <button class="selection__action" type="button" data-tip="引用到提示词" aria-label="引用到提示词">
+                <img src="./aigc-demo/assets/icon-quote.svg" width="21" height="21" alt="">
+                <span class="selection__tip">引用到提示词</span>
+              </button>
+              <button class="selection__action" type="button" data-tip="重新编辑" aria-label="重新编辑">
+                <img src="./aigc-demo/assets/icon-reedit.svg" width="21" height="21" alt="">
+                <span class="selection__tip">重新编辑</span>
+              </button>
+              <button class="selection__action" id="selection-locate" type="button" data-tip="来源定位" aria-label="来源定位">
+                <img src="./aigc-demo/assets/icon-locate.svg" width="21" height="21" alt="">
+                <span class="selection__tip">来源定位</span>
+              </button>
+            </div>
+          </div>
+          <button class="selection__cancel" id="selection-cancel" type="button">
+            <img src="./aigc-demo/assets/icon-close.svg" width="21" height="21" alt="">
+            取消选择
+          </button>
+        </div>
+
+        <img class="assets__line" src="./aigc-demo/assets/line-assets.svg" width="416" height="1" alt="">
+
+        <div class="assets__body">
+          <div class="assets__grid" id="created-images">
+            <article class="thumb" tabindex="0" data-preview="./aigc-demo/assets/asset-01.png">
+              <img class="thumb__image" src="./aigc-demo/assets/asset-01.png" alt="公园草地">
+              <span class="thumb__shade"></span>
+              <button class="thumb__select" type="button" aria-label="选择">
+                <img src="./aigc-demo/assets/icon-check.svg" width="12" height="10.5" alt="">
+              </button>
+              <button class="thumb__favorite" type="button" aria-label="收藏">
+                <img src="./aigc-demo/assets/icon-favorite.svg" width="20" height="20" alt="">
+              </button>
+            </article>
+            <article class="thumb" tabindex="0" data-preview="./aigc-demo/assets/asset-02.png">
+              <img class="thumb__image" src="./aigc-demo/assets/asset-02.png" alt="创作资产 2">
+              <span class="thumb__shade"></span>
+              <button class="thumb__select" type="button" aria-label="选择">
+                <img src="./aigc-demo/assets/icon-check.svg" width="12" height="10.5" alt="">
+              </button>
+              <button class="thumb__favorite" type="button" aria-label="收藏">
+                <img src="./aigc-demo/assets/icon-favorite.svg" width="20" height="20" alt="">
+              </button>
+            </article>
+            <article class="thumb" tabindex="0" data-preview="./aigc-demo/assets/asset-03.png">
+              <img class="thumb__image" src="./aigc-demo/assets/asset-03.png" alt="创作资产 3">
+              <span class="thumb__shade"></span>
+              <button class="thumb__select" type="button" aria-label="选择">
+                <img src="./aigc-demo/assets/icon-check.svg" width="12" height="10.5" alt="">
+              </button>
+              <button class="thumb__favorite" type="button" aria-label="收藏">
+                <img src="./aigc-demo/assets/icon-favorite.svg" width="20" height="20" alt="">
+              </button>
+            </article>
+            <article class="thumb" tabindex="0" data-preview="./aigc-demo/assets/asset-04.png">
+              <img class="thumb__image" src="./aigc-demo/assets/asset-04.png" alt="创作资产 4">
+              <span class="thumb__shade"></span>
+              <button class="thumb__select" type="button" aria-label="选择">
+                <img src="./aigc-demo/assets/icon-check.svg" width="12" height="10.5" alt="">
+              </button>
+              <button class="thumb__favorite" type="button" aria-label="收藏">
+                <img src="./aigc-demo/assets/icon-favorite.svg" width="20" height="20" alt="">
+              </button>
+            </article>
+            <article class="thumb" tabindex="0" data-preview="./aigc-demo/assets/asset-05.png">
+              <img class="thumb__image" src="./aigc-demo/assets/asset-05.png" alt="樱花树下的女主">
+              <span class="thumb__shade"></span>
+              <button class="thumb__select" type="button" aria-label="选择">
+                <img src="./aigc-demo/assets/icon-check.svg" width="12" height="10.5" alt="">
+              </button>
+              <button class="thumb__favorite" type="button" aria-label="收藏">
+                <img src="./aigc-demo/assets/icon-favorite.svg" width="20" height="20" alt="">
+              </button>
+            </article>
+            <article class="thumb" tabindex="0" data-preview="./aigc-demo/assets/asset-06.jpg">
+              <img class="thumb__image" src="./aigc-demo/assets/asset-06.jpg" alt="创作资产 6">
+              <span class="thumb__shade"></span>
+              <button class="thumb__select" type="button" aria-label="选择">
+                <img src="./aigc-demo/assets/icon-check.svg" width="12" height="10.5" alt="">
+              </button>
+              <button class="thumb__favorite" type="button" aria-label="收藏">
+                <img src="./aigc-demo/assets/icon-favorite.svg" width="20" height="20" alt="">
+              </button>
+            </article>
+            <article class="thumb" tabindex="0" data-preview="./aigc-demo/assets/asset-07.png">
+              <img class="thumb__image" src="./aigc-demo/assets/asset-07.png" alt="生成结果">
+              <span class="thumb__shade"></span>
+              <button class="thumb__select" type="button" aria-label="选择">
+                <img src="./aigc-demo/assets/icon-check.svg" width="12" height="10.5" alt="">
+              </button>
+              <button class="thumb__favorite" type="button" aria-label="收藏">
+                <img src="./aigc-demo/assets/icon-favorite.svg" width="20" height="20" alt="">
+              </button>
+            </article>
+            <article class="thumb" tabindex="0" data-preview="./aigc-demo/assets/asset-08.png">
+              <img class="thumb__image" src="./aigc-demo/assets/asset-08.png" alt="创作资产 8">
+              <span class="thumb__shade"></span>
+              <button class="thumb__select" type="button" aria-label="选择">
+                <img src="./aigc-demo/assets/icon-check.svg" width="12" height="10.5" alt="">
+              </button>
+              <button class="thumb__favorite" type="button" aria-label="收藏">
+                <img src="./aigc-demo/assets/icon-favorite.svg" width="20" height="20" alt="">
+              </button>
+            </article>
+            <article class="thumb" tabindex="0" data-preview="./aigc-demo/assets/asset-09.png">
+              <img class="thumb__image" src="./aigc-demo/assets/asset-09.png" alt="鸡尾酒罐">
+              <span class="thumb__shade"></span>
+              <button class="thumb__select" type="button" aria-label="选择">
+                <img src="./aigc-demo/assets/icon-check.svg" width="12" height="10.5" alt="">
+              </button>
+              <button class="thumb__favorite" type="button" aria-label="收藏">
+                <img src="./aigc-demo/assets/icon-favorite.svg" width="20" height="20" alt="">
+              </button>
+            </article>
+            <article class="thumb" tabindex="0" data-preview="./aigc-demo/assets/asset-10.png">
+              <img class="thumb__image" src="./aigc-demo/assets/asset-10.png" alt="创作资产 10">
+              <span class="thumb__shade"></span>
+              <button class="thumb__select" type="button" aria-label="选择">
+                <img src="./aigc-demo/assets/icon-check.svg" width="12" height="10.5" alt="">
+              </button>
+              <button class="thumb__favorite" type="button" aria-label="收藏">
+                <img src="./aigc-demo/assets/icon-favorite.svg" width="20" height="20" alt="">
+              </button>
+            </article>
+            <article class="thumb" tabindex="0" data-preview="./aigc-demo/assets/asset-11.png">
+              <img class="thumb__image" src="./aigc-demo/assets/asset-11.png" alt="创作资产 11">
+              <span class="thumb__shade"></span>
+              <button class="thumb__select" type="button" aria-label="选择">
+                <img src="./aigc-demo/assets/icon-check.svg" width="12" height="10.5" alt="">
+              </button>
+              <button class="thumb__favorite" type="button" aria-label="收藏">
+                <img src="./aigc-demo/assets/icon-favorite.svg" width="20" height="20" alt="">
+              </button>
+            </article>
+            <article class="thumb" tabindex="0" data-preview="./aigc-demo/assets/asset-12.png">
+              <img class="thumb__image" src="./aigc-demo/assets/asset-12.png" alt="创作资产 12">
+              <span class="thumb__shade"></span>
+              <button class="thumb__select" type="button" aria-label="选择">
+                <img src="./aigc-demo/assets/icon-check.svg" width="12" height="10.5" alt="">
+              </button>
+              <button class="thumb__favorite" type="button" aria-label="收藏">
+                <img src="./aigc-demo/assets/icon-favorite.svg" width="20" height="20" alt="">
+              </button>
+            </article>
+            <article class="thumb" tabindex="0" data-preview="./aigc-demo/assets/asset-13.png">
+              <img class="thumb__image" src="./aigc-demo/assets/asset-13.png" alt="创作资产 13">
+              <span class="thumb__shade"></span>
+              <button class="thumb__select" type="button" aria-label="选择">
+                <img src="./aigc-demo/assets/icon-check.svg" width="12" height="10.5" alt="">
+              </button>
+              <button class="thumb__favorite" type="button" aria-label="收藏">
+                <img src="./aigc-demo/assets/icon-favorite.svg" width="20" height="20" alt="">
+              </button>
+            </article>
+            <article class="thumb" tabindex="0" data-preview="./aigc-demo/assets/asset-14.jpg">
+              <img class="thumb__image" src="./aigc-demo/assets/asset-14.jpg" alt="创作资产 14">
+              <span class="thumb__shade"></span>
+              <button class="thumb__select" type="button" aria-label="选择">
+                <img src="./aigc-demo/assets/icon-check.svg" width="12" height="10.5" alt="">
+              </button>
+              <button class="thumb__favorite" type="button" aria-label="收藏">
+                <img src="./aigc-demo/assets/icon-favorite.svg" width="20" height="20" alt="">
+              </button>
+            </article>
+            <article class="thumb" tabindex="0" data-preview="./aigc-demo/assets/asset-15.png">
+              <img class="thumb__image" src="./aigc-demo/assets/asset-15.png" alt="创作资产 15">
+              <span class="thumb__shade"></span>
+              <button class="thumb__select" type="button" aria-label="选择">
+                <img src="./aigc-demo/assets/icon-check.svg" width="12" height="10.5" alt="">
+              </button>
+              <button class="thumb__favorite" type="button" aria-label="收藏">
+                <img src="./aigc-demo/assets/icon-favorite.svg" width="20" height="20" alt="">
+              </button>
+            </article>
+            <article class="thumb" tabindex="0" data-preview="./aigc-demo/assets/asset-16.png" data-open-overlay>
+              <img class="thumb__image" src="./aigc-demo/assets/asset-16.png" alt="生成结果">
+              <span class="thumb__shade"></span>
+              <button class="thumb__select" type="button" aria-label="选择">
+                <img src="./aigc-demo/assets/icon-check.svg" width="12" height="10.5" alt="">
+              </button>
+              <button class="thumb__favorite" type="button" aria-label="收藏">
+                <img src="./aigc-demo/assets/icon-favorite.svg" width="20" height="20" alt="">
+              </button>
+            </article>
+          </div>
+
+          <div class="assets__grid" id="uploaded-images" hidden>
+            <article class="thumb" tabindex="0" data-preview="./aigc-demo/assets/upload-01.png">
+              <img class="thumb__image" src="./aigc-demo/assets/upload-01.png" alt="上传素材 1">
+              <span class="thumb__shade"></span>
+              <button class="thumb__select" type="button" aria-label="选择">
+                <img src="./aigc-demo/assets/icon-check.svg" width="12" height="10.5" alt="">
+              </button>
+              <button class="thumb__favorite" type="button" aria-label="收藏">
+                <img src="./aigc-demo/assets/icon-favorite.svg" width="20" height="20" alt="">
+              </button>
+            </article>
+            <article class="thumb" tabindex="0" data-preview="./aigc-demo/assets/upload-02.jpg">
+              <img class="thumb__image" src="./aigc-demo/assets/upload-02.jpg" alt="上传素材 2">
+              <span class="thumb__shade"></span>
+              <button class="thumb__select" type="button" aria-label="选择">
+                <img src="./aigc-demo/assets/icon-check.svg" width="12" height="10.5" alt="">
+              </button>
+              <button class="thumb__favorite" type="button" aria-label="收藏">
+                <img src="./aigc-demo/assets/icon-favorite.svg" width="20" height="20" alt="">
+              </button>
+            </article>
+            <article class="thumb" tabindex="0" data-preview="./aigc-demo/assets/upload-03.jpg">
+              <img class="thumb__image" src="./aigc-demo/assets/upload-03.jpg" alt="上传素材 3">
+              <span class="thumb__shade"></span>
+              <button class="thumb__select" type="button" aria-label="选择">
+                <img src="./aigc-demo/assets/icon-check.svg" width="12" height="10.5" alt="">
+              </button>
+              <button class="thumb__favorite" type="button" aria-label="收藏">
+                <img src="./aigc-demo/assets/icon-favorite.svg" width="20" height="20" alt="">
+              </button>
+            </article>
+            <article class="thumb" tabindex="0" data-preview="./aigc-demo/assets/upload-04.png">
+              <img class="thumb__image" src="./aigc-demo/assets/upload-04.png" alt="上传素材 4">
+              <span class="thumb__shade"></span>
+              <button class="thumb__select" type="button" aria-label="选择">
+                <img src="./aigc-demo/assets/icon-check.svg" width="12" height="10.5" alt="">
+              </button>
+              <button class="thumb__favorite" type="button" aria-label="收藏">
+                <img src="./aigc-demo/assets/icon-favorite.svg" width="20" height="20" alt="">
+              </button>
+            </article>
+            <article class="thumb" tabindex="0" data-preview="./aigc-demo/assets/upload-05.png">
+              <img class="thumb__image" src="./aigc-demo/assets/upload-05.png" alt="上传素材 5">
+              <span class="thumb__shade"></span>
+              <button class="thumb__select" type="button" aria-label="选择">
+                <img src="./aigc-demo/assets/icon-check.svg" width="12" height="10.5" alt="">
+              </button>
+              <button class="thumb__favorite" type="button" aria-label="收藏">
+                <img src="./aigc-demo/assets/icon-favorite.svg" width="20" height="20" alt="">
+              </button>
+            </article>
+            <article class="thumb" tabindex="0" data-preview="./aigc-demo/assets/upload-06.png">
+              <img class="thumb__image" src="./aigc-demo/assets/upload-06.png" alt="上传素材 6">
+              <span class="thumb__shade"></span>
+              <button class="thumb__select" type="button" aria-label="选择">
+                <img src="./aigc-demo/assets/icon-check.svg" width="12" height="10.5" alt="">
+              </button>
+              <button class="thumb__favorite" type="button" aria-label="收藏">
+                <img src="./aigc-demo/assets/icon-favorite.svg" width="20" height="20" alt="">
+              </button>
+            </article>
+            <article class="thumb" tabindex="0" data-preview="./aigc-demo/assets/upload-07.png">
+              <img class="thumb__image" src="./aigc-demo/assets/upload-07.png" alt="上传素材 7">
+              <span class="thumb__shade"></span>
+              <button class="thumb__select" type="button" aria-label="选择">
+                <img src="./aigc-demo/assets/icon-check.svg" width="12" height="10.5" alt="">
+              </button>
+              <button class="thumb__favorite" type="button" aria-label="收藏">
+                <img src="./aigc-demo/assets/icon-favorite.svg" width="20" height="20" alt="">
+              </button>
+            </article>
+          </div>
+
+          <div class="media-card" id="created-audio" hidden>
+            <article class="thumb" tabindex="0">
+              <div class="audio-tile">
+                <div class="audio-tile__art">
+                  <img class="audio-tile__wave-bg" src="./aigc-demo/assets/audio-wave-bg.svg" alt="">
+                  <img class="audio-tile__wave" src="./aigc-demo/assets/audio-wave.svg" alt="">
+                </div>
+              </div>
+              <span class="thumb__shade"></span>
+              <button class="thumb__select" type="button" aria-label="选择">
+                <img src="./aigc-demo/assets/icon-check.svg" width="12" height="10.5" alt="">
+              </button>
+              <button class="thumb__favorite" type="button" aria-label="收藏">
+                <img src="./aigc-demo/assets/icon-favorite.svg" width="20" height="20" alt="">
+              </button>
+              <span class="media-card__duration">00:03</span>
+            </article>
+            <p class="media-card__name">饮料罐头开盖音频.wav</p>
+          </div>
+
+          <div class="media-card" id="created-video" hidden>
+            <article class="thumb" tabindex="0" data-preview="./aigc-demo/assets/video-thumb.png">
+              <div class="video-tile">
+                <img src="./aigc-demo/assets/video-thumb.png" alt="视频封面">
+              </div>
+              <span class="thumb__shade"></span>
+              <button class="thumb__select" type="button" aria-label="选择">
+                <img src="./aigc-demo/assets/icon-check.svg" width="12" height="10.5" alt="">
+              </button>
+              <button class="thumb__favorite" type="button" aria-label="收藏">
+                <img src="./aigc-demo/assets/icon-favorite.svg" width="20" height="20" alt="">
+              </button>
+              <span class="media-card__duration">00:05</span>
+            </article>
+          </div>
+
+          <div class="media-card" id="created-doc" hidden>
+            <article class="thumb" tabindex="0">
+              <div class="doc-tile">
+                <div class="doc-tile__page">
+                  <p class="doc-tile__title">冬季养生短视频分镜脚本｜90秒·30岁人群</p>
+                  <p class="doc-tile__sub">冬季养生短视频分镜脚本｜90 秒 · 30 岁人群 · 竖屏</p>
+                  <div class="doc-tile__row"><span>项目</span><span>内容</span></div>
+                  <div class="doc-tile__row"><span>拍摄主题</span><span>冬季养生：不受冻、坐得住、睡得着</span></div>
+                  <div class="doc-tile__row"><span>平台/比例</span><span>抖音为主 / 9:16 竖屏</span></div>
+                  <div class="doc-tile__row"><span>时长</span><span>85 秒（≤90 秒）</span></div>
+                  <div class="doc-tile__row"><span>内容类型</span><span>生活场景演示 + 第一人称口播</span></div>
+                  <p class="doc-tile__head">创意策略</p>
+                </div>
+              </div>
+              <span class="thumb__shade"></span>
+              <button class="thumb__select" type="button" aria-label="选择">
+                <img src="./aigc-demo/assets/icon-check.svg" width="12" height="10.5" alt="">
+              </button>
+              <button class="thumb__favorite" type="button" aria-label="收藏">
+                <img src="./aigc-demo/assets/icon-favorite.svg" width="20" height="20" alt="">
+              </button>
+            </article>
+            <p class="media-card__name">抖音创意分镜方案.doc</p>
+          </div>
+
+          <div class="assets__empty" id="assets-empty" hidden>
+            <p>暂时没有素材，点击按钮上传</p>
+            <button class="assets__upload" type="button">
+              <img src="./aigc-demo/assets/icon-upload.svg" width="16" height="16" alt="">
+              上传素材
+            </button>
+          </div>
+        </div>
+
+        <div class="category-menu" id="category-menu" hidden>
+          <button class="category-menu__item" type="button">
+            <img src="./aigc-demo/assets/icon-cat-script.svg" width="16" height="16" alt="">
+            脚本
+          </button>
+          <button class="category-menu__item" type="button">
+            <img src="./aigc-demo/assets/icon-cat-role.svg" width="16" height="16" alt="">
+            角色
+          </button>
+          <button class="category-menu__item" type="button">
+            <img src="./aigc-demo/assets/icon-cat-scene.svg" width="16" height="16" alt="">
+            场景
+          </button>
+          <button class="category-menu__item" type="button">
+            <img src="./aigc-demo/assets/icon-cat-object.svg" width="16" height="16" alt="">
+            物件
+          </button>
+          <button class="category-menu__item" type="button">
+            <img src="./aigc-demo/assets/icon-cat-board.svg" width="16" height="16" alt="">
+            分镜
+          </button>
+          <button class="category-menu__item" type="button">
+            <img src="./aigc-demo/assets/icon-cat-style.svg" width="16" height="16" alt="">
+            风格
+          </button>
+          <button class="category-menu__item" type="button">
+            <img src="./aigc-demo/assets/icon-cat-none.svg" width="16" height="16" alt="">
+            未分类
+          </button>
+        </div>
+
+        <div class="filter-menu" id="filter-menu" hidden>
+          <div class="filter-menu__section">
+            <p class="filter-menu__label">种类</p>
+            <div class="filter-menu__row filter-menu__row--kind">
+              <button class="filter-check" type="button" data-filter="favorite">
+                <span class="filter-check__box"></span>
+                收藏
+              </button>
+              <button class="filter-check" type="button" data-filter="generating">
+                <span class="filter-check__box"></span>
+                正在生成中
+              </button>
+            </div>
+          </div>
+          <img class="filter-menu__line" src="./aigc-demo/assets/line-filter.svg" alt="">
+          <div class="filter-menu__section">
+            <p class="filter-menu__label">分辨率</p>
+            <div class="filter-menu__row">
+              <button class="filter-check" type="button" data-filter="1k">
+                <span class="filter-check__box"></span>
+                1k
+              </button>
+              <button class="filter-check" type="button" data-filter="2k">
+                <span class="filter-check__box"></span>
+                2k
+              </button>
+              <button class="filter-check" type="button" data-filter="4k">
+                <span class="filter-check__box"></span>
+                4k
+              </button>
+              <button class="filter-check" type="button" data-filter="8k">
+                <span class="filter-check__box"></span>
+                8k
+              </button>
+            </div>
+          </div>
+          <img class="filter-menu__line" src="./aigc-demo/assets/line-filter.svg" alt="">
+          <div class="filter-menu__section">
+            <p class="filter-menu__label">比例</p>
+            <div class="filter-menu__grid filter-menu__grid--ratio">
+              <button class="filter-check" type="button" data-filter="16:9">
+                <span class="filter-check__box"></span>
+                16:9
+              </button>
+              <button class="filter-check" type="button" data-filter="3:2">
+                <span class="filter-check__box"></span>
+                3:2
+              </button>
+              <button class="filter-check" type="button" data-filter="4:3">
+                <span class="filter-check__box"></span>
+                4:3
+              </button>
+              <button class="filter-check" type="button" data-filter="1:1">
+                <span class="filter-check__box"></span>
+                1:1
+              </button>
+              <button class="filter-check" type="button" data-filter="9:16">
+                <span class="filter-check__box"></span>
+                9:16
+              </button>
+              <button class="filter-check" type="button" data-filter="2:3">
+                <span class="filter-check__box"></span>
+                2:3
+              </button>
+              <button class="filter-check" type="button" data-filter="3:4">
+                <span class="filter-check__box"></span>
+                3:4
+              </button>
+            </div>
+          </div>
+          <img class="filter-menu__line" src="./aigc-demo/assets/line-filter.svg" alt="">
+          <div class="filter-menu__section">
+            <p class="filter-menu__label">创建时间</p>
+            <div class="filter-menu__grid filter-menu__grid--time">
+              <button class="filter-check" type="button" data-filter="week">
+                <span class="filter-check__box"></span>
+                最近一周
+              </button>
+              <button class="filter-check" type="button" data-filter="quarter">
+                <span class="filter-check__box"></span>
+                最近三个月
+              </button>
+              <button class="filter-check" type="button" data-filter="half">
+                <span class="filter-check__box"></span>
+                最近六个月
+              </button>
+              <button class="filter-check" type="button" data-filter="year">
+                <span class="filter-check__box"></span>
+                最近一年
+              </button>
+            </div>
+          </div>
+          <div class="filter-menu__footer">
+            <p class="filter-menu__count">5个匹配结果</p>
+            <button class="filter-menu__clear" id="filter-clear" type="button">清除选项</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="preview" aria-hidden="true">
+      <img alt="">
+    </div>
+
+    <div class="toast" id="toast" hidden>
+      <img class="toast__thumb" src="./aigc-demo/assets/gen-result.jpg" alt="">
+      <div class="toast__body">
+        <p class="toast__title" id="toast-title">视频正在生成中，请稍后...</p>
+        <div class="toast__bar" id="toast-bar">
+          <span class="toast__bar-fill" id="toast-bar-fill"></span>
+        </div>
+        <div class="toast__done" id="toast-done" hidden>
+          <img src="./aigc-demo/assets/icon-toast-check.svg" width="10" height="10" alt="">
+          <span>已完成</span>
+        </div>
+      </div>
+      <div class="toast__actions">
+        <button class="toast__view" id="toast-view" type="button">查看</button>
+        <button class="toast__close" id="toast-close" type="button" aria-label="关闭">
+          <img src="./aigc-demo/assets/icon-close.svg" width="21" height="21" alt="">
+        </button>
+      </div>
+    </div>
+
+    <button class="scenario-next" id="scenario-next" type="button" hidden>
+      <span>Next Scenario: 生成中</span>
+      <img src="./aigc-demo/assets/icon-chevron.svg" width="16" height="16" alt="">
+    </button>
+
+    <div class="lightbox" id="lightbox" hidden>
+      <div class="lightbox__bg"></div>
+
+      <div class="lightbox__tools">
+        <button class="lightbox__download" type="button">
+          <img src="./aigc-demo/assets/icon-download.svg" width="21" height="21" alt="">
+          下载
+        </button>
+        <button class="lightbox__icon" type="button" aria-label="复制">
+          <img src="./aigc-demo/assets/icon-copy.svg" width="21" height="21" alt="">
+          <span class="lightbox__tip">复制</span>
+        </button>
+        <button class="lightbox__icon" type="button" aria-label="分享">
+          <img src="./aigc-demo/assets/icon-share.svg" width="21" height="21" alt="">
+          <span class="lightbox__tip">分享</span>
+        </button>
+        <button class="lightbox__icon" type="button" aria-label="收藏">
+          <img src="./aigc-demo/assets/icon-heart.svg" width="21" height="21" alt="">
+          <span class="lightbox__tip">收藏</span>
+        </button>
+        <button class="lightbox__icon" id="lightbox-close" type="button" aria-label="关闭">
+          <img src="./aigc-demo/assets/icon-close.svg" width="21" height="21" alt="">
+        </button>
+      </div>
+
+      <button class="lightbox__nav lightbox__nav--prev is-disabled" id="lightbox-prev" type="button" aria-label="上一张" aria-disabled="true" disabled>
+        <img src="./aigc-demo/assets/icon-chevron.svg" width="21" height="21" alt="">
+      </button>
+      <button class="lightbox__nav lightbox__nav--next is-disabled" id="lightbox-next" type="button" aria-label="下一张" aria-disabled="true" disabled>
+        <img src="./aigc-demo/assets/icon-chevron.svg" width="21" height="21" alt="">
+      </button>
+
+      <div class="lightbox__stage">
+        <img class="lightbox__image" id="lightbox-image" src="./aigc-demo/assets/gen-result.jpg" alt="生成结果">
+        <div class="lightbox__actions">
+          <button class="lightbox__action" type="button">
+            <img src="./aigc-demo/assets/icon-quote.svg" width="21" height="21" alt="">
+            引用到提示词
+          </button>
+          <button class="lightbox__action" type="button">
+            <img src="./aigc-demo/assets/icon-reedit.svg" width="21" height="21" alt="">
+            重新生成
+          </button>
+          <button class="lightbox__action" type="button">
+            <img src="./aigc-demo/assets/icon-locate.svg" width="21" height="21" alt="">
+            来源定位
+          </button>
+          <button class="lightbox__action" type="button">
+            <img src="./aigc-demo/assets/icon-category.svg" width="16" height="16" alt="">
+            内容分类
+          </button>
+        </div>
+      </div>
+
+      <aside class="lightbox__info">
+        <div class="lightbox__refs">
+          <button class="lightbox__ref" type="button" data-lightbox-src="./aigc-demo/assets/overlay-ref-alt.png">
+            <img src="./aigc-demo/assets/overlay-ref-alt.png" alt="参考生成图">
+          </button>
+          <button class="lightbox__ref is-active" type="button" data-lightbox-src="./aigc-demo/assets/gen-result.jpg">
+            <img src="./aigc-demo/assets/gen-result.jpg" alt="当前生成图">
+          </button>
+        </div>
+        <div class="lightbox__copy">
+          <div class="lightbox__prompt">
+            <div class="lightbox__prompt-line">
+              <img class="lightbox__style" src="./aigc-demo/assets/style-ref.png" alt="风格1">
+              <span class="lightbox__style-name">风格1</span>
+              <span>根据这里的风格合并人物和景色，选取</span>
+            </div>
+            <p>选取相同景别，主角的动作放松自然愉悦坐在凳子上，手握罐头</p>
+          </div>
+          <div class="lightbox__meta">
+            <span>MuseSteamer AI 2.0 Turbo · 4:3 · 1.5k</span>
+            <span class="lightbox__sep">|</span>
+            <span>星期六 15:12</span>
+            <span class="lightbox__sep">|</span>
+            <span class="lightbox__cost">
+              <img src="./aigc-demo/assets/icon-credit-sm.svg" width="12" height="12" alt="">
+              6
+            </span>
+          </div>
+        </div>
+      </aside>
+
+      <form class="composer composer--overlay" action="#" onsubmit="return false;">
+        <p class="composer__placeholder">描述你要修改的内容</p>
+        <div class="composer__bar">
+          <div class="composer__left">
+            <button class="composer__add" type="button" aria-label="添加素材">
+              <img src="./aigc-demo/assets/icon-plus-composer.svg" width="21" height="21" alt="">
+            </button>
+            <div class="composer__modes">
+              <button class="mode" type="button">
+                <img src="./aigc-demo/assets/icon-image-mode.svg" width="16" height="16" alt="">
+                图片模式
+                <img src="./aigc-demo/assets/icon-caret.svg" width="12" height="12" alt="">
+              </button>
+              <button class="mode" type="button">
+                <img src="./aigc-demo/assets/icon-model.svg" width="16" height="16" alt="">
+                MuseSteamer AI 2.0 Turbo
+                <img src="./aigc-demo/assets/icon-caret.svg" width="12" height="12" alt="">
+              </button>
+              <button class="mode" type="button">
+                <img src="./aigc-demo/assets/icon-aspect.svg" width="16" height="16" alt="">
+                16:9 · 1.5k
+                <img src="./aigc-demo/assets/icon-caret.svg" width="12" height="12" alt="">
+              </button>
+              <button class="mode" type="button">
+                <img src="./aigc-demo/assets/icon-count.svg" width="16" height="16" alt="">
+                1
+                <img src="./aigc-demo/assets/icon-caret.svg" width="12" height="12" alt="">
+              </button>
+              <button class="composer__more" type="button" aria-label="更多" hidden>
+                <img src="./aigc-demo/assets/icon-more.svg" width="12" height="2" alt="">
+              </button>
+            </div>
+          </div>
+          <div class="composer__right">
+            <div class="composer__cost">
+              <span class="composer__cost-icon">
+                <img src="./aigc-demo/assets/icon-credit-sm.svg" width="12.1193" height="12.0538" alt="">
+              </span>
+              50
+            </div>
+            <button class="composer__send" type="button" aria-label="发送">
+              <img src="./aigc-demo/assets/icon-send.svg" width="21" height="21" alt="">
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+    <script src="./aigc-demo/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,32 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="12.1193" height="12.0538" viewBox="0 0 12.1193 12.0538" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Frame 1707479443">
+<path id="&#244;&#128;&#134;&#191;" d="M6.05945 12.0536C5.83137 12.0536 5.6489 11.8871 5.61089 11.645C5.02547 7.54389 4.47046 7.01423 0.425758 6.477C0.174865 6.44673 0 6.25757 0 6.023C0 5.78844 0.174865 5.60684 0.433361 5.57657C4.48567 5.13015 5.06348 4.50969 5.61089 0.408596C5.6489 0.166465 5.82377 0 6.05945 0C6.29514 0 6.47001 0.166465 6.50802 0.408596C7.07823 4.50969 7.64084 5.10745 11.6932 5.57657C11.944 5.60684 12.1189 5.78844 12.1189 6.023C12.1189 6.26513 11.944 6.44673 11.6932 6.477C7.63324 6.92343 7.05542 7.54389 6.50802 11.645C6.47001 11.8871 6.29514 12.0536 6.05945 12.0536Z" fill="white"/>
+<g id="Mask group">
+<mask id="mask0_0_47" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="13" height="13">
+<path id="&#244;&#128;&#134;&#191;_2" d="M6.05987 12.0538C5.83179 12.0538 5.64932 11.8873 5.61131 11.6452C5.02589 7.5441 4.47088 7.01443 0.426177 6.47721C0.175284 6.44694 0.000418529 6.25778 0.000418529 6.02321C0.000418529 5.78865 0.175284 5.60705 0.43378 5.57678C4.48609 5.13035 5.0639 4.50989 5.61131 0.408805C5.64932 0.166674 5.82419 0.000209264 6.05987 0.000209264C6.29556 0.000209264 6.47043 0.166674 6.50844 0.408805C7.07865 4.50989 7.64126 5.10765 11.6936 5.57678C11.9445 5.60705 12.1193 5.78865 12.1193 6.02321C12.1193 6.26534 11.9445 6.44694 11.6936 6.47721C7.63366 6.92364 7.05584 7.5441 6.50844 11.6452C6.47043 11.8873 6.29556 12.0538 6.05987 12.0538Z" fill="white"/>
+</mask>
+<g mask="url(#mask0_0_47)">
+<g id="Group 1321314792">
+<g id="Ellipse 3581" opacity="0.6" filter="url(#filter0_f_0_47)">
+<path d="M14.4053 8.77868C14.4053 6.06804 12.2079 3.87063 9.49726 3.87063C4.418 3.07164 5.44527 5.86809 2.13518 10.662C2.13518 13.3726 6.78662 13.6867 9.49726 13.6867C12.2079 13.6867 14.4053 11.4893 14.4053 8.77868Z" fill="#843CDD"/>
+</g>
+<g id="Ellipse 3580" filter="url(#filter1_f_0_47)">
+<circle cx="1.68081" cy="6.75801" r="3.84697" fill="#FD882B"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<filter id="filter0_f_0_47" x="-1.44637" y="0.153636" width="19.4332" height="17.1146" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="1.79078" result="effect1_foregroundBlur_0_47"/>
+</filter>
+<filter id="filter1_f_0_47" x="-5.00403" y="0.0731723" width="13.3697" height="13.3697" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="1.41894" result="effect1_foregroundBlur_0_47"/>
+</filter>
+</defs>
+</svg>
