@@ -3304,6 +3304,37 @@ button.dock__slot {
   background: #fdfef9;
 }
 
+.study-preview {
+  position: absolute;
+  z-index: 4;
+  top: 8px;
+  left: 0;
+  box-sizing: border-box;
+  width: 192px;
+  height: 132px;
+  margin: 0;
+  padding: 5px;
+  background: #fdfef9;
+  border: 1px solid rgba(42, 39, 25, 0.13);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.study-preview.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.study-preview img {
+  display: block;
+  width: 180px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 2px;
+  background: #110b0c;
+}
+
 .projects__nav {
   position: absolute;
   z-index: 2;
@@ -4487,7 +4518,8 @@ button.dock__slot {
 
   .projects__tabs,
   .projects__nav,
-  .finder .side {
+  .finder .side,
+  .study-preview {
     display: none;
   }
 
@@ -4977,6 +5009,7 @@ html[data-theme="dark"] .share__panel,
 html[data-theme="dark"] .share__body,
 html[data-theme="dark"] .projects,
 html[data-theme="dark"] .projects__stage,
+html[data-theme="dark"] .study-preview,
 html[data-theme="dark"] .sketch,
 html[data-theme="dark"] .dock,
 html[data-theme="dark"] .phone-app,
@@ -5031,6 +5064,7 @@ html[data-theme="dark"] .side,
 html[data-theme="dark"] .projects,
 html[data-theme="dark"] .projects__bar,
 html[data-theme="dark"] .projects__bar::after,
+html[data-theme="dark"] .study-preview,
 html[data-theme="dark"] .tabs::after,
 html[data-theme="dark"] .sketch,
 html[data-theme="dark"] .card,

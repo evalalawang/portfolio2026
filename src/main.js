@@ -537,6 +537,7 @@ window.addEventListener("resize", () => {
   });
   if (isPhone()) setCaseExpanded(false);
   placePills();
+  placeStudyPreview();
 });
 
 function bindHover(el) {
@@ -806,7 +807,10 @@ function openProjects() {
   raise(projects);
   markSheet();
   pushHistory();
-  requestAnimationFrame(placePills);
+  requestAnimationFrame(() => {
+    placePills();
+    placeStudyPreview();
+  });
 }
 
 function resetStudyScroll() {
@@ -825,6 +829,7 @@ function showStudy(id) {
     study.hidden = study.dataset.project !== id;
   });
   applyNav(id);
+  syncStudyPreview(id);
   if (isPhone()) projects.classList.add("is-reading");
   resetStudyScroll();
   requestAnimationFrame(resetStudyScroll);
@@ -840,6 +845,7 @@ function resetStudy() {
     study.hidden = study.dataset.project !== "honor";
   });
   applyNav("honor");
+  syncStudyPreview("honor");
   scroller.scrollTop = 0;
   const compare = document.querySelector(".compare");
   if (compare) {
@@ -871,6 +877,7 @@ function setCaseExpanded(expanded) {
     button.setAttribute("aria-pressed", on ? "true" : "false");
   });
   placePill(projects.querySelector(".viewscale"));
+  placeStudyPreview();
 }
 
 function placePill(group) {
@@ -900,6 +907,39 @@ function placePills() {
   document.querySelectorAll(".viewscale, .mode, .compare__switch").forEach(placePill);
 }
 
+const studyPreview = document.querySelector(".study-preview");
+const studyPreviewImg = studyPreview ? studyPreview.querySelector("img") : null;
+const previewShots = {
+  honor: "/projects/preview/honor-app.jpg",
+  sola: "/projects/preview/sola.jpg",
+  banking: "/projects/preview/banking.jpg",
+  website: "/projects/preview/honor-90.jpg",
+  experiment: "/projects/preview/experiment.jpg",
+};
+let previewTab = null;
+
+function placeStudyPreview() {
+  if (!studyPreview || isPhone() || projects.hidden || !previewTab) return;
+  const stage = projects.querySelector(".projects__stage");
+  if (!stage) return;
+  const tabRect = previewTab.getBoundingClientRect();
+  const stageRect = stage.getBoundingClientRect();
+  if (tabRect.width < 1) return;
+  studyPreview.style.left = `${tabRect.left - stageRect.left}px`;
+}
+
+function syncStudyPreview(id, tab) {
+  if (!studyPreviewImg) return;
+  previewTab = tab || document.querySelector(`.projects__tab[data-project="${id}"]`);
+  if (previewShots[id]) studyPreviewImg.src = previewShots[id];
+  placeStudyPreview();
+}
+
+function hideStudyPreview() {
+  previewTab = null;
+  if (studyPreview) studyPreview.classList.remove("is-open");
+}
+
 function syncViewscale() {
   const scale = projects.querySelector(".viewscale");
   if (!scale) return;
@@ -917,6 +957,7 @@ document.querySelector(".projects__close").addEventListener("click", () => {
   if (stepBack("projects")) return;
   projects.hidden = true;
   projects.classList.remove("is-reading");
+  hideStudyPreview();
   setCaseExpanded(false);
   markSheet();
 });
@@ -948,6 +989,12 @@ projectTabs.forEach((tab) => {
     scroller.scrollTop = 0;
     applyNav(id);
   });
+  tab.addEventListener("pointerenter", () => {
+    if (isPhone() || !studyPreview) return;
+    syncStudyPreview(tab.dataset.project, tab);
+    studyPreview.classList.add("is-open");
+  });
+  tab.addEventListener("pointerleave", hideStudyPreview);
 });
 
 let jumpLock = false;
@@ -1124,6 +1171,7 @@ window.addEventListener("resize", () => {
 
 document.querySelector("#restart").addEventListener("click", () => {
   projects.hidden = true;
+  hideStudyPreview();
   sketch.hidden = true;
   resetStudy();
   clearSketch();
@@ -1720,6 +1768,7 @@ function applyHistory(state) {
   if (view !== "share") shareCard.hidden = true;
   if (view !== "projects") {
     projects.hidden = true;
+    hideStudyPreview();
     projects.classList.remove("is-reading");
     setCaseExpanded(false);
   }
